@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1 (2026-12-25)
+
+- The faces of the cats are drawn anew, as the whole cats look. (Opus 5.6)
+
 ## 2.0.0 (2026-12-25)
 
 - Every pet has two views, whole and face. The space bar changes them in the menu, `/pet persian face` does it by name. Pets are whole until you choose. (Opus 5.6)

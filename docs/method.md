@@ -78,9 +78,9 @@ What these pets taught:
 
 To make a face sweet, as the cats' are:
 
-- Eyes of 3×3 pixels, low on the face: a tall dark pupil with the eye's colour round it and one pixel of colour on top. A row of colour under the pupil looks like a tear.
-- A nose of 2×1 pixels in pink, and the mouth in a soft brown such as `#A07C78`. A black nose makes a cat look like a dog.
-- A pale pink pixel on each cheek.
+- Take the head of the whole pet and draw it larger, 13 pixels wide in columns 2 to 14, with the same colours and the same marks. People must see one cat in both views.
+- Eyes of 2×3 pixels in one colour, no light in them, and a blush of three pixels under each.
+- Nose and mouth stay three pink pixels, one above two, close under the eyes. A black nose makes a cat look like a dog.
 - A face that narrows towards the chin, and tall ears.
 
 ## 5. Add the looks
