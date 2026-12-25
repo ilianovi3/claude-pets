@@ -12,7 +12,7 @@
 
 ![Every pet at its work: nine Claudes, three dogs, six cats, two foxes, a rabbit, Patrick, a capybara, an elephant, a snowman and a ghost](docs/library.gif)
 
-`/pet` opens the menu, a card for each kind: Claude, Dog, Cat, Fox, Rabbit, Capybara, Elephant, Snowman, Ghost. Left and right go through the kinds, up and down change the style on the card, the space bar shows the pets whole or their faces alone, Enter takes the pet, Esc leaves. The last card is "no pet". The choice is kept for your next sessions.
+`/pet` opens the menu, a card for each kind: Claude, Dog, Cat, Fox, Rabbit, Capybara, Elephant, Snowman, Ghost. Left and right go through the kinds, up and down change the style on the card, Enter takes the pet, Esc leaves. The line under the cards has the rest, by key or by mouse: the space bar shows the pets whole or their faces alone, `F` marks a favourite, `S` opens the shuffle. The last card is "no pet". The choice is kept for your next sessions.
 
 ![The menu that /pet opens](docs/menu.png)
 
@@ -43,7 +43,7 @@ The faces do smaller things: a tongue, a nose, an ear, and Patrick still eats.
 
 ## Shuffle and favourites
 
-In the menu, `F` marks the pet on the card as a favourite, and `S` moves the keys to the shuffle's line:
+The pet changes to any other every five minutes. `/pet shuffle off` keeps the one you took. In the menu, `F` marks the pet on the card as a favourite, and `S` opens the shuffle:
 
 - left and right pick what the pet changes to by itself: nothing, any pet, another style of the same pet, or a favourite;
 - up and down change the wait by five minutes, down from one minute makes it random, 1 to 60 minutes thrown anew each time;

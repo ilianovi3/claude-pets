@@ -1,11 +1,11 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { rowOf } from './draw'
-import { seatsOf, shuffleLine } from './menu'
+import { UNDER, actionsLine, seatsOf, shuffleLine } from './menu'
 import { ALL, KINDS, PETS, VIEWS } from './pets'
 import { CARDS, petOf } from './pets/cards'
 import { HEIGHT, WIDTH } from './pets/pet'
-import { minutesOf, nextOf, readShuffle, shuffleOf, stepped, waitOf } from './shuffle'
+import { FIRST, minutesOf, nextOf, readShuffle, shuffleOf, stepped, waitOf } from './shuffle'
 
 const CELL = {
   plugin: 'pets',
@@ -50,7 +50,6 @@ test('every pet has its words and its card', () => {
     // Inside a card of the menu there are 24 columns, over a pet's head 16.
     expect(card.about.length <= 24 && card.name.length <= 24).toBe(true)
     expect(card.glad.length <= WIDTH && (card.busy ?? '').length <= WIDTH).toBe(true)
-    expect(card.stats.every(x => x >= 0 && x <= 100)).toBe(true)
     for (const word of [card.name, ...card.words]) expect(petOf(` ${word.toUpperCase()} `)).toBe(name)
   }
 
@@ -186,7 +185,9 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
   expect(kept).toEqual(['black', KINDS.Cat.at(-1), 'off'])
 
   // A click brings a card to the front, one on the dots turns the style, one on the pet takes it.
-  const top = Math.floor((39 - 19 - 6) / 2)
+  const top = Math.floor((39 - 13 - 5) / 2)
+  const doing = (view: 'whole' | 'face', does: string) =>
+    ui.pointer({ type: 'down', x: actionsLine(view, FIRST, 0, 140).find(x => x.does === does)?.x ?? 0, y: top + 13 + UNDER, button: 'left', in: 'menu' })
   const cardCount = Object.keys(KINDS).length + 1
   const rabbit = Object.keys(KINDS).indexOf('Rabbit')
   await click(cardCount - 1, 'Capybara', top + 5)
@@ -205,11 +206,11 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
   await press('return')
   expect(views.at(-1)).toBe('face')
   await press('space')
-  await click(rabbit, 'Rabbit', top + 1)
+  await doing('whole', 'look')
   await press('return')
   expect(views.at(-1)).toBe('face')
-  await click(rabbit, 'Rabbit', top + 1)
-  await press('return')
+  await doing('face', 'look')
+  await doing('whole', 'take')
   expect(views.at(-1)).toBe('whole')
   await ui.unmount()
 })
@@ -349,6 +350,7 @@ test('whole and face take turns, with the shuffle or without it', async ($, on) 
 
   await run('persian whole')
   const whole = await drawn()
+  await run('shuffle off')
   expect(await run('shuffle views 1')).toBe('Whole and face take turns, every 1 min.')
   kept.length = 0
   await clock.advance(61_000)
@@ -385,8 +387,9 @@ test('the menu: a heart, the shuffle by keys, by digits and by mouse', async ($,
   await press('\u0430')
   expect(kept.favourites).toEqual(['red'])
 
-  await press('s', 'right', 'up')
-  expect(kept.shuffle).toEqual({ mode: 'any', minutes: 20, views: false })
+  // It is on from the start: any pet, five minutes.
+  await press('s', 'up')
+  expect(kept.shuffle).toEqual({ mode: 'any', minutes: 10, views: false })
   await press('7', '.', '5')
   expect(kept.shuffle).toEqual({ mode: 'any', minutes: 7.5, views: false })
   await press('backspace', 'backspace', 'backspace', '0', ',', '5')
@@ -399,12 +402,16 @@ test('the menu: a heart, the shuffle by keys, by digits and by mouse', async ($,
   expect((await ui.findAll({ type: 'Text', in: 'menu', text: 'Maine Coon' })).some(x => x.props.bold === true)).toBe(true)
 
   const line = shuffleLine('random 1–60', 1, true, 140)
-  const y = Math.floor((39 - 19 - 6) / 2) + 19 + 2
+  const y = Math.floor((39 - 13 - 5) / 2) + 13 + UNDER
+  const open = actionsLine('whole', { mode: 'favourites', minutes: 'random', views: true }, 1, 140).find(x => x.does === 'shuffle')
+  await ui.pointer({ type: 'down', x: open?.x ?? 0, y, button: 'left', in: 'menu' })
   await ui.pointer({ type: 'down', x: line.find(x => x.does === 'styles')?.x ?? 0, y, button: 'left', in: 'menu' })
   await ui.pointer({ type: 'down', x: line.find(x => x.does === 'more')?.x ?? 0, y, button: 'left', in: 'menu' })
   expect(kept.shuffle).toEqual({ mode: 'styles', minutes: 1, views: true })
   // The longest line fits a terminal of 80 columns.
-  const long = shuffleLine('random 1–60', 21, false, 80).at(-1)
-  expect((long?.x ?? 0) + (long?.text.length ?? 0) <= 80).toBe(true)
+  for (const parts of [shuffleLine('random 1–60', 28, false, 80), actionsLine('face', { mode: 'favourites', minutes: 'random', views: true }, 28, 80)]) {
+    const last = parts.at(-1)
+    expect((last?.x ?? 0) + (last?.text.length ?? 0) <= 80).toBe(true)
+  }
   await ui.unmount()
 })

@@ -6,7 +6,7 @@ import { ALL, VIEWS } from './pets'
 import type { PetName } from './pets'
 import { CARDS, petOf } from './pets/cards'
 import { HEIGHT, WIDTH } from './pets/pet'
-import { NO_SHUFFLE, isIdle, nextOf, readFavourites, readShuffle, shuffleOf, toldOf, waitOf } from './shuffle'
+import { FIRST, isIdle, nextOf, readFavourites, readShuffle, shuffleOf, toldOf, waitOf } from './shuffle'
 
 /** Two pixels to a terminal row, and one row over the head for a word. */
 const ROWS = HEIGHT / 2 + 1
@@ -18,7 +18,7 @@ const MENU = 'pets'
 
 const chosen = atom({ plugin: 'pets', key: 'chosen' } as const, 'red')
 const view = atom({ plugin: 'pets', key: 'view' } as const, 'whole')
-const shuffle = atom({ plugin: 'pets', key: 'shuffle' } as const, NO_SHUFFLE)
+const shuffle = atom({ plugin: 'pets', key: 'shuffle' } as const, FIRST)
 const favourites = atom({ plugin: 'pets', key: 'favourites' } as const, [] as PetName[])
 const names = () => [...ALL.map(x => CARDS[x].name), 'off'].join(', ')
 
@@ -86,7 +86,7 @@ export const register: Register = on => {
 
   on('command.run', { command: 'pet' }, async ($, e) => {
     if (e.args.trim() === '') {
-      const { isPlaced } = await $.ui.open({ id: MENU, title: 'Pets', placement: 'full', closeOnEscape: true, holdToasts: true, rows: 26 })
+      const { isPlaced } = await $.ui.open({ id: MENU, title: 'Pets', placement: 'full', closeOnEscape: true, holdToasts: true, rows: 20 })
 
       return isPlaced ? {} : { text: `Pets: ${names()}. Take one with /pet <name>.`, isTextDisplayOnly: true }
     }

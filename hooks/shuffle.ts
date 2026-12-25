@@ -6,7 +6,8 @@ import type { PetName } from './pets'
 export const MODES = ['off', 'any', 'styles', 'favourites'] as const
 export type Mode = (typeof MODES)[number]
 
-export const NO_SHUFFLE: Shuffle = { mode: 'off', minutes: 15, views: false }
+/** Before a person says otherwise: any pet, every five minutes. */
+export const FIRST: Shuffle = { mode: 'any', minutes: 5, views: false }
 /** In minutes: six seconds, a day, and the ends of a wait by chance. */
 const LEAST = 0.1
 const MOST = 1440

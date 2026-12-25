@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.0 (2026-12-25)
+
+- The menu is simpler: a card is the pet, its name and its styles; one line under the cards has every action and can be clicked; the shuffle opens with `S`. The numbers on the cards are gone. (Opus 5.6)
+- The shuffle is on from the start: any pet, every five minutes. `/pet shuffle off` stops it. (Opus 5.6)
+
 ## 2.7.0 (2026-12-25)
 
 - A capybara in a hot spring, with a maple leaf on its head. (Opus 5.6)

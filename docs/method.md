@@ -137,7 +137,7 @@ Without `isFree`, keep the rows of the eyes for the eyes: no work frame changes 
    ```
 
 2. Its name goes into `FACES`, into `whole` of `PETS` and into its kind in `KINDS`, all in `hooks/pets/index.ts`. A kind is a card of the menu, the pets in it are its styles. A new kind is a new line there.
-3. Its card goes into `hooks/pets/cards.ts`: the name, a line about it, the words `/pet` takes, what it says when the work is done, five numbers for fun.
+3. Its card goes into `hooks/pets/cards.ts`: the name, a line about it, the words `/pet` takes, what it says when the work is done.
 4. The same name goes into `types/index.d.ts`.
 
 ## 7. Look at it

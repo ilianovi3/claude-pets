@@ -4,7 +4,7 @@ import { rowsOf } from './draw'
 import { KINDS, PETS, VIEWS } from './pets'
 import type { Kind, PetName, View } from './pets'
 import type { Shuffle } from '../types'
-import { CARDS, STATS } from './pets/cards'
+import { CARDS } from './pets/cards'
 import { MODES, isIdle, minutesOf, stepped, wordsOf } from './shuffle'
 import type { Mode } from './shuffle'
 
@@ -14,52 +14,70 @@ const CHOICES: readonly Choice[] = [...(Object.keys(KINDS) as Kind[]), 'off']
 const CARD = 28
 const NO_PET = 13
 const GAP = 2
-const BAR = 10
 const TICK_MS = 600
-/** The card's rows with the stats and without them, for a low window. */
-const TALL = 19
-const LOW = 13
-/** The row a chosen card is raised by, one for "more", the shuffle, a blank one, and two lines of words. */
-const AROUND = 6
-/** The shuffle's row under the cards, from their top. */
-const UNDER = 2
-/** The row of a raised card that shows its styles: under the frame, the head line and the pet. */
+/** The card's rows: the frame, the marks, the pet, its styles, two lines of words. */
+const HEIGHT = 13
+/** The row a chosen card is raised by, one for "more", a blank one, the actions, and the keys of the shuffle. */
+const AROUND = 5
+/** The row of the actions under the cards, from their foot. */
+export const UNDER = 3
+/** The row of a raised card that shows its styles: under the frame, the marks and the pet. */
 const STYLES_ROW = 9
-/** The row that shows the view, under the frame. */
-const VIEW_ROW = 1
 /** The sky over and under the cards: where, in shares of the free room, and what. */
 const STARS = [
   [0.03, 0.7, '*'], [0.12, 0.2, '·'], [0.22, 0.55, '.'], [0.31, 0.1, '*'], [0.44, 0.8, "'"], [0.52, 0.3, '·'],
   [0.63, 0.65, '*'], [0.71, 0.15, '.'], [0.82, 0.5, "'"], [0.9, 0.85, '·'], [0.97, 0.35, '*'],
 ] as const
 
-const MODE_WORDS: Record<Mode, string> = { off: 'off', any: 'any pet', styles: 'styles', favourites: '♥' }
+const modeWords = (mode: Mode, favourites: number) => ({ off: 'off', any: 'any pet', styles: 'styles', favourites: `♥ ${favourites}` })[mode]
+const minutesWords = ({ minutes }: Shuffle) => (minutes === 'random' ? 'random 1–60' : wordsOf(minutes))
 /** The letters of the keys, and what the same keys type in a Russian layout. */
 const FAVOURITE_KEYS = ['f', '\u0430']
 const SHUFFLE_KEYS = ['s', '\u044b']
 const VIEW_KEYS = ['v', '\u043c']
 
-type Part = { x: number; text: string; does?: Mode | 'less' | 'more' | 'views' }
+type Does = Mode | 'less' | 'more' | 'views' | 'take' | 'look' | 'love' | 'shuffle'
+type Part = { x: number; text: string; does?: Does }
+
+/** Parts of a line in the middle of the window, each with its first column: a click needs them. */
+function placed(parts: readonly Omit<Part, 'x'>[], columns: number): Part[] {
+  let x = Math.max(0, Math.floor((columns - parts.reduce((sum, part) => sum + part.text.length + GAP, -GAP)) / 2))
+
+  return parts.map(part => {
+    const seat = { ...part, x }
+    x += part.text.length + GAP
+
+    return seat
+  })
+}
+
+/** What can be done with the card in front, each with its key. */
+export function actionsLine(view: View, shuffle: Shuffle, favourites: number, columns: number): Part[] {
+  const what = [shuffle.mode !== 'off' && modeWords(shuffle.mode, favourites), shuffle.views && 'view'].filter(Boolean).join(' + ')
+
+  return placed(
+    [
+      { text: 'Enter take', does: 'take' },
+      { text: view === 'whole' ? 'Space face' : 'Space whole', does: 'look' },
+      { text: 'F favourite', does: 'love' },
+      { text: `S shuffle: ${what ? `${what}, ${minutesWords(shuffle)}` : 'off'}`, does: 'shuffle' },
+    ],
+    columns,
+  )
+}
 
 /** The shuffle's line, part by part, each with its first column: a click needs them. */
 export function shuffleLine(minutes: string, favourites: number, views: boolean, columns: number): Part[] {
   const parts: Omit<Part, 'x'>[] = [
-    { text: 'shuffle' },
-    ...MODES.map(x => ({ text: x === 'favourites' ? `${MODE_WORDS[x]} ${favourites}` : MODE_WORDS[x], does: x })),
-    { text: 'every' },
+    { text: 'shuffle', does: 'shuffle' },
+    ...MODES.map(x => ({ text: modeWords(x, favourites), does: x })),
     { text: '▾', does: 'less' },
     { text: minutes },
     { text: '▴', does: 'more' },
     { text: `view switch ${views ? 'on' : 'off'}`, does: 'views' },
   ]
-  let x = Math.max(0, Math.floor((columns - parts.reduce((sum, part) => sum + part.text.length + GAP, -GAP)) / 2))
 
-  return parts.map(part => {
-    const placed = { ...part, x }
-    x += part.text.length + GAP
-
-    return placed
-  })
+  return placed(parts, columns)
 }
 
 const widthOf = (choice: Choice) => (choice === 'off' ? NO_PET : CARD)
@@ -96,8 +114,7 @@ export function seatsOf(at: number, columns: number): Seat[] {
 }
 
 const stylesOf = (choice: Choice): readonly PetName[] => (choice === 'off' ? [] : KINDS[choice])
-const heightOf = (rows: number) => (rows === 0 || rows >= TALL + AROUND ? TALL : LOW)
-const topOf = (rows: number) => Math.max(0, Math.floor((rows - heightOf(rows) - AROUND) / 2))
+const topOf = (rows: number) => Math.max(0, Math.floor((rows - HEIGHT - AROUND) / 2))
 
 /** The card in front, the style each kind is turned to, the view of them all; the shuffle, and whether the keys are on its line. */
 type Board = {
@@ -112,7 +129,12 @@ type Board = {
   typed: string
 }
 type Props = { chosen: PetName | 'off'; view: View; shuffle: Shuffle; favourites: PetName[]; isApple: boolean }
-const minutesText = (board: Board) => (board.typed ? `${board.typed} min` : board.shuffle.minutes === 'random' ? 'random 1–60' : wordsOf(board.shuffle.minutes))
+const minutesText = (board: Board) => (board.typed ? `${board.typed} min` : minutesWords(board.shuffle))
+/** The one line under the cards: the actions, or the shuffle's own when its key was pressed. */
+const lineOf = (board: Board, columns: number) =>
+  board.isOnShuffle
+    ? shuffleLine(minutesText(board), board.favourites.length, board.shuffle.views, columns)
+    : actionsLine(board.view, board.shuffle, board.favourites.length, columns)
 /** Changed in place, as the moods of `pet.tsx` are and for the same reason. */
 const boards = new WeakMap<object, Board>()
 
@@ -219,10 +241,13 @@ const Menu: ClientModule<Props, number> = (props, surface) => {
     surface.onPointer(event => {
       if (event.type !== 'down') return
 
-      if (event.y === topOf(surface.rows) + heightOf(surface.rows) + UNDER) {
-        const line = shuffleLine(minutesText(born), born.favourites.length, born.shuffle.views, surface.columns)
-        const does = line.find(x => event.x >= x.x && event.x < x.x + x.text.length)?.does
-        if (does === 'less') step(-1)
+      if (event.y === topOf(surface.rows) + HEIGHT + UNDER) {
+        const does = lineOf(born, surface.columns).find(x => event.x >= x.x && event.x < x.x + x.text.length)?.does
+        if (does === 'take') take()
+        else if (does === 'look') look()
+        else if (does === 'love') love()
+        else if (does === 'shuffle') enter(!born.isOnShuffle)
+        else if (does === 'less') step(-1)
         else if (does === 'more') step(1)
         else if (does === 'views') mix({ views: !born.shuffle.views })
         else if (does) mix({ mode: does })
@@ -232,9 +257,8 @@ const Menu: ClientModule<Props, number> = (props, surface) => {
 
       const seat = seatsOf(born.at, surface.columns).find(x => event.x >= x.x && event.x < x.x + x.width)
       if (!seat) return
-      // The first click brings a card to the front, the second takes it; one on its dots turns the style, one on the view changes it.
+      // The first click brings a card to the front, the second takes it; one on its dots turns the style.
       if (seat.choice !== front()) go(CHOICES.indexOf(seat.choice))
-      else if (event.y === topOf(surface.rows) + VIEW_ROW && seat.choice !== 'off') look()
       else if (event.y === topOf(surface.rows) + STYLES_ROW && stylesOf(seat.choice).length > 1) turn(1)
       else take()
     })
@@ -242,14 +266,12 @@ const Menu: ClientModule<Props, number> = (props, surface) => {
   }
 
   const { at, tick, styles, view, shuffle, favourites, isOnShuffle } = board
-  const height = heightOf(surface.rows)
-  const isTall = height === TALL
   const top = topOf(surface.rows)
   const seats = seatsOf(at, surface.columns || 140)
 
   const cardOf = ({ choice, width }: Seat) => {
     const isAt = choice === CHOICES[at]
-    const frame = { width, height, borderStyle: 'round', borderColor: isAt ? 'text' : 'inactive', borderDimColor: !isAt, marginTop: isAt ? 0 : 1 }
+    const frame = { width, height: HEIGHT, borderStyle: 'round', borderColor: isAt ? 'text' : 'inactive', borderDimColor: !isAt, marginTop: isAt ? 0 : 1 }
     const all = stylesOf(choice)
     const style = styles[choice] ?? 0
     const name = all[style]
@@ -270,18 +292,9 @@ const Menu: ClientModule<Props, number> = (props, surface) => {
 
     return (
       <Box {...frame} flexDirection="column" paddingX={1}>
-        <Box justifyContent="space-between">
-          <Box gap={1}>
-            {name === props.chosen && <Text>★</Text>}
-            {favourites.includes(name) && <Text color="#E8798A">♥</Text>}
-            {isAt &&
-              VIEWS.map(x => (
-                <Text dimColor={x !== view} underline={x === view}>
-                  {x}
-                </Text>
-              ))}
-          </Box>
-          <Text dimColor={!isAt}>{choice}</Text>
+        <Box gap={1}>
+          <Text>{name === props.chosen ? '★' : ' '}</Text>
+          {favourites.includes(name) && <Text color="#E8798A">♥</Text>}
         </Box>
         <Box flexDirection="column" alignItems="center">
           {rowsOf(pet, [pose], props.isApple).map(row => (
@@ -294,24 +307,11 @@ const Menu: ClientModule<Props, number> = (props, surface) => {
             </Text>
           ))}
           <Text dimColor={!isAt}>{isAt && all.length > 1 ? `↑ ${dots} ↓` : dots}</Text>
+          <Text bold={isAt} dimColor={!isAt}>
+            {card.name}
+          </Text>
+          <Text dimColor>{isAt ? card.about : ' '}</Text>
         </Box>
-        <Text bold={isAt}>{card.name}</Text>
-        <Text dimColor>{card.about}</Text>
-        {isTall && <Text> </Text>}
-        {isTall &&
-          STATS.map((stat, i) => {
-            const value = card.stats[i] ?? 0
-            const filled = Math.round((value / 100) * BAR)
-
-            return (
-              <Text>
-                <Text dimColor>{stat.padEnd(10)}</Text>
-                <Text backgroundColor={isAt ? 'text' : 'inactive'}>{' '.repeat(filled)}</Text>
-                <Text backgroundColor="userMessageBackground">{' '.repeat(BAR - filled)}</Text>
-                <Text dimColor>{String(value).padStart(4)}</Text>
-              </Text>
-            )
-          })}
       </Box>
     )
   }
@@ -320,8 +320,8 @@ const Menu: ClientModule<Props, number> = (props, surface) => {
   const last = first + seats.length
   const more = [first > 0 && `‹ ${first} more`, last < CHOICES.length && `${CHOICES.length - last} more ›`].filter(Boolean).join('   ')
 
-  const line = shuffleLine(minutesText(board), favourites.length, shuffle.views, surface.columns || 140)
-  const under = top + height + AROUND
+  const line = lineOf(board, surface.columns || 140)
+  const under = top + HEIGHT + AROUND
   const skies = [[0, top], [under, surface.rows - under]] as const
   const stars = skies.flatMap(([from, rows], sky) =>
     rows < 2
@@ -337,35 +337,36 @@ const Menu: ClientModule<Props, number> = (props, surface) => {
     <Box flexDirection="column" width={surface.columns || undefined} height={surface.rows || undefined}>
       {stars}
       {top > 0 && <Box height={top} />}
-      <Box height={height + 1}>
+      <Box height={HEIGHT + 1}>
         <Box width={seats[0]?.x ?? 0} />
         <Box gap={GAP}>{seats.map(cardOf)}</Box>
       </Box>
       <Box flexDirection="column" alignItems="center">
         <Text dimColor>{more || ' '}</Text>
+        <Text> </Text>
       </Box>
       <Box gap={GAP}>
         <Box width={Math.max(0, (line[0]?.x ?? 0) - GAP)} />
         {line.map(part => {
           const isOn = part.does === shuffle.mode || (part.does === 'views' && shuffle.views) || (part.text === minutesText(board) && !isIdle(shuffle))
 
-          return (
-            <Text dimColor={!isOn && !(isOnShuffle && part.text === 'shuffle')} bold={isOnShuffle && isOn} underline={part.does === shuffle.mode}>
+          // The key first, brighter than what it does.
+          const [key, ...words] = part.text.split(' ')
+
+          return isOnShuffle ? (
+            <Text dimColor={!isOn} bold={isOn} underline={part.does === shuffle.mode}>
               {part.text}
+            </Text>
+          ) : (
+            <Text>
+              <Text bold>{key}</Text>
+              <Text dimColor>{` ${words.join(' ')}`}</Text>
             </Text>
           )
         })}
       </Box>
       <Box flexDirection="column" alignItems="center">
-        <Text> </Text>
-        <Text italic dimColor>
-          They see whether Claude is working, never what you write.
-        </Text>
-        <Text dimColor>
-          {isOnShuffle
-            ? '← → any pet, its styles or ♥, ↑ ↓ minutes or type them: 7.5, V view switch, Enter to go back'
-            : '← → pet, ↑ ↓ style, Space whole or face, F favourite, S shuffle, Enter to take, Esc to leave'}
-        </Text>
+        <Text dimColor>{isOnShuffle ? '← → what, ↑ ↓ minutes or type them, V view switch, Enter done' : ' '}</Text>
       </Box>
     </Box>
   )
