@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.1 (2026-12-25)
+
+- A calmer title in two colours: the letters are animals by their ears and eyes alone. The icon is its first letter. (Opus 5.6)
+
 ## 2.2.0 (2026-12-25)
 
 - Blaster Claude: weightless, in a suit, with a laser and an asteroid. (Opus 5.6)
