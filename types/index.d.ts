@@ -9,6 +9,7 @@ export type Chosen =
   | 'persian'
   | 'rabbit'
   | 'patrick'
+  | 'elephant'
   | 'claude'
 
 declare module 'claude-code' {

@@ -65,7 +65,7 @@ A pose lists only the rows that differ from the face:
 | `glad` | the work is done, the pet was petted | the eyes become `^`, the tongue is out |
 | `work` | Claude is working | frames of 0.6 s, round and round |
 
-`work` is where the character lives. The shiba sticks its tongue out, the rabbit's nose twitches, Claude types with both arms, and Patrick eats a whole cabbage in six frames and chews for two more.
+`work` is where the character lives. The shiba sticks its tongue out, the rabbit's nose twitches, Claude types with both arms, the elephant makes a fountain, and Patrick eats a whole cabbage in six frames and chews for two more.
 
 Keep the eyes and the mouth in different rows. The looks and the work frames then combine by themselves: Patrick eats and looks around at the same time.
 

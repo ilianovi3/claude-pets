@@ -1,6 +1,6 @@
 <h1><img src="docs/title.png" alt="Claude Pets: animated pixel pets for Claude Code" width="100%"></h1>
 
-**Claude Pets** is a plugin for [Claude Code](https://code.claude.com/docs) that puts an animated pixel pet in your terminal, right beside the prompt. A shiba, a cat, a rabbit, Patrick the hare or Claude itself watches the work, cheers when it is done and falls asleep after a quiet minute. Click it to pet it.
+**Claude Pets** is a plugin for [Claude Code](https://code.claude.com/docs) that puts an animated pixel pet in your terminal, right beside the prompt. A shiba, a cat, a rabbit, Patrick the hare, an elephant or Claude itself watches the work, cheers when it is done and falls asleep after a quiet minute. Click it to pet it.
 
 ```
 /plugin install pets --marketplace ilianovi3/claude-pets
@@ -8,11 +8,11 @@
 
 ![Patrick the hare eats a cabbage beside the prompt while Claude mends a test](docs/working.gif)
 
-## The pets: dogs, cats, rabbits and Claude
+## The pets: dogs, cats, rabbits, an elephant and Claude
 
-![Nine pets, each at its work: three dogs, three cats, a rabbit, Patrick and Claude](docs/library.gif)
+![Ten pets, each at its work: three dogs, three cats, a rabbit, Patrick, an elephant and Claude](docs/library.gif)
 
-`/pet` opens the menu, a card for each kind: Dog, Cat, Rabbit, Claude. Left and right go through the kinds, up and down change the style on the card, Enter takes the pet, Esc leaves. The last card is "no pet". The choice is kept for your next sessions.
+`/pet` opens the menu, a card for each kind: Dog, Cat, Rabbit, Elephant, Claude. Left and right go through the kinds, up and down change the style on the card, Enter takes the pet, Esc leaves. The last card is "no pet". The choice is kept for your next sessions.
 
 ![The menu that /pet opens](docs/menu.png)
 
@@ -24,6 +24,7 @@ A name works too: `/pet patrick`, `/pet off`.
 | Maine Coon, Ragdoll, Persian | follows with its eyes, blinks, sometimes shows its tongue |
 | Rabbit | twitches its nose |
 | Patrick the hare | eats a cabbage, then the next one |
+| Elephant | drinks through its trunk, then makes a fountain |
 | Claude | types with both arms |
 
 The cats are the first three of the [Cat Fanciers' Association's popular breeds for 2026](https://cfa.org/cat-talk/most-popular-breeds-for-2026/).

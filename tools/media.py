@@ -26,6 +26,8 @@ CARDS = {
     for key, name, glad in re.findall(r"^  (\w+): \{ name: '([^']+)'.*?glad: '([^']+)'", (ROOT / "hooks/pets/cards.ts").read_text("utf-8"), re.M)
 }
 
+BUSY = dict(re.findall(r"^  (\w+): \{.*?busy: '([^']+)'", (ROOT / "hooks/pets/cards.ts").read_text("utf-8"), re.M))
+
 
 def sky(width: int, height: int, pen: ImageDraw.ImageDraw, size: int) -> None:
     for x, y, star in STARS:
@@ -346,21 +348,23 @@ def working() -> None:
 
 # ---- Every pet there is. ----
 
-SHELF = [("Dog", ["red", "black", "dalmatian"]), ("Cat", ["maineCoon", "ragdoll", "persian"]), ("Rabbit", ["rabbit", "patrick"]), ("Claude", ["claude"])]
+SHELF = [("Dog", ["red", "black", "dalmatian"]), ("Cat", ["maineCoon", "ragdoll", "persian"]), ("Rabbit", ["rabbit", "patrick"]), ("Elephant", ["elephant"]),
+         ("Claude", ["claude"])]
 
 
 def library() -> None:
-    size, width, height = 9, 290, 222
+    size, width, height, across = 9, 232, 222, 5
     name_font, kind_font = ImageFont.truetype(MENLO, 16), ImageFont.truetype(MENLO, 14)
     order = [(kind, name) for kind, names in SHELF for name in names]
     assert sorted(n for _, n in order) == sorted(PETS), "a pet is missing on the shelf"
+    down = -(-len(order) // across)
     frames = []
     for tick in range(24):
-        canvas = Image.new("RGB", (width * 3 + 40, height * 3 + 30), NIGHT)
+        canvas = Image.new("RGB", (width * across + 40, height * down + 30), NIGHT)
         pen = ImageDraw.Draw(canvas)
         sky(*canvas.size, pen, 3)
         for i, (kind, name) in enumerate(order):
-            x, y = 20 + i % 3 * width, 15 + i // 3 * height
+            x, y = 20 + i % across * width, 15 + i // across * height
             pet = PETS[name]
             # Each finishes its work at its own time; Patrick needs two cabbages of eight frames.
             own = (tick + (i * 5) % 8) % 24
@@ -368,7 +372,7 @@ def library() -> None:
             pen.rounded_rectangle((x + 8, y + 8, x + width - 8, y + height - 8), 6, fill=NIGHT, outline="#2C363F", width=1)
             paint(pen, rows_of(pet, pose_of(pet, own, mood)), pet["colors"], x + (width - 16 * size) // 2, y + 36, size)
             pen.text((x + 22, y + 18), kind, font=kind_font, fill="#6B7681")
-            word = CARDS[name][1] if mood == "glad" else "crunch" if name == "patrick" and mood == "works" else ""
+            word = CARDS[name][1] if mood == "glad" else BUSY.get(name, "") if mood == "works" else ""
             pen.text((x + width - 22, y + 18), word, font=kind_font, fill=DIM, anchor="ra")
             pen.text((x + width // 2, y + height - 30), CARDS[name][0], font=name_font, fill=TEXT, anchor="mm")
         frames.append((canvas, TICK))

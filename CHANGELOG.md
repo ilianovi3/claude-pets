@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 (2026-12-25)
+
+- An elephant: it drinks through its trunk and makes a fountain. (Opus 5.6)
+
 ## 1.0.2 (2026-12-25)
 
 - The Persian is a kitten: a narrower face, taller ears, green eyes. (Opus 5.6)

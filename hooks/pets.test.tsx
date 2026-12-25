@@ -117,7 +117,7 @@ test('the menu holds the card in front at any width', () => {
     }
   }
 
-  expect(seatsOf(0, 140).length).toBe(cards.length)
+  expect(seatsOf(0, 200).length).toBe(cards.length)
   // Every pet stands on one card, once.
   expect(Object.values(KINDS).flat().sort()).toEqual([...ALL].sort())
 })
@@ -173,7 +173,8 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
 
   // A click brings a card to the front, one on the dots turns the style, one on the pet takes it.
   const top = Math.floor((39 - 19 - 5) / 2)
-  await click(4, 'Rabbit', top + 5)
+  const cardCount = Object.keys(KINDS).length + 1
+  await click(cardCount - 1, 'Rabbit', top + 5)
   expect(await isFront('Grey rabbit')).toBe(true)
   await click(2, 'Rabbit', top + 9)
   expect(await isFront('Patrick')).toBe(true)
