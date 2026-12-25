@@ -1,43 +1,43 @@
 # claude-pets
 
-Пиксельные питомцы рядом со строкой ввода Claude Code. Смотрят, как Claude работает, радуются, когда он закончил, и засыпают через минуту тишины. Если нажать на питомца мышкой, он проснётся.
+Pixel pets that sit beside the prompt of Claude Code. They watch Claude work, cheer when it is done and fall asleep after a quiet minute. Click one to pet it.
 
-![Все питомцы во всех позах](docs/pets.png)
+![The menu that /pet opens](docs/menu.png)
 
-| Команда | Кто это | Пока Claude работает |
-| --- | --- | --- |
-| `/pet шиба` | рыжая шиба | смотрит по сторонам, высовывает язык |
-| `/pet чёрная` | чёрная шиба | то же самое |
-| `/pet далматинец` | далматинец | то же самое |
-| `/pet мейн-кун` | мейн-кун | следит глазами, иногда показывает язык |
-| `/pet рэгдолл` | рэгдолл | то же самое |
-| `/pet перс` | персидский кот, вечно недоволен | то же самое |
-| `/pet кролик` | кролик | дёргает носом |
-| `/pet патрик` | заяц Патрик | ест капусту, кочан за кочаном |
-| `/pet клод` | сам Клод | перебирает ножками, над головой искра |
+`/pet` opens the menu: arrows to look, Enter to take, Esc to leave. The last card is "no pet". The choice is kept for your next sessions.
 
-`/pet` без имени откроет выбор, `/pet убрать` спрячет питомца. Выбор запоминается.
+A name works too: `/pet patrick`, `/pet off`.
 
-Коты взяты из первой тройки [списка популярных пород CFA за 2026 год](https://cfa.org/cat-talk/most-popular-breeds-for-2026/).
+| Pet | While Claude works |
+| --- | --- |
+| Red shiba, black shiba, Dalmatian | looks around, tongue out |
+| Maine Coon, Ragdoll, Persian | follows with its eyes, blinks, sometimes shows its tongue |
+| Rabbit | twitches its nose |
+| Patrick the hare | eats a cabbage, then the next one |
+| Claude | shuffles its legs, a spark over its head |
 
-## Установка
+The cats are the first three of the [Cat Fanciers' Association's popular breeds for 2026](https://cfa.org/cat-talk/most-popular-breeds-for-2026/).
 
-В терминале, в Claude Code:
+## Install
+
+At the prompt of Claude Code in a terminal:
 
 ```
 /plugin install pets --marketplace ilianovi3/claude-pets
 ```
 
-На вопрос о новом маркетплейсе ответить `y`, потом выбрать, где питомец будет жить: во всех проектах или в одном.
+Answer `y` to add the marketplace, then pick where the pets should live: every project or only this one.
 
-Нужен полноэкранный режим терминала, он включается командой `/tui fullscreen`. Сделано на Claude Code 2.1.354, в более ранних версиях питомца может не быть.
+The pets need the fullscreen terminal layout, which `/tui fullscreen` turns on. Made on Claude Code 2.1.354 and tried on 2.1.358; earlier versions may not show them.
 
-Запросов к модели питомцы не делают и лимит не тратят. В сеть не ходят, запоминают только твой выбор.
+They make no model calls, so they cost nothing from your limit. They don't use the network, and the only thing they store is your choice.
 
-## Нарисовать своего
+## Draw your own
 
-[Инструкция](docs/method.md): от фотографии до готового питомца, с приёмами и ошибками, которые здесь уже сделаны.
+[docs/method.md](docs/method.md) goes from a photograph to a finished pet, with the tricks that worked here and the mistakes already made.
 
-## Кто это сделал
+![Every pet in every pose](docs/pets.png)
 
-Неофициальный проект. Claude и Claude Code принадлежат Anthropic, рисунок Клода здесь любительский. Лицензия [MIT](LICENSE).
+## About
+
+An unofficial project. Claude and Claude Code belong to Anthropic, and the Claude drawn here is fan art. [MIT](LICENSE).

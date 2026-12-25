@@ -1,60 +1,76 @@
 import { atom, read, update } from 'claude-code'
-import type { Register } from 'claude-code'
+import type { EngineInterface, Register } from 'claude-code'
 
 import type { Chosen } from '../types'
-import { ABOUT, HEADER, HERE, HIDDEN, HINT, KEPT, KIND_NAMES, NAMES, UNKNOWN, WHICH, WHO } from './locales/ru'
-import { KINDS } from './pets'
-import type { Kind } from './pets'
+import { ALL } from './pets'
+import { CARDS, petOf } from './pets/cards'
 import { HEIGHT, WIDTH } from './pets/pet'
 
 /** Two pixels to a terminal row, and one row over the head for a word. */
 const ROWS = HEIGHT / 2 + 1
+/** Free columns between the pet and the window's right edge. */
+const EDGE = 2
 /** In a window narrower than this a pet would stand on the conversation, so there is none. */
 const NARROW = 60
+const MENU = 'pets'
 
 const chosen = atom({ plugin: 'pets', key: 'chosen' } as const, 'red')
+const names = () => [...ALL.map(x => CARDS[x].name), 'off'].join(', ')
 
-const ALL = Object.keys(NAMES) as Chosen[]
-const petOf = (text: string): Chosen | undefined => {
-  const word = text.trim().toLowerCase()
-
-  return ALL.find(x => x.toLowerCase() === word || NAMES[x].some(name => name.toLowerCase() === word))
+async function choose($: EngineInterface, pet: Chosen) {
+  await update($, chosen, () => pet)
+  // Kept for the sessions to come.
+  await $.store.set('chosen', pet)
 }
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    await $.command.register({ name: 'pet', description: ABOUT, argumentHint: HINT, immediate: true })
+    await $.command.register({ name: 'pet', description: 'Pick a pet to sit beside the prompt', argumentHint: '[name | off]', immediate: true })
     const kept = await $.store.get('chosen')
-    const last = ALL.find(x => x === kept)
+    const last = [...ALL, 'off' as const].find(x => x === kept)
     if (last) await update($, chosen, () => last)
 
     return next(e)
   })
 
   on('command.run', { command: 'pet' }, async ($, e) => {
-    let words = e.args
+    if (e.args.trim() === '') {
+      const { isPlaced } = await $.ui.open({ id: MENU, title: 'Pets', placement: 'full', closeOnEscape: true, holdToasts: true, rows: 26 })
 
-    if (words.trim() === '') {
-      try {
-        const kinds = Object.keys(KINDS) as Kind[]
-        const answer = await $.ui.ask(WHO, { header: HEADER, options: kinds.map(x => KIND_NAMES[x]) })
-        const kind = kinds.find(x => KIND_NAMES[x] === answer)
-        const pets: readonly Chosen[] = kind ? KINDS[kind] : []
-        const only = pets.length === 1 ? pets[0] : undefined
-        words = only ?? (kind ? await $.ui.ask(WHICH, { header: HEADER, options: pets.map(x => NAMES[x][0]) }) : answer)
-      } catch {
-        return { text: KEPT, isTextDisplayOnly: true }
-      }
+      return isPlaced ? {} : { text: `Pets: ${names()}. Take one with /pet <name>.`, isTextDisplayOnly: true }
     }
 
-    const pet = petOf(words)
-    if (!pet) return { text: UNKNOWN(ALL.map(x => NAMES[x][0].toLowerCase()).join(', ')), isTextDisplayOnly: true }
+    const pet = petOf(e.args)
+    if (!pet) return { text: `No such pet. There are: ${names()}.`, isTextDisplayOnly: true }
+    await choose($, pet)
 
-    await update($, chosen, () => pet)
-    // Kept for the sessions to come.
-    await $.store.set('chosen', pet)
+    return { text: pet === 'off' ? 'No pet now. /pet brings one back.' : `${CARDS[pet].name} is here.`, isTextDisplayOnly: true }
+  })
 
-    return { text: pet === 'off' ? HIDDEN : HERE(NAMES[pet][0]), isTextDisplayOnly: true }
+  on('ui.render', { component: 'Pane', requestId: MENU }, async ($, e) => {
+    const now = await read($, chosen)
+
+    if (e.surface !== 'terminal' && e.surface !== 'desktop') {
+      const { Text } = $.ui.resolve(e)
+
+      return <Text>{`Pets: ${names()}. Take one with /pet <name>.`}</Text>
+    }
+
+    const { Client } = $.ui.resolve(e)
+
+    return <Client key="menu" module="./menu.tsx" props={{ chosen: now }} width="100%" height={Math.max(1, e.props.scroll.bodyRows)} autoFocus />
+  })
+
+  on('ui.message', { element: 'menu' }, async ($, e, next) => {
+    const pick = (e.data as { pick?: unknown } | null)?.pick
+    const pet = [...ALL, 'off' as const].find(x => x === pick)
+
+    if (pet) {
+      await choose($, pet)
+      await $.ui.close({ id: MENU })
+    }
+
+    return next(e)
   })
 
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
@@ -65,9 +81,9 @@ export const register: Register = on => {
     const drawn = <Client key="pet" module="./pet.tsx" props={{ isWorking: e.props.isWorking, pet }} width={WIDTH} height={ROWS} />
 
     // Room beside the prompt: the cell keeps the columns, and the pet floats from it, for it is taller than the prompt.
-    if (e.props.maxColumns >= WIDTH) {
+    if (e.props.maxColumns >= WIDTH + EDGE) {
       return (
-        <Box width={WIDTH} height={1}>
+        <Box width={WIDTH + EDGE} height={1}>
           <Box position="absolute" bottom={0} left={0}>
             {drawn}
           </Box>
@@ -80,7 +96,7 @@ export const register: Register = on => {
     // No room: a cell of no width always fits, and the pet stands over the prompt at the right edge.
     return (
       <Box width={0} height={1}>
-        <Box position="absolute" anchor="above" right={0}>
+        <Box position="absolute" anchor="above" right={EDGE}>
           {drawn}
         </Box>
       </Box>

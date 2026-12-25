@@ -1,9 +1,9 @@
 import type { ClientModule } from 'claude-code'
 
 import { rowsOf } from './draw'
-import { BUSY, GLAD } from './locales/ru'
 import { PETS } from './pets'
 import type { PetName } from './pets'
+import { CARDS } from './pets/cards'
 import { WIDTH } from './pets/pet'
 import type { Pose } from './pets/pet'
 
@@ -67,7 +67,7 @@ const Drawn: ClientModule<{ isWorking: boolean; pet: PetName }, number> = (props
   if (isGlad) poses.push(pet.glad)
   else if (isAsleep || isBlinking) poses.push(pet.shut)
 
-  const word = isPetted ? '<3' : isGlad ? GLAD[props.pet] : isAsleep ? (tick % 2 ? 'z' : 'z Z') : isBusy ? (BUSY[props.pet] ?? '') : ''
+  const word = isPetted ? '<3' : isGlad ? CARDS[props.pet].glad : isAsleep ? (tick % 2 ? 'z' : 'z Z') : isBusy ? (CARDS[props.pet].busy ?? '') : ''
 
   return (
     <Box flexDirection="column">

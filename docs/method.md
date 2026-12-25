@@ -1,76 +1,76 @@
-# Как нарисовать своего питомца
+# How to draw a pet
 
-Питомец состоит из 14 строк по 16 букв. Каждая буква обозначает цвет, точка означает пустое место. В терминале две точки по высоте занимают одну ячейку: её рисует символ `▀`, у которого верхняя половина одного цвета, а фон другого. Поэтому пиксели получаются почти квадратными, и видно именно рисунок, а не набор символов.
+A pet is 14 rows of 16 letters. Each letter is a colour, a dot is nothing. In a terminal, two pixels one above the other share a cell: the character `▀` has one colour in its upper half and lets the background show in the lower one. That makes the pixels almost square, so people see a drawing and not a set of characters.
 
-Мордочку анфас узнать легче, чем фигуру целиком: на 16 пикселях от тела с лапами остаётся пятно.
+Draw the face from the front. A whole figure with paws turns into a blot at 16 pixels.
 
-## 1. Посмотреть на настоящего
+## 1. Look at a real one
 
-Открой две-три фотографии и выпиши пять примет, по которым породу узнают издалека. У шибы это:
+Open two or three photographs and write down five marks that tell the breed from across a room. For a shiba:
 
-- широкая голова, уши далеко друг от друга;
-- светлые щёки;
-- светлые точки над глазами;
-- чёрный нос;
-- улыбка с языком.
+- a wide head, the ears far apart;
+- pale cheeks;
+- pale dots over the eyes;
+- a black nose;
+- a smile with the tongue out.
 
-Если примета не помещается в 16 пикселей, бери другую. Первая шиба в этом проекте была нарисована по памяти символами `( o o )` и `(Y)` и вышла похожей на кого угодно. С фотографией получилось со второй попытки.
+If a mark does not fit into 16 pixels, take another one. The first shiba here was drawn from memory with `( o o )` and `(Y)`, and it could have been any animal. With a photograph it took two tries.
 
-## 2. Выбрать цвета
+## 2. Pick the colours
 
-Хватает 5–8 цветов: шерсть, её тень или рисунок, светлое, внутренняя сторона уха, тёмное для глаз и носа, язык.
+Five to eight are enough: the coat, its shade or pattern, a pale one, the inside of an ear, a dark one for the eyes and the nose, the tongue.
 
-- Чёрную шерсть делай тёмно-серой, около `#403C3C`. Настоящий чёрный пропадает на тёмном фоне терминала.
-- Белую делай чуть тёплой, около `#EDE9E3`, иначе она сольётся со светлым фоном.
-- Глаза, нос и рот почти чёрные, `#151210`. Они самые тёмные на рисунке, поэтому мордочку видно и в маленьком размере.
+- Make a black coat dark grey, about `#403C3C`. Real black disappears on a dark terminal.
+- Make a white coat slightly warm, about `#EDE9E3`, or it melts into a light terminal.
+- Eyes, nose and mouth are nearly black, `#151210`. They are the darkest thing in the drawing, which keeps the face readable when it is small.
 
-## 3. Нарисовать мордочку
+## 3. Draw the face
 
-Удобный порядок, строки считаются с нуля:
+An order that works, rows counted from zero:
 
-| Строки | Что там |
+| Rows | What goes there |
 | --- | --- |
-| 0–3 | уши и макушка |
-| 4–5 | лоб, полосы, «брови» |
-| 6–7 | глаза, 2×2 пикселя |
-| 8–9 | нос |
-| 10–11 | рот |
-| 12–13 | подбородок, он уже головы |
+| 0–3 | ears and the top of the head |
+| 4–5 | forehead, stripes, brows |
+| 6–7 | eyes, 2×2 pixels |
+| 8–9 | nose |
+| 10–11 | mouth |
+| 12–13 | chin, narrower than the head |
 
-У зайца и кролика уши занимают пять строк, поэтому остальное сдвинуто вниз.
+The ears of a hare or a rabbit take five rows, so everything else moves down.
 
-Что проверено на этих питомцах:
+What these pets taught:
 
-- Рисунок симметричен. Середина проходит между 8-й и 9-й буквой, поэтому нос шириной 2 или 4 пикселя.
-- Между глазом и светлой «бровью» нужна строка шерсти. Без неё взгляд получается злым.
-- Нос не должен касаться линии рта всей шириной, иначе выйдет одно чёрное пятно. Улыбка складывается из двух уголков и двух коротких чёрточек, как буква `w`.
-- Глаза на тёмной шерсти обведи светлым, иначе их не видно.
-- Если уголки рта повернуть вниз, получится недовольный кот. Для перса это как раз то, что нужно.
+- The face is symmetrical. The middle runs between the 8th and the 9th letter, so a nose is 2 or 4 pixels wide.
+- Leave a row of coat between an eye and a pale brow. Without it the pet looks angry.
+- Don't let the nose meet the mouth at its full width, or both become one black patch. A smile is two corners and two short dashes, like the letter `w`.
+- Put a pale rim around eyes on a dark coat, or nobody will see them.
+- Turn the corners of the mouth down and you get a displeased cat. For the Persian that is the point.
 
-## 4. Добавить выражения
+## 4. Add the looks
 
-Поза перечисляет только те строки, которые отличаются от мордочки:
+A pose lists only the rows that differ from the face:
 
-| Поза | Когда видна | Что меняется |
+| Pose | When it shows | What changes |
 | --- | --- | --- |
-| `left`, `right` | Claude работает | зрачок или блик сдвинут на пиксель |
-| `shut` | моргает и спит | вместо глаз черта в 3 пикселя |
-| `glad` | работа закончена, питомца погладили | глаза дугой `^`, язык |
-| `work` | Claude работает | кадры по 0,6 секунды, по кругу |
+| `left`, `right` | Claude is working | the pupil or its light moves by a pixel |
+| `shut` | a blink, sleep | a dash of 3 pixels in place of each eye |
+| `glad` | the work is done, the pet was petted | the eyes become `^`, the tongue is out |
+| `work` | Claude is working | frames of 0.6 s, round and round |
 
-В `work` живёт характер. Шиба высовывает язык, у кролика дёргается нос, у Клода загорается искра над головой, а Патрик в шести кадрах съедает кочан капусты и два кадра дожёвывает.
+`work` is where the character lives. The shiba sticks its tongue out, the rabbit's nose twitches, Claude gets a spark over its head, and Patrick eats a whole cabbage in six frames and chews for two more.
 
-Глаза и рот держи в разных строках. Тогда взгляд и кадры работы складываются сами: Патрик ест и одновременно смотрит по сторонам.
+Keep the eyes and the mouth in different rows. The looks and the work frames then combine by themselves: Patrick eats and looks around at the same time.
 
-## 5. Записать в проект
+## 5. Put it into the project
 
-1. Рисунок: в файл из `hooks/pets/`, по образцу соседних.
+1. The drawing goes into a file of `hooks/pets/`, like its neighbours:
 
    ```ts
    export const fox: Pet = {
      colors: { O: '#D9703A', F: '#F5EDE2', K: '#151210', P: '#E8798A' },
      face: [
-       // 14 строк по 16 букв
+       // 14 rows of 16 letters
      ],
      left: { 6: '…' },
      right: { 6: '…' },
@@ -80,33 +80,34 @@
    }
    ```
 
-2. Имя: в `PETS` и в одну из групп `KINDS` в `hooks/pets/index.ts`. В группе не больше четырёх питомцев, групп тоже не больше четырёх: столько ответов вмещает окно вопроса в Claude Code.
-3. То же имя: в `types/index.d.ts`.
-4. Слова: в `hooks/locales/ru.ts`. Как его зовут, на что он откликается после `/pet`, что говорит, когда работа закончена.
+2. Its name goes into `PETS` in `hooks/pets/index.ts`. The menu keeps that order.
+3. Its card goes into `hooks/pets/cards.ts`: the name, a line about it, the words `/pet` takes, what it says when the work is done, five numbers for fun.
+4. The same name goes into `types/index.d.ts`.
 
-## 6. Посмотреть глазами
+## 6. Look at it
 
 ```sh
 uv run --no-project --with pillow python tools/draw.py fox.png fox
 ```
 
-Скрипт рисует все позы крупно, а справа тот же питомец примерно в размере терминала, на тёмном и на светлом фоне. Если строка не из 16 букв или у буквы нет цвета, он скажет, какая.
+The script draws every pose large and, at the right, the pet at about its size in a terminal, on dark and on light. It stops at a row that is not 16 letters or a letter with no colour, and says which.
 
-Смотри прежде всего на маленькие справа. Если в маленьком размере породу не узнать, вернись к шагу 1 и усиль одну примету. Добавлять мелочи бесполезно.
+Look at the small ones first. If you can't tell the breed there, go back to step 1 and make one mark stronger. More detail won't help.
 
-## 7. Проверить
+## 7. Check it
 
 ```sh
 claude plugin test .
 claude plugin validate .
 ```
 
-Тест сам проходит по всем питомцам: размер строк, цвета, слова, место в группах. Потом запусти `claude --plugin-dir .` и посмотри на питомца в настоящем терминале.
+The test goes through every pet: the size of its rows, its colours, its words, its card. Then run `claude --plugin-dir .` and look at the pet in a real terminal.
 
-## Как это работает
+## How it works
 
-- `hooks/register.tsx`: место рядом со строкой ввода и команда `/pet`. Если сбоку тесно, питомец садится над строкой ввода. В окне уже 60 колонок его нет.
-- `hooks/pet.tsx`: настроение. Оно зависит от времени, от того, работает ли Claude, и от нажатий мышкой. Пока окно не активно, питомец замирает.
-- `hooks/draw.ts`: превращает буквы в цветные половинки ячеек.
+- `hooks/register.tsx`: the place beside the prompt and the `/pet` command. With no room at the side the pet stands over the prompt. In a window that has neither the room nor 60 columns there is none.
+- `hooks/menu.tsx`: the cards.
+- `hooks/pet.tsx`: the mood. It depends on the time, on whether Claude is working and on clicks. While the window is not in focus the pet keeps still.
+- `hooks/draw.ts`: turns letters into coloured half blocks.
 
-В `pet.tsx` рисование не вызывает `setState`. Claude Code считает рисунок, который каждый раз просит перерисовать себя, зацикленным и убирает его, а при смене размера окна вызовов подряд много.
+Drawing never calls `setState`. Claude Code takes a drawing that asks to be drawn again on every call for a loop and removes it, and resizing a window calls it many times in a row.
