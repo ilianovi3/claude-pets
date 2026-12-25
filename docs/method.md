@@ -80,7 +80,7 @@ Keep the eyes and the mouth in different rows. The looks and the work frames the
    }
    ```
 
-2. Its name goes into `PETS` in `hooks/pets/index.ts`. The menu keeps that order.
+2. Its name goes into `PETS` and into its kind in `KINDS`, both in `hooks/pets/index.ts`. A kind is a card of the menu, the pets in it are its styles. A new kind is a new line there.
 3. Its card goes into `hooks/pets/cards.ts`: the name, a line about it, the words `/pet` takes, what it says when the work is done, five numbers for fun.
 4. The same name goes into `types/index.d.ts`.
 
@@ -106,7 +106,7 @@ The test goes through every pet: the size of its rows, its colours, its words, i
 ## How it works
 
 - `hooks/register.tsx`: the place beside the prompt and the `/pet` command. With no room at the side the pet stands over the prompt. In a window that has neither the room nor 60 columns there is none.
-- `hooks/menu.tsx`: the cards.
+- `hooks/menu.tsx`: the cards, one for each kind.
 - `hooks/pet.tsx`: the mood. It depends on the time, on whether Claude is working and on clicks. While the window is not in focus the pet keeps still.
 - `hooks/draw.ts`: turns letters into coloured half blocks.
 

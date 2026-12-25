@@ -2,7 +2,7 @@ import { expect, test } from 'claude-code/testing'
 
 import { rowOf } from './draw'
 import { seatsOf } from './menu'
-import { ALL, PETS } from './pets'
+import { ALL, KINDS, PETS } from './pets'
 import { CARDS, petOf } from './pets/cards'
 import { HEIGHT, WIDTH } from './pets/pet'
 
@@ -36,8 +36,8 @@ test('every pet is whole: its size, its colours, its words, its card', () => {
     }
 
     const card = CARDS[name]
-    // Inside a card of the menu there are 26 columns, over a pet's head 16.
-    expect(card.about.length <= 26 && card.name.length <= 26).toBe(true)
+    // Inside a card of the menu there are 24 columns, over a pet's head 16.
+    expect(card.about.length <= 24 && card.name.length <= 24).toBe(true)
     expect(card.glad.length <= WIDTH && (card.busy ?? '').length <= WIDTH).toBe(true)
     expect(card.stats.every(x => x >= 0 && x <= 100)).toBe(true)
     for (const word of [card.name, ...card.words]) expect(petOf(` ${word.toUpperCase()} `)).toBe(name)
@@ -100,20 +100,24 @@ test('with no room beside the prompt it stands over it; a narrow window has none
   await narrow.unmount()
 })
 
-test('the menu holds the chosen card at any width', () => {
+test('the menu holds the card in front at any width', () => {
+  const cards = [...Object.keys(KINDS), 'off']
+
   for (const columns of [30, 60, 100, 140, 400]) {
-    for (let at = 0; at <= ALL.length; at++) {
+    for (let at = 0; at < cards.length; at++) {
       const seats = seatsOf(at, columns)
       const end = seats[seats.length - 1]
-      expect(seats.some(x => x.choice === [...ALL, 'off'][at])).toBe(true)
+      expect(seats.some(x => x.choice === cards[at])).toBe(true)
       expect((end?.x ?? 0) + (end?.width ?? 0) <= columns).toBe(true)
     }
   }
 
-  expect(seatsOf(0, 400).length).toBe(ALL.length + 1)
+  expect(seatsOf(0, 140).length).toBe(cards.length)
+  // Every pet stands on one card, once.
+  expect(Object.values(KINDS).flat().sort()).toEqual([...ALL].sort())
 })
 
-test('/pet opens the menu; the keys and the mouse take a pet, and it is kept', async ($, on) => {
+test('/pet opens the menu; the keys and the mouse take a pet and its style', async ($, on) => {
   const kept: unknown[] = []
   const closed: string[] = []
   on('store.set', (_, e) => {
@@ -132,30 +136,53 @@ test('/pet opens the menu; the keys and the mouse take a pet, and it is kept', a
   expect((await $.command.run({ command: 'pet', args: '' } as never)).text).toBe(undefined)
   const ui = await $.ui.mount(MENU)
   await ui.resize({ columns: 140, rows: 39, in: 'menu' })
-  const isBold = async (text: string) => (await ui.findAll({ type: 'Text', in: 'menu', text })).some(x => x.props.bold === true)
-  expect(await isBold('Red shiba')).toBe(true)
+  const press = (key: string) => ui.key({ key, in: 'menu' } as never)
+  const click = (at: number, choice: string, y: number) =>
+    ui.pointer({ type: 'down', x: (seatsOf(at, 140).find(x => x.choice === choice)?.x ?? 0) + 3, y, button: 'left', in: 'menu' })
+  const isFront = async (text: string) => (await ui.findAll({ type: 'Text', in: 'menu', text })).some(x => x.props.bold === true)
+  expect(await isFront('Red shiba')).toBe(true)
 
-  await ui.key({ key: 'right', in: 'menu' })
-  expect(await isBold('Black shiba')).toBe(true)
-  await ui.key({ key: 'return', in: 'menu' })
+  // Down goes through the styles and comes round.
+  for (const name of ['Black shiba', 'Dalmatian', 'Red shiba', 'Black shiba']) {
+    await press('down')
+    expect(await isFront(name)).toBe(true)
+  }
+  await press('return')
   expect(kept).toEqual(['black'])
   expect(closed).toEqual(['pets'])
 
-  // Left of the first card stands the last one, "no pet".
-  await ui.key({ key: 'home', in: 'menu' })
-  await ui.key({ key: 'left', in: 'menu' })
-  await ui.key({ key: 'return', in: 'menu' })
-  expect(kept).toEqual(['black', 'off'])
+  // Another kind, a style back from the first; the dog keeps the style it was left with.
+  await press('right')
+  expect(await isFront('Maine Coon')).toBe(true)
+  await press('up')
+  await press('return')
+  await press('left')
+  expect(await isFront('Black shiba')).toBe(true)
 
-  // A click looks, the second one takes.
-  await ui.key({ key: 'home', in: 'menu' })
-  const dalmatian = seatsOf(0, 140).find(x => x.choice === 'dalmatian')
-  await ui.pointer({ type: 'down', x: (dalmatian?.x ?? 0) + 3, y: 12, button: 'left', in: 'menu' })
-  expect(await isBold('Dalmatian')).toBe(true)
-  expect(kept.length).toBe(2)
-  const again = seatsOf(2, 140).find(x => x.choice === 'dalmatian')
-  await ui.pointer({ type: 'down', x: (again?.x ?? 0) + 3, y: 12, button: 'left', in: 'menu' })
-  expect(kept).toEqual(['black', 'off', 'dalmatian'])
+  // Left of the first card stands the last one, "no pet": it has no styles.
+  await press('left')
+  await press('down')
+  await press('return')
+  expect(kept).toEqual(['black', 'persian', 'off'])
+
+  // A click brings a card to the front, one on the dots turns the style, one on the pet takes it.
+  const top = Math.floor((39 - 19 - 5) / 2)
+  await click(4, 'Rabbit', top + 5)
+  expect(await isFront('Grey rabbit')).toBe(true)
+  await click(2, 'Rabbit', top + 9)
+  expect(await isFront('Patrick')).toBe(true)
+  expect(kept.length).toBe(3)
+  await click(2, 'Rabbit', top + 5)
+  expect(kept[3]).toBe('patrick')
+  await ui.unmount()
+})
+
+test('the menu opens on the pet that is there', async ($, on) => {
+  on('store.set', () => ({ value: undefined }))
+  await $.command.run({ command: 'pet', args: 'ragdoll' } as never)
+  const ui = await $.ui.mount(MENU)
+  await ui.resize({ columns: 140, rows: 39, in: 'menu' })
+  expect((await ui.findAll({ type: 'Text', in: 'menu', text: 'Ragdoll' })).some(x => x.props.bold === true)).toBe(true)
   await ui.unmount()
 })
 

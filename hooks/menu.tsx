@@ -1,23 +1,25 @@
 import type { ClientModule } from 'claude-code'
 
 import { rowsOf } from './draw'
-import { ALL, PETS } from './pets'
-import type { PetName } from './pets'
+import { KINDS, PETS } from './pets'
+import type { Kind, PetName } from './pets'
 import { CARDS, STATS } from './pets/cards'
 
-type Choice = PetName | 'off'
+type Choice = Kind | 'off'
 
-const CHOICES: readonly Choice[] = [...ALL, 'off']
-const CARD = 30
+const CHOICES: readonly Choice[] = [...(Object.keys(KINDS) as Kind[]), 'off']
+const CARD = 28
 const NO_PET = 13
 const GAP = 2
-const BAR = 12
+const BAR = 10
 const TICK_MS = 600
 /** The card's rows with the stats and without them, for a low window. */
 const TALL = 19
 const LOW = 13
 /** The row a chosen card is raised by, a blank one, and three lines of words. */
 const AROUND = 5
+/** The row of a raised card that shows its styles: under the frame, the head line and the pet. */
+const STYLES_ROW = 9
 /** The sky over and under the cards: where, in shares of the free room, and what. */
 const STARS = [
   [0.03, 0.7, '*'], [0.12, 0.2, '·'], [0.22, 0.55, '.'], [0.31, 0.1, '*'], [0.44, 0.8, "'"], [0.52, 0.3, '·'],
@@ -57,21 +59,41 @@ export function seatsOf(at: number, columns: number): Seat[] {
   })
 }
 
-type Board = { at: number; tick: number }
+const stylesOf = (choice: Choice): readonly PetName[] => (choice === 'off' ? [] : KINDS[choice])
+const heightOf = (rows: number) => (rows === 0 || rows >= TALL + AROUND ? TALL : LOW)
+const topOf = (rows: number) => Math.max(0, Math.floor((rows - heightOf(rows) - AROUND) / 2))
+
+/** The card in front, and the style each kind is turned to. */
+type Board = { at: number; tick: number; styles: Partial<Record<Choice, number>> }
 /** Changed in place, as the moods of `pet.tsx` are and for the same reason. */
 const boards = new WeakMap<object, Board>()
 
-const Menu: ClientModule<{ chosen: Choice }, number> = (props, surface) => {
+const Menu: ClientModule<{ chosen: PetName | 'off' }, number> = (props, surface) => {
   const { Box, Text } = surface.elements
   let board = boards.get(surface)
 
   if (!board) {
-    const born: Board = { at: Math.max(0, CHOICES.indexOf(props.chosen)), tick: 0 }
+    const worn = CHOICES.find(x => x === props.chosen || stylesOf(x).some(y => y === props.chosen)) ?? 'off'
+    const born: Board = {
+      at: CHOICES.indexOf(worn),
+      tick: 0,
+      styles: { [worn]: Math.max(0, stylesOf(worn).findIndex(x => x === props.chosen)) },
+    }
     let drawn = 0
-    const redraw = () => surface.setState(++drawn)
-    const take = () => surface.post({ pick: CHOICES[born.at] ?? 'off' })
+    const redraw = () => {
+      surface.setState(++drawn)
+    }
+    const front = () => CHOICES[born.at] ?? 'off'
+    const take = () => surface.post({ pick: stylesOf(front())[born.styles[front()] ?? 0] ?? 'off' })
     const go = (to: number) => {
       born.at = (to + CHOICES.length) % CHOICES.length
+      born.tick = 0
+      redraw()
+    }
+    const turn = (by: number) => {
+      const count = stylesOf(front()).length
+      if (count < 2) return
+      born.styles[front()] = ((born.styles[front()] ?? 0) + by + count) % count
       born.tick = 0
       redraw()
     }
@@ -84,50 +106,54 @@ const Menu: ClientModule<{ chosen: Choice }, number> = (props, surface) => {
     surface.onKey(event => {
       if (event.key === 'left') go(born.at - 1)
       if (event.key === 'right') go(born.at + 1)
-      if (event.key === 'home') go(0)
-      if (event.key === 'end') go(CHOICES.length - 1)
+      if (event.key === 'up') turn(-1)
+      if (event.key === 'down') turn(1)
       if (event.key === 'return') take()
     })
     surface.onPointer(event => {
       if (event.type !== 'down') return
       const seat = seatsOf(born.at, surface.columns).find(x => event.x >= x.x && event.x < x.x + x.width)
       if (!seat) return
-      // The first click looks at a card, the second takes it.
-      if (seat.choice === CHOICES[born.at]) take()
-      else go(CHOICES.indexOf(seat.choice))
+      // The first click brings a card to the front, the second takes it; one on its dots turns the style.
+      if (seat.choice !== front()) go(CHOICES.indexOf(seat.choice))
+      else if (event.y === topOf(surface.rows) + STYLES_ROW && stylesOf(seat.choice).length > 1) turn(1)
+      else take()
     })
     board = born
   }
 
-  const { at, tick } = board
-  const isTall = surface.rows === 0 || surface.rows >= TALL + AROUND
-  const height = isTall ? TALL : LOW
-  const seats = seatsOf(at, surface.columns || 100)
-  const top = Math.max(0, Math.floor((surface.rows - height - AROUND) / 2))
+  const { at, tick, styles } = board
+  const height = heightOf(surface.rows)
+  const isTall = height === TALL
+  const top = topOf(surface.rows)
+  const seats = seatsOf(at, surface.columns || 140)
 
   const cardOf = ({ choice, width }: Seat) => {
     const isAt = choice === CHOICES[at]
-    const isWorn = choice === props.chosen
     const frame = { width, height, borderStyle: 'round', borderColor: isAt ? 'text' : 'inactive', borderDimColor: !isAt, marginTop: isAt ? 0 : 1 }
+    const all = stylesOf(choice)
+    const style = styles[choice] ?? 0
+    const name = all[style]
 
-    if (choice === 'off') {
+    if (!name) {
       return (
         <Box {...frame} flexDirection="column" alignItems="center" justifyContent="center">
           <Text dimColor={!isAt}>no pet</Text>
-          <Text>{isWorn ? '★' : ' '}</Text>
+          <Text>{props.chosen === 'off' ? '★' : ' '}</Text>
         </Box>
       )
     }
 
-    const pet = PETS[choice]
-    const card = CARDS[choice]
+    const pet = PETS[name]
+    const card = CARDS[name]
     const pose = isAt ? (pet.work[tick % pet.work.length] ?? {}) : {}
+    const dots = all.length > 1 ? all.map((_, i) => (i === style ? '●' : '○')).join(' ') : ' '
 
     return (
       <Box {...frame} flexDirection="column" paddingX={1}>
         <Box justifyContent="space-between">
-          <Text>{isWorn ? '★' : ' '}</Text>
-          <Text dimColor>{card.kind}</Text>
+          <Text>{name === props.chosen ? '★' : ' '}</Text>
+          <Text dimColor={!isAt}>{choice}</Text>
         </Box>
         <Box flexDirection="column" alignItems="center">
           {rowsOf(pet, [pose]).map(row => (
@@ -139,19 +165,19 @@ const Menu: ClientModule<{ chosen: Choice }, number> = (props, surface) => {
               ))}
             </Text>
           ))}
+          <Text dimColor={!isAt}>{isAt && all.length > 1 ? `↑ ${dots} ↓` : dots}</Text>
         </Box>
-        <Text> </Text>
         <Text bold={isAt}>{card.name}</Text>
         <Text dimColor>{card.about}</Text>
         {isTall && <Text> </Text>}
         {isTall &&
-          STATS.map((name, i) => {
+          STATS.map((stat, i) => {
             const value = card.stats[i] ?? 0
             const filled = Math.round((value / 100) * BAR)
 
             return (
               <Text>
-                <Text dimColor>{name.padEnd(10)}</Text>
+                <Text dimColor>{stat.padEnd(10)}</Text>
                 <Text backgroundColor={isAt ? 'text' : 'inactive'}>{' '.repeat(filled)}</Text>
                 <Text backgroundColor="userMessageBackground">{' '.repeat(BAR - filled)}</Text>
                 <Text dimColor>{String(value).padStart(4)}</Text>
@@ -164,7 +190,7 @@ const Menu: ClientModule<{ chosen: Choice }, number> = (props, surface) => {
 
   const first = CHOICES.indexOf(seats[0]?.choice ?? 'off')
   const last = first + seats.length
-  const more = `${first > 0 ? `‹ ${first} more` : ''}${first > 0 && last < CHOICES.length ? '   ' : ''}${last < CHOICES.length ? `${CHOICES.length - last} more ›` : ''}`
+  const more = [first > 0 && `‹ ${first} more`, last < CHOICES.length && `${CHOICES.length - last} more ›`].filter(Boolean).join('   ')
 
   const under = top + height + AROUND
   const skies = [[0, top], [under, surface.rows - under]] as const
@@ -192,7 +218,7 @@ const Menu: ClientModule<{ chosen: Choice }, number> = (props, surface) => {
         <Text italic dimColor>
           They see whether Claude is working, never what you write.
         </Text>
-        <Text dimColor>← → to look, Enter to take, Esc to leave</Text>
+        <Text dimColor>← → pet, ↑ ↓ style, Enter to take, Esc to leave</Text>
       </Box>
     </Box>
   )

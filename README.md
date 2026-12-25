@@ -4,7 +4,7 @@ Pixel pets that sit beside the prompt of Claude Code. They watch Claude work, ch
 
 ![The menu that /pet opens](docs/menu.png)
 
-`/pet` opens the menu: arrows to look, Enter to take, Esc to leave. The last card is "no pet". The choice is kept for your next sessions.
+`/pet` opens the menu, a card for each kind: Dog, Cat, Rabbit, Claude. Left and right go through the kinds, up and down change the style on the card, Enter takes the pet, Esc leaves. The last card is "no pet". The choice is kept for your next sessions.
 
 A name works too: `/pet patrick`, `/pet off`.
 
