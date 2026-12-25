@@ -1,8 +1,22 @@
 {
   "name": "pets",
   "version": "1.0.0",
-  "description": "Pixel pets beside the prompt of Claude Code: shibas, a Dalmatian, three cats, a rabbit, Patrick the hare and Claude. They work, wait, sleep and can be petted. /pet picks one. No model calls.",
-  "author": { "name": "ilianovi3" },
+  "description": "Animated pixel pets for the Claude Code terminal: dogs, cats, a rabbit, Patrick the hare and Claude sit beside the prompt and react while Claude works. /pet picks one. No model calls.",
+  "author": {
+    "name": "ilianovi3"
+  },
   "license": "MIT",
-  "types": "./types/index.d.ts"
+  "types": "./types/index.d.ts",
+  "homepage": "https://github.com/ilianovi3/claude-pets",
+  "repository": "https://github.com/ilianovi3/claude-pets",
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "pet",
+    "terminal-pet",
+    "virtual-pet",
+    "pixel-art",
+    "tamagotchi",
+    "fun"
+  ]
 }

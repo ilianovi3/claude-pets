@@ -1,10 +1,14 @@
-<h1><img src="docs/title.png" alt="Claude Pets" width="100%"></h1>
+<h1><img src="docs/title.png" alt="Claude Pets: animated pixel pets for Claude Code" width="100%"></h1>
 
-Pixel pets that sit beside the prompt of Claude Code. They watch Claude work, cheer when it is done and fall asleep after a quiet minute. Click one to pet it.
+**Claude Pets** is a plugin for [Claude Code](https://code.claude.com/docs) that puts an animated pixel pet in your terminal, right beside the prompt. A shiba, a cat, a rabbit, Patrick the hare or Claude itself watches the work, cheers when it is done and falls asleep after a quiet minute. Click it to pet it.
+
+```
+/plugin install pets --marketplace ilianovi3/claude-pets
+```
 
 ![Patrick the hare eats a cabbage beside the prompt while Claude mends a test](docs/working.gif)
 
-## The pets
+## The pets: dogs, cats, rabbits and Claude
 
 ![Nine pets, each at its work: three dogs, three cats, a rabbit, Patrick and Claude](docs/library.gif)
 
@@ -24,7 +28,7 @@ A name works too: `/pet patrick`, `/pet off`.
 
 The cats are the first three of the [Cat Fanciers' Association's popular breeds for 2026](https://cfa.org/cat-talk/most-popular-breeds-for-2026/).
 
-## Install
+## Install the plugin
 
 At the prompt of Claude Code in a terminal:
 
@@ -43,7 +47,17 @@ claude plugin uninstall pets@claude-pets
 
 The pets need the fullscreen terminal layout, which `/tui fullscreen` turns on. Made on Claude Code 2.1.354 and tried on 2.1.358; earlier versions may not show them.
 
-They make no model calls, so they cost nothing from your limit. They don't use the network, and the only thing they store is your choice.
+## Questions
+
+**Do the pets use tokens?** No. They make no model calls, so they cost nothing from your limit.
+
+**What do they see?** Whether Claude is working, and nothing of what you write. They don't use the network, and the only thing they store is which pet you chose.
+
+**Which terminals work?** One with 24-bit colour and Unicode block characters. The pets were drawn in Warp. The Terminal app of macOS places half blocks lower than others, so it gets a drawing of its own. If a pet looks broken in yours, please open an issue.
+
+**The pet is not there.** Turn on the fullscreen layout with `/tui fullscreen`, then type `/pet`. In a narrow window there is no room for one.
+
+**Is it the same as `/buddy`?** No, `/buddy` is Claude Code's own companion. These pets are separate: `/pet off` hides them.
 
 ## Contributing
 

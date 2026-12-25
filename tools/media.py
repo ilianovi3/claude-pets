@@ -1,6 +1,6 @@
-"""The README's pictures: docs/title.png, docs/working.gif, docs/library.gif.
+"""The README's pictures: docs/title.png, docs/working.gif, docs/library.gif; the plugin's icon; docs/social.png for shared links.
 
-    uv run --no-project --with pillow python tools/media.py [title] [working] [library]
+    uv run --no-project --with pillow python tools/media.py [title] [working] [library] [icon] [social]
 
 The pets come from hooks/pets/*.ts and move as hooks/pet.tsx moves them. The terminal is drawn here, with made-up text.
 """
@@ -242,21 +242,28 @@ TITLE = [
 ]
 
 
-def title() -> None:
-    size, gap, space = 9, 2, 6
-    width = sum(space if x is None else 11 + gap for x in TITLE) - gap
-    canvas = Image.new("RGB", ((width + 12) * size, 27 * size), NIGHT)
-    pen = ImageDraw.Draw(canvas)
-    sky(*canvas.size, pen, size // 2)
-    x = 6
+GAP, SPACE = 2, 6
+TITLE_WIDTH = sum(SPACE if x is None else 11 + GAP for x in TITLE) - GAP
+
+
+def letters(pen: ImageDraw.ImageDraw, x0: int, y0: int, size: int) -> None:
+    x = 0
     for letter in TITLE:
         if letter is None:
-            x += space
+            x += SPACE
             continue
         colors, rows = letter
         assert len(rows) == 15 and all(len(r) == 11 for r in rows), [len(r) for r in rows]
-        paint(pen, rows, BOTH | colors, x * size, 6 * size, size)
-        x += 11 + gap
+        paint(pen, rows, BOTH | colors, x0 + x * size, y0, size)
+        x += 11 + GAP
+
+
+def title() -> None:
+    size = 9
+    canvas = Image.new("RGB", ((TITLE_WIDTH + 12) * size, 27 * size), NIGHT)
+    pen = ImageDraw.Draw(canvas)
+    sky(*canvas.size, pen, size // 2)
+    letters(pen, 6 * size, 6 * size, size)
     canvas.save(ROOT / "docs/title.png", optimize=True)
     print(ROOT / "docs/title.png", canvas.size)
 
@@ -368,6 +375,27 @@ def library() -> None:
     save(frames, ROOT / "docs/library.gif")
 
 
+def icon() -> None:
+    canvas = Image.new("RGB", (1024, 1024), NIGHT)
+    hare = PETS["patrick"]
+    paint(ImageDraw.Draw(canvas), rows_of(hare, hare["work"][0]), hare["colors"], 64, 120, 56)
+    canvas.save(ROOT / ".claude-plugin/icon.png", optimize=True)
+
+
+def social() -> None:
+    canvas = Image.new("RGB", (1280, 640), NIGHT)
+    pen = ImageDraw.Draw(canvas)
+    sky(*canvas.size, pen, 4)
+    letters(pen, (1280 - TITLE_WIDTH * 8) // 2, 120, 8)
+    shown = ["red", "maineCoon", "ragdoll", "rabbit", "patrick", "claude"]
+    for i, name in enumerate(shown):
+        pet = PETS[name]
+        paint(pen, rows_of(pet, pet["work"][0] if name == "patrick" else {}), pet["colors"], 88 + i * 192, 310, 9)
+    pen.text((640, 520), "Animated pixel pets for the Claude Code terminal", font=ImageFont.truetype(MENLO, 30), fill=TEXT, anchor="mm")
+    canvas.save(ROOT / "docs/social.png", optimize=True)
+
+
 if __name__ == "__main__":
-    for what in sys.argv[1:] or ["title", "working", "library"]:
-        {"title": title, "working": working, "library": library}[what]()
+    known = {"title": title, "working": working, "library": library, "icon": icon, "social": social}
+    for what in sys.argv[1:] or known:
+        known[what]()

@@ -1,11 +1,14 @@
 {
   "name": "claude-pets",
-  "owner": { "name": "ilianovi3" },
+  "description": "Animated pixel pets for the Claude Code terminal",
+  "owner": {
+    "name": "ilianovi3"
+  },
   "plugins": [
     {
       "name": "pets",
       "source": "./",
-      "description": "Pixel pets beside the prompt of Claude Code, picked with /pet"
+      "description": "Animated pixel pets for the Claude Code terminal: dogs, cats, a rabbit, Patrick the hare and Claude sit beside the prompt and react while Claude works. /pet picks one."
     }
   ]
 }
