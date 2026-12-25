@@ -65,7 +65,7 @@ A pose lists only the rows that differ from the face:
 | `glad` | the work is done, the pet was petted | the eyes become `^`, the tongue is out |
 | `work` | Claude is working | frames of 0.6 s, round and round |
 
-`work` is where the character lives. The shiba sticks its tongue out, the rabbit's nose twitches, Claude gets a spark over its head, and Patrick eats a whole cabbage in six frames and chews for two more.
+`work` is where the character lives. The shiba sticks its tongue out, the rabbit's nose twitches, Claude types with both arms, and Patrick eats a whole cabbage in six frames and chews for two more.
 
 Keep the eyes and the mouth in different rows. The looks and the work frames then combine by themselves: Patrick eats and looks around at the same time.
 
@@ -99,6 +99,8 @@ uv run --no-project --with pillow python tools/draw.py fox.png fox
 
 The script draws every pose large and, at the right, the pet at about its size in a terminal, on dark and on light. It stops at a row that is not 16 letters or a letter with no colour, and says which.
 
+![Every pet in every pose](pets.png)
+
 Look at the small ones first. If you can't tell the breed there, go back to step 1 and make one mark stronger. More detail won't help.
 
 ## 7. Check it
@@ -109,6 +111,8 @@ claude plugin validate .
 ```
 
 The test goes through every pet: the size of its rows, its colours, its words, its card. Then run `claude --plugin-dir .` and look at the pet in a real terminal.
+
+`tools/media.py` makes the pictures of the README again: the title, the terminal, the shelf of pets.
 
 ## How it works
 

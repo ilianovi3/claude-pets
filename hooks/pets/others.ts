@@ -64,9 +64,9 @@ export const patrick: Pet = {
   ],
 }
 
-/** Claude: eyes, arms, four legs and a spark over the head while it thinks. */
+/** Claude: eyes, four legs, and arms that type while it works. */
 export const claude: Pet = {
-  colors: { C: '#D97757', K: '#1F1A17', S: '#F0B49C' },
+  colors: { C: '#D97757', K: '#1F1A17' },
   face: [
     '................',
     '................',
@@ -89,7 +89,7 @@ export const claude: Pet = {
   // Both arms up.
   glad: { 4: 'C.CCCCCCCCCCCC.C', 5: 'CCCCCCCCCCCCCCCC', 6: '..CCKCCCCCCKCC..', 7: '..CKCKCCCCKCKC..', 8: '..CCCCCCCCCCCC..', 9: '..CCCCCCCCCCCC..' },
   work: [
-    { 1: '.......SS.......', 2: '.......SS.......', 13: '...C......C.....' },
-    { 0: '......S..S......', 1: '.......SS.......', 2: '.......SS.......', 3: '......S..S......', 13: '.....C......C...' },
+    { 8: 'CCCCCCCCCCCCCC..', 10: '..CCCCCCCCCCCCCC', 13: '...C......C.....' },
+    { 8: '..CCCCCCCCCCCCCC', 10: 'CCCCCCCCCCCCCC..', 13: '.....C......C...' },
   ],
 }

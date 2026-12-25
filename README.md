@@ -1,10 +1,16 @@
-# claude-pets
+<h1><img src="docs/title.png" alt="Claude Pets" width="100%"></h1>
 
 Pixel pets that sit beside the prompt of Claude Code. They watch Claude work, cheer when it is done and fall asleep after a quiet minute. Click one to pet it.
 
-![The menu that /pet opens](docs/menu.png)
+![Patrick the hare eats a cabbage beside the prompt while Claude mends a test](docs/working.gif)
+
+## The pets
+
+![Nine pets, each at its work: three dogs, three cats, a rabbit, Patrick and Claude](docs/library.gif)
 
 `/pet` opens the menu, a card for each kind: Dog, Cat, Rabbit, Claude. Left and right go through the kinds, up and down change the style on the card, Enter takes the pet, Esc leaves. The last card is "no pet". The choice is kept for your next sessions.
+
+![The menu that /pet opens](docs/menu.png)
 
 A name works too: `/pet patrick`, `/pet off`.
 
@@ -14,7 +20,7 @@ A name works too: `/pet patrick`, `/pet off`.
 | Maine Coon, Ragdoll, Persian | follows with its eyes, blinks, sometimes shows its tongue |
 | Rabbit | twitches its nose |
 | Patrick the hare | eats a cabbage, then the next one |
-| Claude | shuffles its legs, a spark over its head |
+| Claude | types with both arms |
 
 The cats are the first three of the [Cat Fanciers' Association's popular breeds for 2026](https://cfa.org/cat-talk/most-popular-breeds-for-2026/).
 
@@ -35,8 +41,6 @@ They make no model calls, so they cost nothing from your limit. They don't use t
 ## Draw your own
 
 [docs/method.md](docs/method.md) goes from a photograph to a finished pet, with the tricks that worked here and the mistakes already made.
-
-![Every pet in every pose](docs/pets.png)
 
 ## About
 

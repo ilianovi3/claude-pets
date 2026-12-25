@@ -1,0 +1,373 @@
+"""The README's pictures: docs/title.png, docs/working.gif, docs/library.gif.
+
+    uv run --no-project --with pillow python tools/media.py [title] [working] [library]
+
+The pets come from hooks/pets/*.ts and move as hooks/pet.tsx moves them. The terminal is drawn here, with made-up text.
+"""
+import re
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+from draw import pets
+
+ROOT = Path(__file__).parent.parent
+MENLO = "/System/Library/Fonts/Menlo.ttc"
+NIGHT = "#0D1319"
+TEXT, DIM, FAINT = "#D6DADF", "#8A9199", "#3C454E"
+TICK = 600
+STARS = [(3, 70, "*"), (9, 12, "."), (17, 88, "+"), (24, 6, "*"), (33, 93, "."), (41, 9, "."), (48, 90, "*"), (57, 5, "+"), (66, 94, "."),
+         (74, 10, "*"), (83, 89, "."), (90, 7, "."), (96, 60, "*"), (98, 25, "."), (1.5, 30, ".")]
+
+PETS = pets(ROOT / "hooks" / "pets")
+CARDS = {
+    key: (name, glad)
+    for key, name, glad in re.findall(r"^  (\w+): \{ name: '([^']+)'.*?glad: '([^']+)'", (ROOT / "hooks/pets/cards.ts").read_text("utf-8"), re.M)
+}
+
+
+def sky(width: int, height: int, pen: ImageDraw.ImageDraw, size: int) -> None:
+    for x, y, star in STARS:
+        a, b = int(x / 100 * width), int(y / 100 * height)
+        arms = {"*": [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)], "+": [(0, 0), (1, 0)], ".": [(0, 0)]}[star]
+        for dx, dy in arms:
+            pen.rectangle((a + dx * size, b + dy * size, a + dx * size + size - 1, b + dy * size + size - 1), fill="#4A5661" if star == "*" else FAINT)
+
+
+def pose_of(pet: dict, tick: int, mood: str) -> dict[int, str]:
+    """As hooks/pet.tsx: the work frame, a look aside, joy, a blink."""
+    pose: dict[int, str] = {}
+    if mood == "works":
+        pose |= pet["work"][tick % len(pet["work"])]
+        pose |= [pet["left"], {}, pet["right"]][tick // 3 % 3]
+    if mood == "glad":
+        pose |= pet["glad"]
+    elif tick % 9 == 8:
+        pose |= pet["shut"]
+    return pose
+
+
+def paint(pen: ImageDraw.ImageDraw, rows: list[str], colors: dict[str, str], x0: int, y0: int, size: int) -> None:
+    for y, row in enumerate(rows):
+        for x, letter in enumerate(row):
+            if letter != ".":
+                a, b = x0 + x * size, y0 + y * size
+                pen.rectangle((a, b, a + size - 1, b + size - 1), fill=colors[letter])
+
+
+def rows_of(pet: dict, pose: dict[int, str]) -> list[str]:
+    return [pose.get(i, row) for i, row in enumerate(pet["face"])]
+
+
+def save(frames: list[tuple[Image.Image, int]], to: Path) -> None:
+    """Equal neighbours make one longer frame; one palette for all, so nothing flickers."""
+    joined: list[list] = []
+    for image, ms in frames:
+        if joined and joined[-1][0].tobytes() == image.tobytes():
+            joined[-1][1] += ms
+        else:
+            joined.append([image, ms])
+    some = [joined[i * len(joined) // 12][0] for i in range(12)]
+    sheet = Image.new("RGB", (some[0].width, some[0].height * 12))
+    for i, image in enumerate(some):
+        sheet.paste(image, (0, i * image.height))
+    palette = sheet.quantize(255, dither=Image.Dither.NONE)
+    flat = [image.quantize(palette=palette, dither=Image.Dither.NONE) for image, _ in joined]
+    flat[0].save(to, save_all=True, append_images=flat[1:], duration=[ms for _, ms in joined], loop=0, optimize=False, disposal=1)
+    print(to, f"{to.stat().st_size // 1024} KB, {len(joined)} frames, {sum(ms for _, ms in joined) / 1000:.1f} s")
+
+
+# ---- The title: every letter is one of the pets, and the last one is Patrick's cabbage. ----
+
+BOTH = {"k": "#151210", "w": "#FFFFFF"}
+CAT_E = [
+    "...........",
+    ".a.......a.",
+    "aia.....aia",
+    "aaaabbbaaaa",
+    "aaaabbbaaaa",
+    "aaakaaakaaa",
+    "accccnccccc",
+    "aaaa.......",
+    "aaaa.......",
+    "aaaaaaaa...",
+    "aaaaaaaa...",
+    "aaaa.......",
+    "aaaaaaaaaaa",
+    "aaaaaaaaaaa",
+    "ccccccccccc",
+]
+TITLE = [
+    ({"a": "#D97757"}, [
+        "...........",
+        "...........",
+        "...........",
+        ".aaaaaaaaaa",
+        "aaaaaaaaaaa",
+        "aaakaaakaaa",
+        "aaakaaakaaa",
+        "aaaa.......",
+        "aaaa.......",
+        "aaaa.......",
+        "aaaa.......",
+        "aaaa.......",
+        "aaaaaaaaaaa",
+        "aaaaaaaaaaa",
+        ".aaaaaaaaaa",
+    ]),
+    # The tail is the letter's stem.
+    ({"a": "#D98B45", "c": "#F5E7D0", "n": "#151210"}, [
+        ".ccc.......",
+        "cccc.......",
+        "aacc.......",
+        "aaaa.......",
+        "aaaa.......",
+        "aaaa.......",
+        "aaaa.......",
+        "aaaa.......",
+        "aaaa.......",
+        "aaaa.a...a.",
+        "aaaaaaaaaaa",
+        "aaaaakaaaka",
+        "aaaacccnccc",
+        "aaaacckckcc",
+        "aaaaccccccc",
+    ]),
+    ({"a": "#5A5553", "i": "#A8938C", "b": "#C98F56", "c": "#F5E7D0", "n": "#151210"}, [
+        "a.........a",
+        "aa.......aa",
+        "aia.....aia",
+        "aaaaaaaaaaa",
+        "aabbaaabbaa",
+        "aaakaaakaaa",
+        "accccncccca",
+        "accckckccca",
+        "aaaa...aaaa",
+        "aaaa...aaaa",
+        "aaaaaaaaaaa",
+        "aaaaaaaaaaa",
+        "aaaa...aaaa",
+        "aaaa...aaaa",
+        "cccc...cccc",
+    ]),
+    ({"a": "#B9B2AC", "i": "#E8A9A6", "c": "#F3EFEA", "n": "#D9777A"}, [
+        ".aa.....aa.",
+        "aiia...aiia",
+        "aiia...aiia",
+        "aiia...aiia",
+        "aiia...aiia",
+        "aiia...aiia",
+        "aiia...aiia",
+        "aiia...aiia",
+        "aaaa...aaaa",
+        "aaaaaaaaaaa",
+        "aaakaaakaaa",
+        "aaaacccaaaa",
+        "aacccncccaa",
+        "aacckckccaa",
+        ".aacccccaa.",
+    ]),
+    ({"a": "#EDE9E3", "b": "#5A5350", "n": "#151210"}, [
+        "...........",
+        "...........",
+        "...........",
+        "aaaaaaaaa..",
+        "abbaaaaaaa.",
+        "abakaaakaaa",
+        "aaaaanaaaaa",
+        "aaaa...aaaa",
+        "aaba...aaaa",
+        "abba...aaaa",
+        "aaaa...abaa",
+        "aaaa...abba",
+        "aaaaaaaaaaa",
+        "aaabbaaaaa.",
+        "aaaabaaaa..",
+    ]),
+    ({"a": "#EDBB82", "b": "#DDA063", "i": "#F2C3B4", "c": "#FCEBD3", "n": "#E07F80"}, CAT_E),
+    None,
+    ({"a": "#B4B0AC", "b": "#77706D", "i": "#E9BDB2", "c": "#F6F2EC", "n": "#E58F92"}, [
+        "b.........b",
+        "aa.......aa",
+        "aia.....aia",
+        "aaabababaaa",
+        "aaabababaaa",
+        "aaakaaakaaa",
+        "bccccnccccb",
+        "aaaa...aaaa",
+        "aaaa...aaaa",
+        "aaaaaaaaaaa",
+        "aaaaaaaaaa.",
+        "aaaa.......",
+        "bbbb.......",
+        "aaaa.......",
+        "cccc.......",
+    ]),
+    ({"a": "#A58A79", "b": "#F5EEE4", "i": "#E9BDB2", "c": "#F5EEE4", "n": "#E58F92"}, CAT_E),
+    ({"a": "#B8875A", "d": "#5A4A40", "i": "#E0B9A0", "c": "#F0E3D0", "g": "#7CB342", "y": "#C5E17A", "v": "#4E8B2C"}, [
+        "..dd...dd..",
+        "..ai...ia..",
+        "..ai...ia..",
+        "aaaaaaaaaaa",
+        "aaaaaaaaaaa",
+        "aaakaaakaaa",
+        "ccccgggcccc",
+        "...gygyg...",
+        "...ygvgy...",
+        "...gyvyg...",
+        "...aaaaa...",
+        "...aaaaa...",
+        "...aaaaa...",
+        "...aaaaa...",
+        "...ccccc...",
+    ]),
+    ({"a": "#7CB342", "y": "#C5E17A", "v": "#4E8B2C"}, [
+        "...........",
+        "...........",
+        "...yy.yy...",
+        ".aayaayaaaa",
+        "aayaaayaaya",
+        "aaakaaakaaa",
+        "aaaakkkaaaa",
+        "ayaa.......",
+        "aaaaaaaaaa.",
+        ".aayaaavaaa",
+        ".......aava",
+        ".......avaa",
+        "vaaavaaavaa",
+        "avaaavavaaa",
+        "vvvvvvvvvv.",
+    ]),
+]
+
+
+def title() -> None:
+    size, gap, space = 9, 2, 6
+    width = sum(space if x is None else 11 + gap for x in TITLE) - gap
+    canvas = Image.new("RGB", ((width + 12) * size, 27 * size), NIGHT)
+    pen = ImageDraw.Draw(canvas)
+    sky(*canvas.size, pen, size // 2)
+    x = 6
+    for letter in TITLE:
+        if letter is None:
+            x += space
+            continue
+        colors, rows = letter
+        assert len(rows) == 15 and all(len(r) == 11 for r in rows), [len(r) for r in rows]
+        paint(pen, rows, BOTH | colors, x * size, 6 * size, size)
+        x += 11 + gap
+    canvas.save(ROOT / "docs/title.png", optimize=True)
+    print(ROOT / "docs/title.png", canvas.size)
+
+
+# ---- Claude at work, Patrick beside it. ----
+
+COLUMNS, ROWS, CW, CH = 100, 27, 10, 20
+ORANGE, GREEN, RED = "#D97757", "#6CC070", "#E0707A"
+ASK = "fix the login test, it fails at midnight"
+# When it comes, in ms after Enter, and the runs of a line.
+SCRIPT = [
+    (900, [("● ", TEXT), ("I'll read the test and the code it covers.", TEXT)]),
+    (900, []),
+    (1900, [("● ", GREEN), ("Read 2 files", TEXT)]),
+    (1900, []),
+    (3600, [("● ", GREEN), ("Update", "bold"), ("(src/session.ts)", TEXT)]),
+    (3600, [("  └ Added 1 line, removed 1 line", DIM)]),
+    (3600, [("     41 - ", RED), ("return expires.getDate() > now.getDate()", RED)]),
+    (3600, [("     41 + ", GREEN), ("return expires.getTime() > now.getTime()", GREEN)]),
+    (3600, []),
+    (5600, [("● ", GREEN), ("Bash", "bold"), ("(npm test)", TEXT)]),
+    (8000, [("  └ 42 passed", DIM)]),
+    (8000, []),
+    (9600, [("● ", TEXT), ("Fixed. It compared days where it had to compare moments.", TEXT)]),
+]
+DONE = 9600
+
+
+def working() -> None:
+    plain, bold, small = ImageFont.truetype(MENLO, 16), ImageFont.truetype(MENLO, 16, index=1), ImageFont.truetype(MENLO, 15)
+    hare = PETS["patrick"]
+    typed_at, step = 700, 60
+    enter = typed_at + len(ASK) * step + 500
+    enter += -enter % TICK
+    end = enter + DONE + 4800
+    frames = []
+
+    for ms in range(0, end, 60):
+        canvas = Image.new("RGB", (COLUMNS * CW, ROWS * CH), NIGHT)
+        pen = ImageDraw.Draw(canvas)
+        since = ms - enter
+        is_working = 0 <= since < DONE
+
+        def put(row: float, column: int, runs: list[tuple[str, str]]) -> None:
+            x = column * CW
+            for text, color in runs:
+                for letter in text:
+                    pen.text((x, int(row * CH)), letter, font=bold if color == "bold" else plain, fill=TEXT if color == "bold" else color)
+                    x += CW
+
+        put(1, 2, [("Claude Code", "bold")])
+        put(2, 2, [("~/projects/my-app", DIM)])
+        if since >= 0:
+            pen.rectangle((CW, int(3.9 * CH), (5 + len(ASK)) * CW, 5 * CH), fill="#252D35")
+            put(4, 2, [("> ", DIM), (ASK, TEXT)])
+            for i, (at, runs) in enumerate(SCRIPT):
+                if since >= at:
+                    put(6 + i, 2, runs)
+        if is_working:
+            star = "·+*✻*+"[since // 120 % 6]
+            below = 6 + sum(since >= at for at, _ in SCRIPT)
+            put(below, 2, [(f"{star} Nibbling…", ORANGE), (f" ({since // 1000 + 1}s · ↓ {0.3 + since / 4000:.1f}k tokens)", DIM)])
+        # The prompt keeps clear of the pet, as in Claude Code.
+        for row in (20.4, 22.6):
+            pen.line((CW, int(row * CH), 80 * CW, int(row * CH)), fill="#5B6570", width=1)
+        text = "" if since >= 0 else ASK[: max(0, (ms - typed_at) // step)]
+        put(21, 2, [("> ", DIM), (text, TEXT)])
+        if ms // 540 % 2 == 0 or 0 < len(text) < len(ASK):
+            pen.rectangle(((4 + len(text)) * CW, 21 * CH, (5 + len(text)) * CW - 1, 22 * CH), fill="#9AA3AD")
+        put(23, 2, [("esc to interrupt" if is_working else "? for shortcuts", DIM)])
+
+        tick = (ms - enter) // TICK
+        mood = "works" if is_working else "glad" if DONE <= since < DONE + 7 * TICK else "waits"
+        word = {"works": "crunch", "glad": CARDS["patrick"][1], "waits": ""}[mood]
+        paint(pen, rows_of(hare, pose_of(hare, tick, mood)), hare["colors"], 82 * CW, int(18.2 * CH), CW)
+        pen.text((90 * CW, int(17.4 * CH)), word, font=small, fill=DIM, anchor="mm")
+        frames.append((canvas, 60))
+    save(frames, ROOT / "docs/working.gif")
+
+
+# ---- Every pet there is. ----
+
+SHELF = [("Dog", ["red", "black", "dalmatian"]), ("Cat", ["maineCoon", "ragdoll", "persian"]), ("Rabbit", ["rabbit", "patrick"]), ("Claude", ["claude"])]
+
+
+def library() -> None:
+    size, width, height = 9, 290, 222
+    name_font, kind_font = ImageFont.truetype(MENLO, 16), ImageFont.truetype(MENLO, 14)
+    order = [(kind, name) for kind, names in SHELF for name in names]
+    assert sorted(n for _, n in order) == sorted(PETS), "a pet is missing on the shelf"
+    frames = []
+    for tick in range(24):
+        canvas = Image.new("RGB", (width * 3 + 40, height * 3 + 30), NIGHT)
+        pen = ImageDraw.Draw(canvas)
+        sky(*canvas.size, pen, 3)
+        for i, (kind, name) in enumerate(order):
+            x, y = 20 + i % 3 * width, 15 + i // 3 * height
+            pet = PETS[name]
+            # Each finishes its work at its own time; Patrick needs two cabbages of eight frames.
+            own = (tick + (i * 5) % 8) % 24
+            mood = "works" if own < 16 else "glad" if own < 21 else "waits"
+            pen.rounded_rectangle((x + 8, y + 8, x + width - 8, y + height - 8), 6, fill=NIGHT, outline="#2C363F", width=1)
+            paint(pen, rows_of(pet, pose_of(pet, own, mood)), pet["colors"], x + (width - 16 * size) // 2, y + 36, size)
+            pen.text((x + 22, y + 18), kind, font=kind_font, fill="#6B7681")
+            word = CARDS[name][1] if mood == "glad" else "crunch" if name == "patrick" and mood == "works" else ""
+            pen.text((x + width - 22, y + 18), word, font=kind_font, fill=DIM, anchor="ra")
+            pen.text((x + width // 2, y + height - 30), CARDS[name][0], font=name_font, fill=TEXT, anchor="mm")
+        frames.append((canvas, TICK))
+    save(frames, ROOT / "docs/library.gif")
+
+
+if __name__ == "__main__":
+    for what in sys.argv[1:] or ["title", "working", "library"]:
+        {"title": title, "working": working, "library": library}[what]()
