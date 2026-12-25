@@ -37,8 +37,6 @@ A name works too, with a view after it or without: `/pet patrick`, `/pet persian
 
 The faces do smaller things: a tongue, a nose, an ear, and Patrick still eats.
 
-Maine Coon, Ragdoll and Persian are the first three of the [Cat Fanciers' Association's popular breeds for 2026](https://cfa.org/cat-talk/most-popular-breeds-for-2026/).
-
 ## Install the plugin
 
 At the prompt of Claude Code in a terminal:
