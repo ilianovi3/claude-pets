@@ -348,8 +348,10 @@ def working() -> None:
 
 # ---- Every pet there is. ----
 
-SHELF = [("Dog", ["red", "black", "dalmatian"]), ("Cat", ["maineCoon", "ragdoll", "persian"]), ("Rabbit", ["rabbit", "patrick"]), ("Elephant", ["elephant"]),
-         ("Claude", ["claude"])]
+SHELF = [
+    (kind, re.findall(r"'(\w+)'", names))
+    for kind, names in re.findall(r"^  (\w+): \[(.*)\],$", (ROOT / "hooks/pets/index.ts").read_text("utf-8"), re.M)
+]
 
 
 def library() -> None:

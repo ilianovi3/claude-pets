@@ -1,0 +1,38 @@
+# Draws docs/library.gif, the GIF with every pet, again when a pet is added or changed.
+name: Library GIF
+
+on:
+  push:
+    branches: [main]
+    paths: ["hooks/pets/**", "tools/draw.py", "tools/media.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: library
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    # macOS has the font of the picture.
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Draw every pet
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pillow==12.2.0
+          "$RUNNER_TEMP/venv/bin/python" tools/media.py library
+      - name: Commit the GIF if it changed
+        run: |
+          if git diff --quiet -- docs/library.gif; then
+            echo "The GIF is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Library GIF: every pet as it is now" -- docs/library.gif
+          git push

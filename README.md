@@ -82,7 +82,7 @@ To add a pet:
    claude plugin validate .
    ```
 
-5. Add a line to `CHANGELOG.md` and open a pull request with the picture from step 3 and a screenshot of the terminal.
+5. Leave `docs/library.gif` alone: GitHub draws it again with your pet after the merge. Add a line to `CHANGELOG.md` and open a pull request with the picture from step 3 and a screenshot of the terminal.
 
 What a pull request should keep:
 
