@@ -1,29 +1,42 @@
 import type { Pet } from './pet'
 
+/** A ginger lop: the ears hang to the chin, and fly up when it is glad. */
 export const rabbit: Pet = {
-  colors: { G: '#B9B2AC', F: '#F3EFEA', I: '#E8A9A6', N: '#D9777A', K: '#151210', W: '#FFFFFF', P: '#E8798A', T: '#FFFFFF' },
+  colors: {
+    O: '#DB954F', H: '#E8B06F', E: '#A8744C', D: '#7C5238', L: '#F2D2A3', W: '#FFFAF0', N: '#E58F92', T: '#9A6240', K: '#1E1512', B: '#EFA583',
+    P: '#E8798A',
+  },
   face: [
-    '...GG......GG...',
-    '..GIIG....GIIG..',
-    '..GIIG....GIIG..',
-    '..GIIG....GIIG..',
-    '...GGGGGGGGGG...',
-    '..GGGGGGGGGGGG..',
-    '.GGGGGGGGGGGGGG.',
-    '.GGKKGGGGGGKKGG.',
-    '.GGKKGGFFGGKKGG.',
-    '.GFFFFFNNFFFFFG.',
-    '.FFFFFFKKFFFFFF.',
-    '.GFFFKKFFKKFFFG.',
-    '..GFFFFTTFFFFG..',
-    '....FFFFFFFF....',
+    '................',
+    '...EE.HHHH.EE...',
+    '..EEEHHHHHHEEE..',
+    '.EEDHHHHHHHHDEE.',
+    '.EEDOOOOOOOODEE.',
+    'EEDOOOOOOOOOODEE',
+    'EEDOKKOOOOKKODEE',
+    'EEDOKKOOOOKKODEE',
+    'EEDOOOLNNLOOODEE',
+    'EEDBBTLTTLTBBDEE',
+    'EEDLLLTLLTLLLDEE',
+    'EEE.LLLWWLLL.EEE',
+    '.EE..LLWWLL..EE.',
+    '................',
   ],
-  left: { 7: '.GGWKGGGGGGWKGG.' },
-  right: { 7: '.GGKWGGGGGGKWGG.' },
-  shut: { 7: '.GGGGGGGGGGGGGG.', 8: '.GKKKGGFFGGKKKG.' },
-  glad: { 7: '.GGKGGGGGGGGKGG.', 8: '.GKGKGGFFGGKGKG.', 11: '.GFFFKKPPKKFFFG.' },
-  // The nose twitches.
-  work: [{}, { 8: '.GGKKGGNNGGKKGG.', 9: '.GFFFFFKKFFFFFG.', 10: '.FFFFFFFFFFFFFF.' }],
+  left: { 6: 'EEDKKOOOOKKOODEE', 7: 'EEDKKOOOOKKOODEE' },
+  right: { 6: 'EEDOOKKOOOOKKDEE', 7: 'EEDOOKKOOOOKKDEE' },
+  shut: { 6: 'EEDOOOOOOOOOODEE', 7: 'EEDKKKOOOOKKKDEE' },
+  glad: {
+    0: 'EE............EE', 1: 'EDE...HHHH...EDE', 2: '.EDEHHHHHHHHEDE.', 3: '..EDHHHHHHHHDE..', 4: '...DOOOOOOOOD...', 5: '...OOOOOOOOOO...',
+    6: '...OKOOOOOOKO...', 7: '...KOKOOOOKOK...', 8: '...OOOLNNLOOO...', 9: '...BBTLTTLTBB...', 10: '...LLLTPPTLLL...', 11: '....LLLWWLLL....',
+    12: '.....LLWWLL.....',
+  },
+  // The nose twitches, then the tip of an ear.
+  work: [
+    {},
+    { 8: 'EEDOOONNNNOOODEE', 9: 'EEDBBLTTTTLBBDEE', 10: 'EEDLLTLLLLTLLDEE' },
+    {},
+    { 10: 'EEDLLLTLLTLLLEE.', 11: 'EEE.LLLWWLLL....', 12: '.EE..LLWWLL.....' },
+  ],
 }
 
 /** Patrick, the hare: a cabbage goes while Claude works, and then there is another. */

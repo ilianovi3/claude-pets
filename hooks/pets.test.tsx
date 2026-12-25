@@ -178,7 +178,7 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
   const cardCount = Object.keys(KINDS).length + 1
   const rabbit = Object.keys(KINDS).indexOf('Rabbit')
   await click(cardCount - 1, 'Rabbit', top + 5)
-  expect(await isFront('Grey rabbit')).toBe(true)
+  expect(await isFront('Lop rabbit')).toBe(true)
   await click(rabbit, 'Rabbit', top + 9)
   expect(await isFront('Patrick')).toBe(true)
   expect(kept.length).toBe(3)

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 (2026-12-25)
+
+- The rabbit is a ginger lop: hanging ears, a pink nose, two front teeth. (Opus 5.6)
+
 ## 1.2.1 (2026-12-25)
 
 - Claude is the first card of the menu. (Opus 5.6)
