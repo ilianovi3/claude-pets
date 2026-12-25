@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 (2026-12-25)
+
+- A snowman: it snows on its hat while Claude works. (Opus 5.6)
+- The GIF with every pet is drawn again on GitHub when a pet is added or changed. (Opus 5.6)
+
 ## 1.1.0 (2026-12-25)
 
 - An elephant: it drinks through its trunk and makes a fountain. (Opus 5.6)
