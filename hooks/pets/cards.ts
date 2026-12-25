@@ -37,6 +37,7 @@ export const CARDS: Record<PetName, Card> = {
   builder: { name: 'Builder Claude', about: 'ships a snowman a day', words: ['builder'], glad: 'ta-da!', stats: [44, 90, 13, 28, 47] },
   thrower: { name: 'Snowball Claude', about: 'never misses the fir', words: ['snowball', 'thrower'], glad: 'gotcha!', stats: [92, 21, 94, 17, 39] },
   astronaut: { name: 'Space Claude', about: 'lost all its weight', words: ['space', 'astronaut'], glad: 'wheee!', busy: 'floating', stats: [12, 87, 30, 76, 5] },
+  blaster: { name: 'Blaster Claude', about: 'asteroids and bugs only', words: ['blaster', 'laser'], glad: 'pew pew!', stats: [81, 43, 97, 8, 24] },
 }
 
 /** The pet a person means by a word, or nothing. */

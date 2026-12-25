@@ -228,6 +228,44 @@ export const astronautWhole: Pet = {
   ],
 }
 
+/** The one with a blaster: an asteroid comes, a shot, and the recoil carries it up. */
+export const blasterWhole: Pet = {
+  isFree: true,
+  colors: {
+    C: '#D97757', K: '#1F1A17', G: '#9FD8F5', W: '#EEF3F7', I: '#9FB0C4', Y: '#F5D76E', P: '#8C7B70', R: '#E0484F', B: '#4F8FE0', V: '#5F524A', X: '#5BE36A', L: '#E6FFE0',
+  },
+  face: [
+    '................',
+    '.......Y........',
+    '............I...',
+    '.GGGGGGG........',
+    'GCCCCCCCG.....Y.',
+    'GCKCCCKCG.......',
+    'GCKCCCKCG.......',
+    'GCCCCCCCGRRR....',
+    'GCCCCCCCGRYRYX..',
+    '.WRWBBWWWRR.....',
+    '.WWWWWWWWR......',
+    '.WW..WW.........',
+    '.II..II.........',
+    '.I..............',
+  ],
+  left: {},
+  right: {},
+  shut: { 5: 'GCCCCCCCG.......', 6: 'GCKKCKKCG.......' },
+  glad: { 2: '.GGGGGGG....I...', 3: 'GCCCCCCCG.......', 4: 'GCKCCCKCG.....Y.', 5: 'GKCKCKCKG.......', 6: 'GCCCCCCCGRRR....', 7: 'GCCCCCCCGRYRYX..', 8: '.WRWBBWWWRR.....', 9: '.WWWWWWWWR......', 10: '.WW...WW........', 11: 'II....II........', 12: '................' },
+  work: [
+    { 5: 'GCCKCCCKG.......', 6: 'GCCKCCCKG.......', 8: 'GCCCCCCCGRYRYX.P', 9: '.WRWBBWWWRR....P' },
+    { 0: '..W.............', 5: 'GCCKCCCKG.......', 6: 'GCCKCCCKG.......', 7: 'GCCCCCCCGRRR...P', 8: 'GCCCCCCCGRYRYXPP', 9: '.WRWBBWWWRR...PV', 10: '.WWWWWWWWR.....P', 11: '.WW...WW........', 12: 'II....II...W....', 13: '................' },
+    { 0: '.W..............', 1: '......Y.........', 2: '...........I....', 4: 'GCCCCCCCG.......', 5: 'GCCKCCCKG.......', 6: 'GCCKCCCKG.......', 7: 'GCCCCCCCGRRRXX.P', 8: 'GCCCCCCCGRYRYLPP', 9: '.WRWBBWWWRR.XXPV', 10: '.WWWWWWWWR.....P', 12: '.II..II...W.....', 13: 'I...............' },
+    { 0: '.W..............', 1: '................', 2: '................', 4: 'GCCCCCCCG....Y..', 5: 'GCCCCCCCG.......', 6: 'GCKKCKKCG...X...', 7: 'GCCCCCCCGRRR.XXX', 8: 'GCCCCCCCGRYRYLLL', 9: '.WRWBBWWWRR..XXX', 10: '.WWWWWWWWR..X.PP', 12: '.II..II...W.....', 13: 'I...............' },
+    { 1: '.....Y..........', 2: '.GGGGGGG..I.....', 3: 'GCCCCCCCG.......', 4: 'GCCKCCCKG...Y.X.', 5: 'GCCKCCCKG...X..X', 6: 'GCCCCCCCGRRR.YYY', 7: 'GCCCCCCCGRYRYYLL', 8: '.WRWBBWWWRR..YLL', 9: '.WWWWWWWWR...YLL', 10: '.WW...WW....XYYY', 11: 'II....II.......X', 12: '..............X.', 13: '...............I' },
+    { 0: 'W...............', 1: '.GGGGGGG........', 2: 'GCCCCCCCG.I.....', 3: 'GCCKCCCKG.......', 4: 'GCCKCCCKG...Y...', 5: 'GCCCCCCCGRRR.P..', 6: 'GCCCCCCCGRYRYX.P', 7: '.WRWBBWWWRR...Y.', 8: '.WWWWWWWWR..P..X', 9: '.WW..WW......YYP', 10: '.II..II.........', 11: '............P.P.', 12: '.........W......', 13: '................' },
+    { 0: '...............W', 1: '.GGGGGGG........', 2: 'GCCCCCCCGI......', 3: 'GCKCCCKCG.......', 4: 'GKCKCKCKG...P..P', 5: 'GCCCCCCCGRRR....', 6: 'GCCCCCCCGRYRIX..', 7: '.WRWBBWWWRR.....', 8: '.WWWWWWWWR......', 9: '.WW...WW........', 10: 'II....II........', 11: '................', 12: '........W......P', 13: '............P.I.' },
+    { 0: '...............W', 1: '................', 2: '.GGGGGGG........', 3: 'GCCCCCCCG.......', 4: 'GCKCCCKCG..Y....', 5: 'GKCKCKCKG.......', 6: 'GCCCCCCCGRRR....', 7: 'GCCCCCCCGRYRYX..', 8: '.WRWBBWWWRR.....', 9: '.WWWWWWWWR......', 10: '.WW..WW.........', 11: '.II..II.........', 12: '........W.......', 13: '..............I.' },
+  ],
+}
+
 /** The cowboy, close, with a straw. */
 export const cowboy: Pet = {
   colors: {
@@ -412,5 +450,37 @@ export const astronaut: Pet = {
     {},
     { 0: 'W...GGGGGGGG....', 8: '.GCCCCCCCCCCCCGY', 9: '.GCCCCCCCCCCCCG.', 12: '.WWWRWWWWBBBWWW.' },
     { 0: 'W...GGGGGGGG..Y.', 1: '...G........G...', 3: '.G.CCCCCCCCCW.G.', 8: '.GCCCCCCCCCCCCGY' },
+  ],
+}
+
+/** The one with a blaster, close. */
+export const blaster: Pet = {
+  colors: {
+    C: '#D97757', K: '#1F1A17', G: '#9FD8F5', W: '#EEF3F7', I: '#9FB0C4', Y: '#F5D76E', R: '#E0484F', B: '#4F8FE0', X: '#5BE36A', L: '#E6FFE0',
+  },
+  face: [
+    '....GGGGGGGG..Y.',
+    '...G........G..Y',
+    '..GCCCCCCCCWCG..',
+    'WG.CCCCCCCCCW.G.',
+    '.GCCKKCCCCKKCCG.',
+    '.GCCKKCCCCKKCCG.',
+    '.GCCKKCCCCKKCCG.',
+    '.GCCKKCCCCKKCCG.',
+    '.GCCCCCCCCCCCCG.',
+    'WGCCCCCCCCCCCCG.',
+    '..GGGGRRRRRRGG..',
+    '.WWWXRYRYRRRRWW.',
+    '.WWWYWWWWBRRRWW.',
+    '.IIIIIIIIIIRRII.',
+  ],
+  left: { 4: '.GCKKCCCCKKCCCG.', 5: '.GCKKCCCCKKCCCG.', 6: '.GCKKCCCCKKCCCG.', 7: '.GCKKCCCCKKCCCG.' },
+  right: { 4: '.GCCCKKCCCCKKCG.', 5: '.GCCCKKCCCCKKCG.', 6: '.GCCCKKCCCCKKCG.', 7: '.GCCCKKCCCCKKCG.' },
+  shut: { 4: '.GCCCCCCCCCCCCG.', 5: '.GCCCCCCCCCCCCG.', 6: '.GCCCCCCCCCCCCG.', 7: '.GCKKKKCCKKKKCG.' },
+  glad: { 4: '.GCCCCCCCCCCCCG.', 6: '.GCKCCKCCKCCKCG.', 7: '.GCKCCKCCKCCKCG.', 10: 'XXXXXGRRRRRRGG..', 11: 'LLLLLRYRYRRRRWW.', 12: 'XXXXXWWWWBRRRWW.' },
+  work: [
+    {},
+    { 0: 'W...GGGGGGGG....', 8: '.GCCCCCCCCCCCCGY', 9: '.GCCCCCCCCCCCCG.', 12: '.WWWRWWWWBRRRWW.' },
+    { 0: 'W...GGGGGGGG..Y.', 1: '...G........G...', 3: '.G.CCCCCCCCCW.G.', 8: '.GCCCCCCCCCCCCGY', 10: 'XXXXXGRRRRRRGG..', 11: 'LLLLLRYRYRRRRWW.', 12: 'XXXXXWWWWBRRRWW.' },
   ],
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.0 (2026-12-25)
+
+- Blaster Claude: weightless, in a suit, with a laser and an asteroid. (Opus 5.6)
+
 ## 2.1.0 (2026-12-25)
 
 - Six more Claudes, each with a story: a cowboy, an angler, a lifter, a builder of snowmen, a snowball thrower and an astronaut. (Opus 5.6)
