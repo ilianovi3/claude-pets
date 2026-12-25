@@ -383,15 +383,35 @@ def icon() -> None:
 
 
 def social() -> None:
+    """The terminal of working.gif, closer: the title over it, Patrick large beside the prompt."""
     canvas = Image.new("RGB", (1280, 640), NIGHT)
     pen = ImageDraw.Draw(canvas)
-    sky(*canvas.size, pen, 4)
-    letters(pen, (1280 - TITLE_WIDTH * 8) // 2, 120, 8)
-    shown = ["red", "maineCoon", "ragdoll", "rabbit", "patrick", "claude"]
-    for i, name in enumerate(shown):
-        pet = PETS[name]
-        paint(pen, rows_of(pet, pet["work"][0] if name == "patrick" else {}), pet["colors"], 88 + i * 192, 310, 9)
-    pen.text((640, 520), "Animated pixel pets for the Claude Code terminal", font=ImageFont.truetype(MENLO, 30), fill=TEXT, anchor="mm")
+    plain, bold = ImageFont.truetype(MENLO, 25), ImageFont.truetype(MENLO, 25, index=1)
+    left, cell = 56, 15
+
+    def put(y: int, runs: list[tuple[str, str]]) -> None:
+        x = left
+        for text, color in runs:
+            for letter in text:
+                pen.text((x, y), letter, font=bold if color == "bold" else plain, fill=TEXT if color == "bold" else color)
+                x += cell
+
+    letters(pen, left, 48, 8)
+    put(192, [("Animated pixel pets for Claude Code", DIM)])
+    pen.rectangle((left - 12, 262, left + (len(ASK) + 2) * cell + 12, 302), fill="#252D35")
+    put(267, [("> ", DIM), (ASK, TEXT)])
+    put(332, [("● ", GREEN), ("Update", "bold"), ("(src/session.ts)", TEXT)])
+    put(368, [("  41 + ", GREEN), ("return expires.getTime() > now.getTime()", GREEN)])
+    put(428, [("✻ Nibbling…", ORANGE), (" (5s · ↓ 1.5k tokens)", DIM)])
+    for y in (492, 556):
+        pen.line((left - 12, y, 872, y), fill="#5B6570", width=2)
+    put(509, [("> ", DIM), ("/pet", TEXT)])
+    pen.rectangle((left + 6 * cell, 508, left + 7 * cell - 1, 540), fill="#9AA3AD")
+    put(572, [("esc to interrupt", DIM)])
+
+    hare = PETS["patrick"]
+    paint(pen, rows_of(hare, hare["work"][0]), hare["colors"], 896, 316, 20)
+    pen.text((1056, 282), "crunch", font=plain, fill=DIM, anchor="mm")
     canvas.save(ROOT / "docs/social.png", optimize=True)
 
 
