@@ -24,7 +24,7 @@ const MENU = {
 
 test('every drawing has its size and its colours, whole and face', () => {
   for (const [view, name] of VIEWS.flatMap(x => ALL.map(y => [x, y] as const))) {
-    const { colors, face, left, right, shut, glad, work } = PETS[view][name]
+    const { colors, face, left, right, shut, glad, work, isFree } = PETS[view][name]
     const poses = [left, right, shut, glad, ...work]
     expect(face.length).toBe(HEIGHT)
     expect(work.length > 0).toBe(true)
@@ -36,6 +36,8 @@ test('every drawing has its size and its colours, whole and face', () => {
     }
 
     // The eyes keep rows of their own: a look aside covers a work frame there, and the two would mix.
+    // A free one looks where its story goes, and has no look aside.
+    if (isFree) expect([left, right]).toEqual([{}, {}])
     const looks = new Set([left, right].flatMap(x => Object.keys(x)))
     expect(work.flatMap(x => Object.keys(x)).filter(x => looks.has(x)).map(x => `${view} ${name} ${x}`)).toEqual([])
   }

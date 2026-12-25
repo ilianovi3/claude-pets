@@ -15,6 +15,8 @@ export type Pet = {
   glad: Pose
   /** What it does while Claude works, a frame every 0.6 s, round and round. */
   work: readonly Pose[]
+  /** Its work moves the eyes too, so no look and no blink is laid over it. */
+  isFree?: true
 }
 
 export const WIDTH = 16

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0 (2026-12-25)
+
+- Six more Claudes, each with a story: a cowboy, an angler, a lifter, a builder of snowmen, a snowball thrower and an astronaut. (Opus 5.6)
+- A pet's work can move its eyes too (`isFree`). (Opus 5.6)
+- The method asks for two or three references first, best of all pixel art, and tells how to draw a story. (Opus 5.6)
+
 ## 2.0.1 (2026-12-25)
 
 - The faces of the cats are drawn anew, as the whole cats look. (Opus 5.6)

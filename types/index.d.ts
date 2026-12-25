@@ -15,6 +15,12 @@ export type Chosen =
   | 'elephant'
   | 'snowman'
   | 'claude'
+  | 'cowboy'
+  | 'angler'
+  | 'lifter'
+  | 'builder'
+  | 'thrower'
+  | 'astronaut'
 
 /** The whole pet, or its face. */
 export type View = 'whole' | 'face'

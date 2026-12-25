@@ -6,6 +6,10 @@ Every pet is drawn twice: **whole**, from the ears to the paws, and its **face**
 
 ## 1. Look at a real one
 
+If Claude draws the pet for you, send it two or three pictures before it starts, from Pinterest for example. Pixel art works best: it already shows what such an animal keeps at this size. Say what you like in each one: the pose, the eyes, the colours.
+
+The pictures are there to learn from. The drawing itself is made anew, since this repository is public and the art in them belongs to somebody.
+
 Open two or three photographs and write down five marks that tell the breed from across a room. For a shiba:
 
 - a wide head, the ears far apart;
@@ -96,7 +100,14 @@ A pose lists only the rows that differ from the face:
 
 `work` is where the character lives. The shiba sticks its tongue out, the rabbit's nose twitches, Claude types with both arms, the cats swing their tails and knead, the elephant makes a fountain, and Patrick eats a whole cabbage in six frames and chews for two more.
 
-Keep the rows of the eyes for the eyes: no work frame changes them, and a tail or a raised ear stays below or above. The looks and the work frames then combine by themselves: Patrick eats and looks around at the same time. The tests check it.
+A pet can also have a story instead of one motion. Cowboy Claude swings a lasso, throws it, catches a cactus and is glad, in eight frames. For that:
+
+- Tell it in one line first, with a beginning and an end: "the float goes under, the rod bends, out comes a fish".
+- Make the hero smaller, nine pixels wide, and give the other six columns to the thing it works with.
+- Let the eyes follow that thing. Set `isFree: true` and leave `left` and `right` empty: the frames then own every row, and no look or blink is laid over them.
+- Look at the still first frame too. It is what people see while Claude waits, so the hat, the rod or the bar has to be in it.
+
+Without `isFree`, keep the rows of the eyes for the eyes: no work frame changes them, and a tail or a raised ear stays below or above. The looks and the work frames then combine by themselves: Patrick eats and looks around at the same time. The tests check it.
 
 ## 6. Put it into the project
 

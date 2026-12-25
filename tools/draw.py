@@ -34,7 +34,7 @@ def pets(folder: Path) -> dict[str, dict]:
             for row in [*face, *(r for p in [*eyes.values(), *work] for r in p.values())]:
                 assert len(row) == WIDTH, f"{name}: {row!r} is {len(row)} wide"
                 assert set(row) <= {".", *colors}, f"{name}: {row!r} has a letter with no colour"
-            found[name] = {"colors": colors, "face": face, **eyes, "work": work}
+            found[name] = {"colors": colors, "face": face, **eyes, "work": work, "free": "  isFree: true,\n" in body}
     return found
 
 

@@ -62,10 +62,11 @@ const Drawn: ClientModule<{ isWorking: boolean; pet: PetName; view: View; isAppl
 
   const poses: Pose[] = []
   if (isBusy && !isStill) {
-    poses.push(pet.work[tick % pet.work.length] ?? {}, [pet.left, {}, pet.right][Math.floor(tick / 3) % 3] ?? {})
+    poses.push(pet.work[tick % pet.work.length] ?? {})
+    if (!pet.isFree) poses.push([pet.left, {}, pet.right][Math.floor(tick / 3) % 3] ?? {})
   }
   if (isGlad) poses.push(pet.glad)
-  else if (isAsleep || isBlinking) poses.push(pet.shut)
+  else if (isAsleep || (isBlinking && !(isBusy && pet.isFree))) poses.push(pet.shut)
 
   const word = isPetted ? '<3' : isGlad ? CARDS[props.pet].glad : isAsleep ? (tick % 2 ? 'z' : 'z Z') : isBusy ? (CARDS[props.pet].busy ?? '') : ''
 

@@ -1,4 +1,18 @@
 import { blackCat, lilacCat, maineCoon, persian, ragdoll, smokeCat } from './cats'
+import {
+  angler,
+  anglerWhole,
+  astronaut,
+  astronautWhole,
+  builder,
+  builderWhole,
+  cowboy,
+  cowboyWhole,
+  lifter,
+  lifterWhole,
+  thrower,
+  throwerWhole,
+} from './claudes'
 import { black, dalmatian, red } from './dogs'
 import { elephant } from './elephant'
 import { claude, claudeWhole, patrick, rabbit } from './others'
@@ -20,7 +34,28 @@ import {
   snowmanWhole,
 } from './whole'
 
-const FACES = { claude, red, black, dalmatian, maineCoon, ragdoll, persian, blackCat, smokeCat, lilacCat, rabbit, patrick, elephant, snowman }
+const FACES = {
+  claude,
+  cowboy,
+  angler,
+  lifter,
+  builder,
+  thrower,
+  astronaut,
+  red,
+  black,
+  dalmatian,
+  maineCoon,
+  ragdoll,
+  persian,
+  blackCat,
+  smokeCat,
+  lilacCat,
+  rabbit,
+  patrick,
+  elephant,
+  snowman,
+}
 export type PetName = keyof typeof FACES
 export const ALL = Object.keys(FACES) as PetName[]
 
@@ -32,6 +67,12 @@ export type View = (typeof VIEWS)[number]
 export const PETS: Record<View, Record<PetName, Pet>> = {
   whole: {
     claude: claudeWhole,
+    cowboy: cowboyWhole,
+    angler: anglerWhole,
+    lifter: lifterWhole,
+    builder: builderWhole,
+    thrower: throwerWhole,
+    astronaut: astronautWhole,
     red: redWhole,
     black: blackWhole,
     dalmatian: dalmatianWhole,
@@ -51,7 +92,7 @@ export const PETS: Record<View, Record<PetName, Pet>> = {
 
 /** The cards of the menu, left to right, and the styles each one goes through. */
 export const KINDS = {
-  Claude: ['claude'],
+  Claude: ['claude', 'cowboy', 'angler', 'lifter', 'builder', 'thrower', 'astronaut'],
   Dog: ['red', 'black', 'dalmatian'],
   Cat: ['maineCoon', 'ragdoll', 'persian', 'blackCat', 'smokeCat', 'lilacCat'],
   Rabbit: ['rabbit', 'patrick'],

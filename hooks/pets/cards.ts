@@ -31,6 +31,12 @@ export const CARDS: Record<PetName, Card> = {
   elephant: { name: 'Elephant', about: 'never forgets a test', words: [], glad: 'toot!', busy: 'splash', stats: [22, 85, 31, 60, 93] },
   snowman: { name: 'Snowman', about: 'afraid of a hot reload', words: [], glad: 'hooray!', busy: 'brrr', stats: [15, 80, 26, 68, 37] },
   claude: { name: 'Claude', about: 'yes, that one', words: [], glad: 'done', stats: [50, 99, 11, 1, 0] },
+  cowboy: { name: 'Cowboy Claude', about: 'ropes bugs, not cattle', words: ['cowboy'], glad: 'yee-haw!', stats: [88, 54, 61, 20, 33] },
+  angler: { name: 'Angler Claude', about: 'waits for the build', words: ['angler', 'fishing'], glad: 'got one!', busy: 'shh', stats: [6, 100, 4, 65, 58] },
+  lifter: { name: 'Lifter Claude', about: 'does the heavy lifting', words: ['lifter', 'gym'], glad: 'new record!', busy: 'one more', stats: [70, 60, 22, 40, 96] },
+  builder: { name: 'Builder Claude', about: 'ships a snowman a day', words: ['builder'], glad: 'ta-da!', stats: [44, 90, 13, 28, 47] },
+  thrower: { name: 'Snowball Claude', about: 'never misses the fir', words: ['snowball', 'thrower'], glad: 'gotcha!', stats: [92, 21, 94, 17, 39] },
+  astronaut: { name: 'Space Claude', about: 'lost all its weight', words: ['space', 'astronaut'], glad: 'wheee!', busy: 'floating', stats: [12, 87, 30, 76, 5] },
 }
 
 /** The pet a person means by a word, or nothing. */

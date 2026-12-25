@@ -46,6 +46,8 @@ def pose_of(pet: dict, tick: int, mood: str) -> dict[int, str]:
     if mood == "works":
         pose |= pet["work"][tick % len(pet["work"])]
         pose |= [pet["left"], {}, pet["right"]][tick // 3 % 3]
+        if pet["free"]:
+            return pose
     if mood == "glad":
         pose |= pet["glad"]
     elif tick % 9 == 8:
@@ -362,15 +364,16 @@ def library() -> None:
     name_font, kind_font = ImageFont.truetype(MENLO, 16), ImageFont.truetype(MENLO, 14)
     order = [(kind, name) for kind, names in SHELF for name in names]
     assert sorted(n + v for _, n in order for v in ("", "Whole")) == sorted(PETS), "a pet is missing on the shelf, or one of its views"
-    across = -(-len(order) // 2)
-    aside = (across * 2 - len(order)) * width // 2
+    across = 7
+    down = -(-len(order) // across)
+    aside = (across * down - len(order)) * width // 2
     frames = []
     for tick in range(24):
-        canvas = Image.new("RGB", (width * across + 40, height * 2 + 30), NIGHT)
+        canvas = Image.new("RGB", (width * across + 40, height * down + 30), NIGHT)
         pen = ImageDraw.Draw(canvas)
         sky(*canvas.size, pen, 3)
         for i, (kind, name) in enumerate(order):
-            x, y = 20 + i % across * width + i // across * aside, 15 + i // across * height
+            x, y = 20 + i % across * width + (aside if i // across == down - 1 else 0), 15 + i // across * height
             # Whole, then the face.
             pet = PETS[name + "Whole" if tick < 12 else name]
             # Each finishes its work at its own time; Patrick needs two cabbages of eight frames.
