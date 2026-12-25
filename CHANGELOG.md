@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.10.0 (2026-12-26)
+
+- Laptop Claude: headphones, a desk, code on the screen, an error and a green tick. (Opus 5.6)
+- In the menu the dots of a kind with more than ten styles keep to one line. (Opus 5.6)
+
 ## 2.9.1 (2026-12-25)
 
 - A new person starts with Claude, which changes its style every five minutes. (Opus 5.6)

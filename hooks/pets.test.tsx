@@ -1,7 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { rowOf } from './draw'
-import { UNDER, actionsLine, seatsOf, shuffleLine } from './menu'
+import { ROOM, UNDER, actionsLine, dotsOf, seatsOf, shuffleLine } from './menu'
 import { ALL, KINDS, PETS, VIEWS } from './pets'
 import { CARDS, petOf } from './pets/cards'
 import { HEIGHT, WIDTH } from './pets/pet'
@@ -128,6 +128,12 @@ test('the menu holds the card in front at any width', () => {
   }
 
   expect(seatsOf(0, 400).length).toBe(cards.length)
+  // The dots of a kind stay on one line of its card.
+  for (const { length } of Object.values(KINDS)) {
+    const dots = dotsOf(length - 1, length, true)
+    expect(dots.length <= ROOM).toBe(true)
+    expect(dots.replace(/[^●○]/g, '').length).toBe(length > 1 ? length : 0)
+  }
   // Every pet stands on one card, once.
   expect(Object.values(KINDS).flat().sort()).toEqual([...ALL].sort())
 })

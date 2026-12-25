@@ -342,6 +342,44 @@ export const detectiveWhole: Pet = {
   ],
 }
 
+/** The one with a laptop types, meets an error, mends it and has a green tick. */
+export const coderWhole: Pet = {
+  isFree: true,
+  colors: {
+    C: '#D97757', D: '#B65C40', K: '#1F1A17', B: '#3FB59B', H: '#66737E', M: '#C3CCD4', Q: '#8592A1', N: '#2F4270', W: '#9A6B47', V: '#6E4A30', P: '#EE7FA0', L: '#7CC4EE', Y: '#F5D76E', F: '#FFF6E6', R: '#E0484F', G: '#3FA65C',
+  },
+  face: [
+    '................',
+    '................',
+    '................',
+    '................',
+    '.HHHHHHH..MMMMMM',
+    'HCCCCCCCH.PPNNNN',
+    'BCKCCCKCB.NLLLNN',
+    'BCKCCCKCB.NYYYYN',
+    'BCCCCCCCBCNNNNNN',
+    'CCCCCCCCCQQQQQQQ',
+    'CCCCCCCCCWWWWWWW',
+    '.DVVVVVD..V...V.',
+    '....V..D..V...V.',
+    '..VVVVV...V...V.',
+  ],
+  left: {},
+  right: {},
+  shut: { 6: 'BCCCCCCCB.NLLLNN', 7: 'BCKKCKKCB.NYYYYN' },
+  glad: { 3: '.HHHHHHH........', 4: 'HCCCCCCCHCMMMMMM', 5: 'BCKCCCKCB.GGGGFG', 6: 'BKCKCKCKB.GGGFGG', 7: 'BCCCCCCCB.FGFGGG', 8: 'CCCCCCCCC.GFGGGG', 10: '.D.....D.WWWWWWW', 11: '.VVVVVVD..V...V.', 12: '....V.....V...V.' },
+  work: [
+    { 6: 'BCKCCCKCB.NNNNNN', 7: 'BCKCCCKCB.NNNNNN' },
+    { 6: 'BCCCCCCCB.NLLLNN', 7: 'BCKCCCKCB.NNNNNN', 8: 'BCKCCCKCB.NNNNNN', 9: 'CCCCCCCCCCQQQQQQ', 12: '.D..V.....V...V.' },
+    {},
+    { 6: 'BCCCCCCCB.NLLLNN', 8: 'BCKCCCKCB.FFFNNN', 9: 'CCCCCCCCCCQQQQQQ', 12: '.D..V.....V...V.' },
+    { 5: 'HCCCCCCCH.RFRRFR', 6: 'BCKCCCKCB.RRRRRR', 7: 'BCKCCCKCBCRRFFRR', 8: 'BCCCCCCCB.RFRRFR' },
+    { 5: 'HCCCCCCCH.RFRRFR', 6: 'BCCCCCCCB.RRRRRR', 7: 'BCKKCKKCBCRRFFRR', 8: 'BCCCCCCCB.RFRRFR' },
+    { 6: 'BCCCCCCCB.NLLLNN', 8: 'BCKCCCKCB.FFFNNN', 9: 'CCCCCCCCCCQQQQQQ', 12: '.D..V.....V...V.' },
+    { 3: '.HHHHHHH........', 4: 'HCCCCCCCHCMMMMMM', 5: 'BCKCCCKCB.GGGGFG', 6: 'BKCKCKCKB.GGGFGG', 7: 'BCCCCCCCB.FGFGGG', 8: 'CCCCCCCCC.GFGGGG', 10: '.D.....D.WWWWWWW', 11: '.VVVVVVD..V...V.', 12: '....V.....V...V.' },
+  ],
+}
+
 /** The cowboy, close, with a straw. */
 export const cowboy: Pet = {
   colors: {
@@ -626,5 +664,36 @@ export const detective: Pet = {
     { 5: '.CCCCCCCYLLFFYC.', 6: '.CCKKCCCYLKKFYC.', 7: '.CCKKCCCYKKKFYC.', 8: '.CCKKCCCYKKKFYC.', 9: '.CCKKCCCYKKKFYC.' },
     { 6: '.CCCCKKCYFKKKYC.', 7: '.CCCCKKCYFKKKYC.', 8: '.CCCCKKCYFKKKYC.', 9: '.CCCCKKCYFKKKYC.' },
     { 5: '.CCCCCCCYFFFLYC.', 6: '.CCCCKKCYFKKKYC.', 7: '.CCCCKKCYFKKKYC.', 8: '.CCCCKKCYFKKKYC.', 9: '.CCCCKKCYFKKKYC.', 10: '.CCCCCCCYFFLLYC.' },
+  ],
+}
+
+/** The one with a laptop, close, behind the lid. */
+export const coder: Pet = {
+  colors: {
+    C: '#D97757', K: '#1F1A17', B: '#3FB59B', H: '#66737E', M: '#C3CCD4', Q: '#8592A1', G: '#3FA65C', E: '#F0A98C',
+  },
+  face: [
+    '................',
+    '..HHHHHHHHHHHH..',
+    '.HCCCCCCCCCCCCH.',
+    '.HCCCCCCCCCCCCH.',
+    'BBCCCCCCCCCCCCBB',
+    'BBCCKKCCCCKKCCBB',
+    'BBCCKKCCCCKKCCBB',
+    'BBCCKKCCCCKKCCBB',
+    'BBCCKKCCCCKKCCBB',
+    '.CCCCCCCCCCCCCC.',
+    '.CQQQQQQQQQQQQC.',
+    '.CMMMMMCCMMMMMC.',
+    '.CMMMMMCCMMMMMC.',
+    '.CMMMMMMMMMMMMC.',
+  ],
+  left: { 5: 'BBCKKCCCCKKCCCBB', 6: 'BBCKKCCCCKKCCCBB', 7: 'BBCKKCCCCKKCCCBB', 8: 'BBCKKCCCCKKCCCBB' },
+  right: { 5: 'BBCCCKKCCCCKKCBB', 6: 'BBCCCKKCCCCKKCBB', 7: 'BBCCCKKCCCCKKCBB', 8: 'BBCCCKKCCCCKKCBB' },
+  shut: { 5: 'BBCCCCCCCCCCCCBB', 6: 'BBCCCCCCCCCCCCBB', 7: 'BBCCCCCCCCCCCCBB', 8: 'BBCKKKKCCKKKKCBB' },
+  glad: { 5: 'BBCCCCCCCCCCCCBB', 7: 'BBCKCCKCCKCCKCBB', 8: 'BBCKCCKCCKCCKCBB', 11: '.CMMMMMGGMMMMMC.', 12: '.CMMMMMGGMMMMMC.' },
+  work: [
+    { 9: '.CCEEEEEEEEEECC.' },
+    { 9: '.CCCEEEEEEEECCC.' },
   ],
 }

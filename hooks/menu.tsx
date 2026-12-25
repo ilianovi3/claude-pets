@@ -12,6 +12,8 @@ type Choice = Kind | 'off'
 
 const CHOICES: readonly Choice[] = [...(Object.keys(KINDS) as Kind[]), 'off']
 const CARD = 28
+/** What a card holds in a row: without its frame and the padding. */
+export const ROOM = CARD - 4
 const NO_PET = 13
 const GAP = 2
 const TICK_MS = 600
@@ -78,6 +80,15 @@ export function shuffleLine(minutes: string, favourites: number, views: boolean,
   ]
 
   return placed(parts, columns)
+}
+
+/** A dot for each style, arrows round them on the card in front; close together when the card is too narrow for gaps. */
+export function dotsOf(style: number, count: number, isAt: boolean): string {
+  if (count < 2) return ' '
+  const dots = Array.from({ length: count }, (_, i) => (i === style ? '●' : '○'))
+  const line = (between: string) => (isAt ? `↑ ${dots.join(between)} ↓` : dots.join(between))
+
+  return line(' ').length > ROOM ? line('') : line(' ')
 }
 
 const widthOf = (choice: Choice) => (choice === 'off' ? NO_PET : CARD)
@@ -288,7 +299,6 @@ const Menu: ClientModule<Props, number> = (props, surface) => {
     const pet = PETS[view][name]
     const card = CARDS[name]
     const pose = isAt ? (pet.work[tick % pet.work.length] ?? {}) : {}
-    const dots = all.length > 1 ? all.map((_, i) => (i === style ? '●' : '○')).join(' ') : ' '
 
     return (
       <Box {...frame} flexDirection="column" paddingX={1}>
@@ -306,7 +316,7 @@ const Menu: ClientModule<Props, number> = (props, surface) => {
               ))}
             </Text>
           ))}
-          <Text dimColor={!isAt}>{isAt && all.length > 1 ? `↑ ${dots} ↓` : dots}</Text>
+          <Text dimColor={!isAt}>{dotsOf(style, all.length, isAt)}</Text>
           <Text bold={isAt} dimColor={!isAt}>
             {card.name}
           </Text>

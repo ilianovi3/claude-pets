@@ -28,6 +28,7 @@ export type Chosen =
   | 'blaster'
   | 'beach'
   | 'detective'
+  | 'coder'
 
 /** The whole pet, or its face. */
 export type View = 'whole' | 'face'
