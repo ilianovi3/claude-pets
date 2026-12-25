@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-25)
+
+- The cats' eyes have no glint: a tall pupil in the colour of the breed. (Opus 5.6)
+
 ## 1.0.0 (2026-12-25)
 
 - Nine pets beside the prompt: two shibas, a Dalmatian, a Maine Coon, a Ragdoll, a Persian, a rabbit, Patrick the hare, Claude. (Opus 5.6)

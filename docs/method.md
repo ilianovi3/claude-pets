@@ -49,7 +49,7 @@ What these pets taught:
 
 To make a pet sweet, as the cats are:
 
-- Eyes of 3×3 pixels, low on the face: dark, one white pixel for the light at the top, one of the eye's colour at the bottom. A whole row of colour under the pupil looks like a tear.
+- Eyes of 3×3 pixels, low on the face: a tall dark pupil with the eye's colour round it and one pixel of colour on top. A row of colour under the pupil looks like a tear.
 - A nose of 2×1 pixels in pink, and the mouth in a soft brown such as `#A07C78`. A black nose makes a cat look like a dog.
 - A pale pink pixel on each cheek.
 - A face that narrows towards the chin, and tall ears.
