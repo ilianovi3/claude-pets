@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.0 (2026-12-25)
+
+- Beach Claude: a lounger, an umbrella, the sea and its tide. (Opus 5.6)
+
 ## 2.4.0 (2026-12-25)
 
 - A red fox, an arctic fox and a ghost that fades and comes back with a boo. (Opus 5.6)

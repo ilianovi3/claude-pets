@@ -266,6 +266,44 @@ export const blasterWhole: Pet = {
   ],
 }
 
+/** The one on the beach naps and sips, until the tide comes for its feet. */
+export const beachWhole: Pet = {
+  isFree: true,
+  colors: {
+    C: '#D97757', D: '#B65C40', K: '#1F1A17', R: '#E0484F', F: '#FFF6E6', Y: '#F5D76E', U: '#2F7FB8', L: '#7CC4EE', N: '#E8CF9A', M: '#C3CCD4', B: '#3FB59B', W: '#9A6B47', G: '#39405E', O: '#F2A134',
+  },
+  face: [
+    '....RRFFRR...YYY',
+    '..FFRRFFRRFF..YY',
+    '.RFFRRFFRRFFR..Y',
+    '......M.........',
+    '......M.........',
+    'BCCCCCCCCC......',
+    'BCGGGGGGGC..F...',
+    'BCGGGCGGGCUOOUUU',
+    'BCCCCCCCCCCOOUUU',
+    'BCCCCCCCCCUUUDUU',
+    'BCCCCCCCCCDDDUUL',
+    'BBBBBBBBBBBBBBUU',
+    'NWNNNNNNNNNNWNNN',
+    'NNNNNNNNNNNNNNNN',
+  ],
+  left: {},
+  right: {},
+  shut: {},
+  glad: { 4: '......M......F..', 5: 'BCGGGGGGGC...FF.', 6: 'BCCCCCCCCC..FWW.', 7: 'BCCKCCCKCCUOOUUU', 8: 'BCKCKCKCKCCOODLU', 9: 'BCCCCCCCCCDDDUUU', 10: 'BCCCCCCCCCULUUUU' },
+  work: [
+    { 4: '......M........F', 5: 'BCCCCCCCCC.....F', 6: 'BCGGGGGGGC..F.WW' },
+    { 4: '......M.......F.', 5: 'BCCCCCCCCC....FF', 6: 'BCGGGGGGGC...WWW', 7: 'BCGGGCGGGFUUUUUU', 8: 'BCCCCCCCOOUUUULU', 9: 'BCCCCCCCOOCUUDUU', 10: 'BCCCCCCCCCDDDUUU' },
+    { 4: '......M......F..', 5: 'BCCCCCCCCC...FF.', 6: 'BCGGGGGGGC..WWW.', 7: 'BCGGGCGGGFUUUUUU', 8: 'BCCCCCCCOOUUUUUU', 9: 'BCCCCCCCOOCUUDUU', 10: 'BCCCCCCCCCDDDLUU' },
+    { 4: '......M.....F...', 5: 'BCCCCCCCCC..FF..', 6: 'BCGGGGGGGC.WFW..' },
+    { 8: 'BCCCCCCCCCCOOULU', 10: 'BCCCCCCCCCDDDUUU', 12: 'NWNNNNNNNNNNWLUU', 13: 'NNNNNNNNNNNLLUUU' },
+    { 10: 'BCCCCCCCCCDDDLUU', 12: 'NWNNNNNNNNLUUUUU', 13: 'NNNNNNNNLUUULUUU' },
+    { 5: 'BCGGGGGGGC......', 6: 'BCCCCCCCCC..F...', 7: 'BCCCCCCCCCUOOUUU', 8: 'BCCKCCCKCCCOODUU', 9: 'BCCKCCCKCCDDDUUU', 10: 'BCCCCCCCCCUUUUUL', 12: 'NWNNNNNLUUUUUUUU', 13: 'NNNNNLUUUUUULUUU' },
+    { 5: 'BCGGGGGGGC......', 6: 'BCCCCCCCCC..F...', 7: 'BCCKCCCKCCUOOUUU', 8: 'BCKCKCKCKCCOODLU', 9: 'BCCCCCCCCCDDDUUU', 10: 'BCCCCCCCCCULUUUU', 12: 'NWNNNNNNNNNNLUUU', 13: 'NNNNNNNNNNLULUUU' },
+  ],
+}
+
 /** The cowboy, close, with a straw. */
 export const cowboy: Pet = {
   colors: {
@@ -482,5 +520,39 @@ export const blaster: Pet = {
     {},
     { 0: 'W...GGGGGGGG....', 8: '.GCCCCCCCCCCCCGY', 9: '.GCCCCCCCCCCCCG.', 12: '.WWWRWWWWBRRRWW.' },
     { 0: 'W...GGGGGGGG..Y.', 1: '...G........G...', 3: '.G.CCCCCCCCCW.G.', 8: '.GCCCCCCCCCCCCGY', 10: 'XXXXXGRRRRRRGG..', 11: 'LLLLLRYRYRRRRWW.', 12: 'XXXXXWWWWBRRRWW.' },
+  ],
+}
+
+/** The one on the beach, close, in dark glasses. */
+export const beach: Pet = {
+  isFree: true,
+  colors: {
+    C: '#D97757', D: '#B65C40', K: '#1F1A17', R: '#E0484F', F: '#FFF6E6', N: '#E8CF9A', M: '#C3CCD4', G: '#39405E', O: '#F2A134',
+  },
+  face: [
+    '...FRRFFRRFFR...',
+    '.RFFRRFFRRFFRRF.',
+    'RRFFRRFFRRFFRRFF',
+    '.CCCCCCCCCCCCCC.',
+    '.CCCCCCCCCCCCCC.',
+    '.GGGGGGGGGGGGGG.',
+    '.CGGGGGCCGGGGGC.',
+    '.CGGGGGCCGGGGGC.',
+    '.CGGGGGCCGGGGGC.',
+    '.CGGGGGCCGGGGGC.',
+    '.CCCCCCCRCCCCCC.',
+    '.CCCCCCCCRFFFCC.',
+    '.CCCCCCCCOOOODC.',
+    'NNNNNNNNNNNNNNNN',
+  ],
+  left: {},
+  right: {},
+  shut: {},
+  glad: { 4: '.GGGGGGGGGGGGGG.', 5: '.CCCCCCCCCCCCCC.', 6: '.CCCCCCCCCCCCCC.', 7: '.CCCKKCCCCKKCCC.', 8: '.CCKCCKCCKCCKCC.', 9: '.CCKCCKCRKCCKCC.', 10: '.CCCCCCCCRFFFCC.', 11: '.CCCCCCCCOOOODC.' },
+  work: [
+    {},
+    { 6: '.CGGMGGCCGGMGGC.', 7: '.CGMGGGCCGMGGGC.' },
+    { 6: '.CGGGMGCCGGGMGC.', 7: '.CGGMGGCCGGMGGC.' },
+    { 9: '.CGGGGGCRGGGGGC.', 10: '.CCCCCCCCRFFFCC.', 11: '.CCCCCCCCOOOODC.' },
   ],
 }

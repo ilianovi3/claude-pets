@@ -4,6 +4,8 @@ import {
   anglerWhole,
   astronaut,
   astronautWhole,
+  beach,
+  beachWhole,
   blaster,
   blasterWhole,
   builder,
@@ -47,6 +49,7 @@ const FACES = {
   thrower,
   astronaut,
   blaster,
+  beach,
   red,
   black,
   dalmatian,
@@ -82,6 +85,7 @@ export const PETS: Record<View, Record<PetName, Pet>> = {
     thrower: throwerWhole,
     astronaut: astronautWhole,
     blaster: blasterWhole,
+    beach: beachWhole,
     red: redWhole,
     black: blackWhole,
     dalmatian: dalmatianWhole,
@@ -104,7 +108,7 @@ export const PETS: Record<View, Record<PetName, Pet>> = {
 
 /** The cards of the menu, left to right, and the styles each one goes through. */
 export const KINDS = {
-  Claude: ['claude', 'cowboy', 'angler', 'lifter', 'builder', 'thrower', 'astronaut', 'blaster'],
+  Claude: ['claude', 'cowboy', 'angler', 'lifter', 'builder', 'thrower', 'astronaut', 'blaster', 'beach'],
   Dog: ['red', 'black', 'dalmatian'],
   Cat: ['maineCoon', 'ragdoll', 'persian', 'blackCat', 'smokeCat', 'lilacCat'],
   Fox: ['fox', 'arcticFox'],
