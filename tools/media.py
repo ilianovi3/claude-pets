@@ -14,6 +14,9 @@ from draw import pets
 
 ROOT = Path(__file__).parent.parent
 MENLO = "/System/Library/Fonts/Menlo.ttc"
+if not Path(MENLO).exists():
+    # Its free sister, for the library GIF drawn on GitHub's Linux.
+    MENLO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 NIGHT = "#0D1319"
 TEXT, DIM, FAINT = "#D6DADF", "#8A9199", "#3C454E"
 TICK = 600

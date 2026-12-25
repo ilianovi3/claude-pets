@@ -1,10 +1,10 @@
-# Draws docs/library.gif, the GIF with every pet, again when a pet is added or changed.
+# Draws docs/library.gif, the GIF with every pet, again when a pet is newer than the GIF.
 name: Library GIF
 
 on:
   push:
     branches: [main]
-    paths: ["hooks/pets/**", "tools/draw.py", "tools/media.py"]
+    paths: ["hooks/pets/**"]
   workflow_dispatch:
 
 permissions:
@@ -16,20 +16,26 @@ concurrency:
 
 jobs:
   draw:
-    # macOS has the font of the picture.
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Draw every pet
+        with:
+          fetch-depth: 0
+      - name: Draw every pet if the GIF is older than a pet
         run: |
+          pets=$(git log -1 --format=%H -- hooks/pets)
+          gif=$(git log -1 --format=%H -- docs/library.gif)
+          if git merge-base --is-ancestor "$pets" "$gif"; then
+            echo "The GIF is up to date."
+            exit 0
+          fi
+          sudo apt-get install -y -q fonts-dejavu-core
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet pillow==12.2.0
           "$RUNNER_TEMP/venv/bin/python" tools/media.py library
-      - name: Commit the GIF if it changed
-        run: |
           if git diff --quiet -- docs/library.gif; then
-            echo "The GIF is up to date."
+            echo "The GIF did not change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
