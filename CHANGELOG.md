@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 (2026-12-25)
+
+- Claude is the first card of the menu. (Opus 5.6)
+
 ## 1.2.0 (2026-12-25)
 
 - A snowman: it snows on its hat while Claude works. (Opus 5.6)

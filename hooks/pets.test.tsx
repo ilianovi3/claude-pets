@@ -165,7 +165,9 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
   await press('left')
   expect(await isFront('Black shiba')).toBe(true)
 
-  // Left of the first card stands the last one, "no pet": it has no styles.
+  // Left of the dog stands Claude, the first card, and left of that the last one, "no pet": it has no styles.
+  await press('left')
+  expect(await isFront('Claude')).toBe(true)
   await press('left')
   await press('down')
   await press('return')
@@ -174,12 +176,13 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
   // A click brings a card to the front, one on the dots turns the style, one on the pet takes it.
   const top = Math.floor((39 - 19 - 5) / 2)
   const cardCount = Object.keys(KINDS).length + 1
+  const rabbit = Object.keys(KINDS).indexOf('Rabbit')
   await click(cardCount - 1, 'Rabbit', top + 5)
   expect(await isFront('Grey rabbit')).toBe(true)
-  await click(2, 'Rabbit', top + 9)
+  await click(rabbit, 'Rabbit', top + 9)
   expect(await isFront('Patrick')).toBe(true)
   expect(kept.length).toBe(3)
-  await click(2, 'Rabbit', top + 5)
+  await click(rabbit, 'Rabbit', top + 5)
   expect(kept[3]).toBe('patrick')
   await ui.unmount()
 })
