@@ -27,6 +27,7 @@ export const CARDS: Record<PetName, Card> = {
   rabbit: { name: 'Lop rabbit', about: 'all ears, both hang low', words: ['rabbit', 'bunny', 'lop'], glad: 'hop!' },
   patrick: { name: 'Patrick', about: 'a hare, one more cabbage', words: ['hare'], glad: 'yum', busy: 'crunch' },
   capybara: { name: 'Capybara', about: 'has never been in a rush', words: ['capy', 'onsen'], glad: 'so warm', busy: 'soaking' },
+  beaver: { name: 'Beaver', about: 'one more stick', words: ['castor'], glad: 'dam good!' },
   elephant: { name: 'Elephant', about: 'never forgets a test', words: [], glad: 'toot!', busy: 'splash' },
   snowman: { name: 'Snowman', about: 'afraid of a hot reload', words: [], glad: 'hooray!', busy: 'brrr' },
   ghost: { name: 'Ghost', about: 'haunts dead code', words: ['boo'], glad: 'boo!', busy: 'ooooh' },

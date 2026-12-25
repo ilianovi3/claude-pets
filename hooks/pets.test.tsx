@@ -199,7 +199,8 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
     ui.pointer({ type: 'down', x: actionsLine(view, FIRST, 0, 140).find(x => x.does === does)?.x ?? 0, y: top + 13 + UNDER, button: 'left', in: 'menu' })
   const cardCount = Object.keys(KINDS).length + 1
   const rabbit = Object.keys(KINDS).indexOf('Rabbit')
-  await click(cardCount - 1, 'Capybara', top + 5)
+  await click(cardCount - 1, 'Beaver', top + 5)
+  await click(Object.keys(KINDS).indexOf('Beaver'), 'Capybara', top + 5)
   expect(await isFront('Capybara')).toBe(true)
   await click(Object.keys(KINDS).indexOf('Capybara'), 'Rabbit', top + 5)
   expect(await isFront('Lop rabbit')).toBe(true)

@@ -41,11 +41,14 @@ def pets(folder: Path) -> dict[str, dict]:
 def draw(to: Path, chosen: list[str]) -> None:
     all_pets = pets(Path(__file__).parent.parent / "hooks" / "pets")
     shown = {k: v for k, v in all_pets.items() if not chosen or k in chosen}
-    columns = 4 + max(len(p["work"]) for p in shown.values())
+    # A long story goes on in the next line.
+    columns = 14
+    lines = {name: -(-(4 + len(pet["work"])) // columns) for name, pet in shown.items()}
     big, small, step = 8, 3, 145
-    out = Image.new("RGB", (columns * step + 90, len(shown) * 135), DARK)
+    out = Image.new("RGB", (columns * step + 90, sum(lines.values()) * 135), DARK)
     pen = ImageDraw.Draw(out)
-    for line, pet in enumerate(shown.values()):
+    line = 0
+    for name, pet in shown.items():
         poses = [{}, pet["left"], pet["shut"], pet["glad"], *pet["work"]]
 
         def paint(pose: dict[int, str], x0: int, y0: int, size: int) -> None:
@@ -57,12 +60,13 @@ def draw(to: Path, chosen: list[str]) -> None:
 
         top = line * 135 + 12
         for i, pose in enumerate(poses):
-            paint(pose, 10 + i * step, top, big)
+            paint(pose, 10 + i % columns * step, top + i // columns * 135, big)
         # At its size in a terminal, on dark and on light.
         x = columns * step + 15
         pen.rectangle((x - 10, top + 52, x + 60, top + 110), fill=LIGHT)
         paint({}, x, top, small)
         paint({}, x, top + 60, small)
+        line += lines[name]
     out.save(to)
 
 

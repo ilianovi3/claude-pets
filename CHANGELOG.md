@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.11.0 (2026-12-26)
+
+- A beaver: it brings a stick, sits down with it, carries it off and goes back for another. (Opus 5.6)
+
 ## 2.10.0 (2026-12-26)
 
 - Laptop Claude: headphones, a desk, code on the screen, an error and a green tick. (Opus 5.6)

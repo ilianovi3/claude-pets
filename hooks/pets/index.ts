@@ -22,6 +22,7 @@ import {
   throwerWhole,
 } from './claudes'
 import { black, dalmatian, red } from './dogs'
+import { beaver, beaverWhole } from './beaver'
 import { capybara, capybaraWhole } from './capybara'
 import { elephant } from './elephant'
 import { arcticFox, arcticFoxWhole, fox, foxWhole } from './foxes'
@@ -71,6 +72,7 @@ const FACES = {
   rabbit,
   patrick,
   capybara,
+  beaver,
   elephant,
   snowman,
   ghost,
@@ -110,6 +112,7 @@ export const PETS: Record<View, Record<PetName, Pet>> = {
     rabbit: rabbitWhole,
     patrick: patrickWhole,
     capybara: capybaraWhole,
+    beaver: beaverWhole,
     elephant: elephantWhole,
     snowman: snowmanWhole,
     ghost: ghostWhole,
@@ -125,6 +128,7 @@ export const KINDS = {
   Fox: ['fox', 'arcticFox'],
   Rabbit: ['rabbit', 'patrick'],
   Capybara: ['capybara'],
+  Beaver: ['beaver'],
   Elephant: ['elephant'],
   Snowman: ['snowman'],
   Ghost: ['ghost'],
