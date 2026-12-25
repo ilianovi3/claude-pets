@@ -28,6 +28,7 @@ export const CARDS: Record<PetName, Card> = {
   patrick: { name: 'Patrick', about: 'a hare, one more cabbage', words: ['hare'], glad: 'yum', busy: 'crunch' },
   capybara: { name: 'Capybara', about: 'has never been in a rush', words: ['capy', 'onsen'], glad: 'so warm', busy: 'soaking' },
   beaver: { name: 'Beaver', about: 'one more stick', words: ['castor'], glad: 'dam good!' },
+  hyrax: { name: 'Awawa the hyrax', about: 'cousin of an elephant', words: ['awawa', 'dassie', 'daman'], glad: 'AWAWAWA!', busy: 'awawa' },
   elephant: { name: 'Elephant', about: 'never forgets a test', words: [], glad: 'toot!', busy: 'splash' },
   snowman: { name: 'Snowman', about: 'afraid of a hot reload', words: [], glad: 'hooray!', busy: 'brrr' },
   ghost: { name: 'Ghost', about: 'haunts dead code', words: ['boo'], glad: 'boo!', busy: 'ooooh' },
@@ -49,5 +50,5 @@ export function petOf(text: string): PetName | 'off' | undefined {
   const word = text.trim().toLowerCase()
   if (['off', 'none', 'no pet'].includes(word)) return 'off'
 
-  return (Object.keys(CARDS) as PetName[]).find(x => [CARDS[x].name.toLowerCase(), ...CARDS[x].words].includes(word))
+  return (Object.keys(CARDS) as PetName[]).find(x => [x.toLowerCase(), CARDS[x].name.toLowerCase(), ...CARDS[x].words].includes(word))
 }

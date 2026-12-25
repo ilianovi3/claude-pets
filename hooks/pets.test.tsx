@@ -50,7 +50,7 @@ test('every pet has its words and its card', () => {
     // Inside a card of the menu there are 24 columns, over a pet's head 16.
     expect(card.about.length <= 24 && card.name.length <= 24).toBe(true)
     expect(card.glad.length <= WIDTH && (card.busy ?? '').length <= WIDTH).toBe(true)
-    for (const word of [card.name, ...card.words]) expect(petOf(` ${word.toUpperCase()} `)).toBe(name)
+    for (const word of [name, card.name, ...card.words]) expect(petOf(` ${word.toUpperCase()} `)).toBe(name)
   }
 
   expect(petOf('off')).toBe('off')
@@ -199,8 +199,8 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
     ui.pointer({ type: 'down', x: actionsLine(view, FIRST, 0, 140).find(x => x.does === does)?.x ?? 0, y: top + 13 + UNDER, button: 'left', in: 'menu' })
   const cardCount = Object.keys(KINDS).length + 1
   const rabbit = Object.keys(KINDS).indexOf('Rabbit')
-  await click(cardCount - 1, 'Beaver', top + 5)
-  await click(Object.keys(KINDS).indexOf('Beaver'), 'Capybara', top + 5)
+  const kinds = Object.keys(KINDS) as (keyof typeof KINDS)[]
+  for (let at = cardCount - 1; at > kinds.indexOf('Capybara'); at--) await click(at, kinds[at - 1] ?? 'off', top + 5)
   expect(await isFront('Capybara')).toBe(true)
   await click(Object.keys(KINDS).indexOf('Capybara'), 'Rabbit', top + 5)
   expect(await isFront('Lop rabbit')).toBe(true)

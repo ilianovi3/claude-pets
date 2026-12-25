@@ -23,6 +23,7 @@ import {
 } from './claudes'
 import { black, dalmatian, red } from './dogs'
 import { beaver, beaverWhole } from './beaver'
+import { hyrax, hyraxWhole } from './hyrax'
 import { capybara, capybaraWhole } from './capybara'
 import { elephant } from './elephant'
 import { arcticFox, arcticFoxWhole, fox, foxWhole } from './foxes'
@@ -73,6 +74,7 @@ const FACES = {
   patrick,
   capybara,
   beaver,
+  hyrax,
   elephant,
   snowman,
   ghost,
@@ -113,6 +115,7 @@ export const PETS: Record<View, Record<PetName, Pet>> = {
     patrick: patrickWhole,
     capybara: capybaraWhole,
     beaver: beaverWhole,
+    hyrax: hyraxWhole,
     elephant: elephantWhole,
     snowman: snowmanWhole,
     ghost: ghostWhole,
@@ -129,6 +132,7 @@ export const KINDS = {
   Rabbit: ['rabbit', 'patrick'],
   Capybara: ['capybara'],
   Beaver: ['beaver'],
+  Hyrax: ['hyrax'],
   Elephant: ['elephant'],
   Snowman: ['snowman'],
   Ghost: ['ghost'],

@@ -16,6 +16,7 @@ export type Chosen =
   | 'patrick'
   | 'capybara'
   | 'beaver'
+  | 'hyrax'
   | 'elephant'
   | 'snowman'
   | 'ghost'

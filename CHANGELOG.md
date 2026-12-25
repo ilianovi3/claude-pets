@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.12.0 (2026-12-26)
+
+- Awawa the hyrax: two fangs, a stump and a loud voice. (Opus 5.6)
+- `/pet` takes a pet's short name too, such as `/pet hyrax`. (Opus 5.6)
+
 ## 2.11.0 (2026-12-26)
 
 - A beaver: it brings a stick, sits down with it, carries it off and goes back for another. (Opus 5.6)
