@@ -1,0 +1,8 @@
+{
+  "name": "pets",
+  "version": "1.0.0",
+  "description": "Pixel pets beside the prompt of Claude Code: shibas, a Dalmatian, three cats, a rabbit, Patrick the hare and Claude. They work, wait, sleep and can be petted. /pet picks one. No model calls.",
+  "author": { "name": "ilianovi3" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

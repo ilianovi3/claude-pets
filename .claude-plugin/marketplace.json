@@ -1,0 +1,11 @@
+{
+  "name": "claude-pets",
+  "owner": { "name": "ilianovi3" },
+  "plugins": [
+    {
+      "name": "pets",
+      "source": "./",
+      "description": "Pixel pets beside the prompt of Claude Code, picked with /pet"
+    }
+  ]
+}

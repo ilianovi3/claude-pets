@@ -1,0 +1,88 @@
+import type { ClientModule } from 'claude-code'
+
+import { rowsOf } from './draw'
+import { BUSY, GLAD } from './locales/ru'
+import { PETS } from './pets'
+import type { PetName } from './pets'
+import { WIDTH } from './pets/pet'
+import type { Pose } from './pets/pet'
+
+type Mood = { tick: number; isWorking: boolean; restedAt: number; doneAt: number; pettedAt: number }
+
+const TICK_MS = 600
+const NEVER = -1000
+/** In ticks: 4 s of joy, 2.4 s of a petting, asleep after a minute. */
+const JOY = 7
+const PETTED = 4
+const ASLEEP = 100
+
+/**
+ * The mood of each drawing, changed in place. Drawing itself never calls `setState`: a drawing that asks for another on
+ * each call is taken for a loop and removed, and a window being resized calls it many times in a row.
+ */
+const moods = new WeakMap<object, Mood>()
+
+const Drawn: ClientModule<{ isWorking: boolean; pet: PetName }, number> = (props, surface) => {
+  const { Box, Text } = surface.elements
+  let mood = moods.get(surface)
+
+  if (!mood) {
+    const born: Mood = { tick: 0, isWorking: props.isWorking, restedAt: 0, doneAt: NEVER, pettedAt: NEVER }
+    let drawn = 0
+    const redraw = () => surface.setState(++drawn)
+    moods.set(surface, born)
+    surface.every(TICK_MS, () => {
+      // Nobody looks: the pet keeps its pose and costs no redraw.
+      if (!surface.isWindowFocused) return
+      born.tick++
+      redraw()
+    })
+    surface.onPointer(event => {
+      if (event.type !== 'down') return
+      born.pettedAt = born.restedAt = born.tick
+      redraw()
+    })
+    mood = born
+  }
+
+  if (mood.isWorking !== props.isWorking) {
+    mood.isWorking = props.isWorking
+    mood.restedAt = mood.tick
+    mood.doneAt = props.isWorking ? NEVER : mood.tick
+  }
+
+  const pet = PETS[props.pet]
+  const { tick } = mood
+  const isStill = surface.isMotionReduced
+  const isPetted = tick - mood.pettedAt < PETTED
+  const isGlad = isPetted || tick - mood.doneAt < JOY
+  const isAsleep = !props.isWorking && !isGlad && tick - mood.restedAt >= ASLEEP
+  const isBusy = props.isWorking && !isGlad
+  const isBlinking = !isStill && tick % 9 === 8
+
+  const poses: Pose[] = []
+  if (isBusy && !isStill) {
+    poses.push(pet.work[tick % pet.work.length] ?? {}, [pet.left, {}, pet.right][Math.floor(tick / 3) % 3] ?? {})
+  }
+  if (isGlad) poses.push(pet.glad)
+  else if (isAsleep || isBlinking) poses.push(pet.shut)
+
+  const word = isPetted ? '<3' : isGlad ? GLAD[props.pet] : isAsleep ? (tick % 2 ? 'z' : 'z Z') : isBusy ? (BUSY[props.pet] ?? '') : ''
+
+  return (
+    <Box flexDirection="column">
+      <Text dimColor>{word.padStart(Math.ceil((WIDTH + word.length) / 2)).padEnd(WIDTH)}</Text>
+      {rowsOf(pet, poses).map(row => (
+        <Text>
+          {row.map(run => (
+            <Text color={run.color} backgroundColor={run.backgroundColor}>
+              {run.text}
+            </Text>
+          ))}
+        </Text>
+      ))}
+    </Box>
+  )
+}
+
+export default Drawn

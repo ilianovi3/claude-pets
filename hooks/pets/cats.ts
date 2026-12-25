@@ -1,0 +1,77 @@
+import type { Pet } from './pet'
+
+/** The first three of the Cat Fanciers' Association's list for 2026: Maine Coon, Ragdoll, Persian. */
+export const maineCoon: Pet = {
+  colors: { L: '#A9A6A2', D: '#5B5654', F: '#F1EEE8', E: '#B9C25A', K: '#151210', N: '#C9877A', I: '#D8B9A8', P: '#E8798A' },
+  face: [
+    '.D............D.',
+    '.LL..........LL.',
+    '.LIL........LIL.',
+    '.LIILDLDDLDLIIL.',
+    '.LLLLDLDDLDLLLL.',
+    'LLDLLLLDDLLLLDLL',
+    'LLLEKELLLLEKELLL',
+    'DDLEKELLLLEKELDD',
+    'LLLFFFFNNFFFFLLL',
+    'DDFFFFFKKFFFFFDD',
+    'LFFFKFFKKFFKFFFL',
+    'FFFFFKKFFKKFFFFF',
+    '.FFFFFFFFFFFFFF.',
+    '..FF.FFFFFF.FF..',
+  ],
+  left: { 6: 'LLLKEELLLLKEELLL', 7: 'DDLKEELLLLKEELDD' },
+  right: { 6: 'LLLEEKLLLLEEKLLL', 7: 'DDLEEKLLLLEEKLDD' },
+  shut: { 6: 'LLLLLLLLLLLLLLLL', 7: 'DDLKKKLLLLKKKLDD' },
+  glad: { 6: 'LLLLKLLLLLLKLLLL', 7: 'DDLKLKLLLLKLKLDD', 11: 'FFFFFKKPPKKFFFFF' },
+  work: [{}, {}, { 11: 'FFFFFKKPPKKFFFFF' }],
+}
+
+export const ragdoll: Pet = {
+  colors: { C: '#EFE6DA', M: '#7B6455', A: '#5B4940', I: '#C9A79B', B: '#5AA9EC', K: '#151210', N: '#E59A9A', P: '#E8798A' },
+  face: [
+    '..A..........A..',
+    '.AAA........AAA.',
+    '.AIAA.CCCC.AAIA.',
+    '.AIIMMCCCCMMIIA.',
+    '.MMMMMMCCMMMMMM.',
+    'CMMMMMMCCMMMMMMC',
+    'CMMBKBMCCMBKBMMC',
+    'CCMBKBMCCMBKBMCC',
+    'CCCMMCCNNCCMMCCC',
+    'CCCCCCCKKCCCCCCC',
+    'CCCCKCCKKCCKCCCC',
+    'CCCCCKKCCKKCCCCC',
+    '.CCCCCCCCCCCCCC.',
+    '...CCCCCCCCCC...',
+  ],
+  left: { 6: 'CMMKBBMCCMKBBMMC', 7: 'CCMKBBMCCMKBBMCC' },
+  right: { 6: 'CMMBBKMCCMBBKMMC', 7: 'CCMBBKMCCMBBKMCC' },
+  shut: { 6: 'CMMMMMMCCMMMMMMC', 7: 'CCMKKKMCCMKKKMCC' },
+  glad: { 6: 'CMMMKMMCCMMKMMMC', 7: 'CCMKMKMCCMKMKMCC', 11: 'CCCCCKKPPKKCCCCC' },
+  work: [{}, {}, { 11: 'CCCCCKKPPKKCCCCC' }],
+}
+
+export const persian: Pet = {
+  colors: { O: '#E0984F', L: '#F2C78C', D: '#B96F2C', N: '#A8483E', E: '#FFE49A', K: '#151210', P: '#E8798A' },
+  face: [
+    '................',
+    '..O..........O..',
+    '.OLO.OOOOOO.OLO.',
+    '.OOOOODOODOOOOO.',
+    'OOOOOODOODOOOOOO',
+    'OOOOOOOOOOOOOOOO',
+    'OOEKEOOOOOOEKEOO',
+    'OOEKEOLNNLOEKEOO',
+    'OOLLLLLKKLLLLLOO',
+    'OLLLLLKLLKLLLLLO',
+    'OLLLLKLLLLKLLLLO',
+    'OOLLLLLLLLLLLLOO',
+    'OOOLLOLLLLOLLOOO',
+    '.OO.OOOOOOOO.OO.',
+  ],
+  left: { 6: 'OOKEEOOOOOOKEEOO', 7: 'OOKEEOLNNLOKEEOO' },
+  right: { 6: 'OOEEKOOOOOOEEKOO', 7: 'OOEEKOLNNLOEEKOO' },
+  shut: { 6: 'OOOOOOOOOOOOOOOO', 7: 'OOKKKOLNNLOKKKOO' },
+  glad: { 6: 'OOOKOOOOOOOOKOOO', 7: 'OOKOKOLNNLOKOKOO', 9: 'OLLLLKKPPKKLLLLO', 10: 'OLLLLLLPPLLLLLLO' },
+  work: [{}, {}, { 9: 'OLLLLLKPPKLLLLLO' }],
+}

@@ -1,0 +1,77 @@
+import type { Pet } from './pet'
+
+export const red: Pet = {
+  colors: { O: '#D98A45', D: '#C27633', G: '#7A5548', C: '#F6E7D0', K: '#151210', W: '#FFFFFF', P: '#E8798A' },
+  face: [
+    '..O..........O..',
+    '.OGO........OGO.',
+    '.OGGO.OOOO.OGGO.',
+    '.OGGOOODDOOOGGO.',
+    '.OOOCCODDOCCOOO.',
+    'OOOOOOOOOOOOOOOO',
+    'OOOKKOOOOOOKKOOO',
+    'OCCKKCOCCOCKKCCO',
+    'CCCCCCKKKKCCCCCC',
+    'CCCCCCCKKCCCCCCC',
+    'CCCCKCCKKCCKCCCC',
+    'OCCCCKKCCKKCCCCO',
+    '.OCCCCCCCCCCCCO.',
+    '...CCCCCCCCCC...',
+  ],
+  left: { 6: 'OOOWKOOOOOOWKOOO' },
+  right: { 6: 'OOOKWOOOOOOKWOOO' },
+  shut: { 6: 'OOOOOOOOOOOOOOOO', 7: 'OCKKKCOCCOCKKKCO' },
+  glad: { 6: 'OOOKOOOOOOOOKOOO', 7: 'OCKCKCOCCOCKCKCO', 11: 'OCCCCKKPPKKCCCCO', 12: '.OCCCCCPPCCCCCO.' },
+  work: [{}, { 11: 'OCCCCKKPPKKCCCCO', 12: '.OCCCCCPPCCCCCO.' }],
+}
+
+export const black: Pet = {
+  // The coat is lighter than a real one, to be seen on a dark terminal.
+  colors: { B: '#403C3C', R: '#5C5656', T: '#C98A52', H: '#A8938A', C: '#F6E7D0', K: '#151210', W: '#FFFFFF', P: '#E8798A' },
+  face: [
+    '..R..........R..',
+    '.RHR........RHR.',
+    '.RHHR.BBBB.RHHR.',
+    '.RHHBBBBBBBBHHR.',
+    '.BBBTTBBBBTTBBB.',
+    'BBBBBBBBBBBBBBBB',
+    'BBTKKTBBBBTKKTBB',
+    'BTTKKTBBBBTKKTTB',
+    'TCCCTTKKKKTTCCCT',
+    'BCCCCCCKKCCCCCCB',
+    'BCCCKCCKKCCKCCCB',
+    'BBCCCKKCCKKCCCBB',
+    '.BBCCCCCCCCCCBB.',
+    '...BCCCCCCCCB...',
+  ],
+  left: { 6: 'BBTWKTBBBBTWKTBB' },
+  right: { 6: 'BBTKWTBBBBTKWTBB' },
+  shut: { 6: 'BBTTTTBBBBTTTTBB', 7: 'BTKKKTBBBBTKKKTB' },
+  glad: { 6: 'BBTKTTBBBBTTKTBB', 7: 'BTKTKTBBBBTKTKTB', 11: 'BBCCCKKPPKKCCCBB', 12: '.BBCCCCPPCCCCBB.' },
+  work: [{}, { 11: 'BBCCCKKPPKKCCCBB', 12: '.BBCCCCPPCCCCBB.' }],
+}
+
+export const dalmatian: Pet = {
+  colors: { F: '#EDE9E3', A: '#4A4442', S: '#4A4442', E: '#151210', N: '#151210', W: '#9A8F88', P: '#E8798A' },
+  face: [
+    '.....FFFFFF.....',
+    '.AAAFFSFFFFFAAA.',
+    'AAAAFSSFFFFFAAAA',
+    'AAAFFFFFFFFSFAAA',
+    'AAASFFFFFFSSFAAA',
+    'AAAFFFFFFFFFFAAA',
+    'AAAFEEFFFFEEFAAA',
+    'AAAFEEFFFFEEFAAA',
+    '.AAFFFNNNNFFFAA.',
+    '.A.FSFFNNFFFF.A.',
+    '...FNFFNNFFNF...',
+    '...FFNNFFNNFF...',
+    '...FFFFFFFFSF...',
+    '....FFFFFFFF....',
+  ],
+  left: { 6: 'AAAFWEFFFFWEFAAA' },
+  right: { 6: 'AAAFEWFFFFEWFAAA' },
+  shut: { 6: 'AAAFFFFFFFFFFAAA', 7: 'AAAEEEFFFFEEEAAA' },
+  glad: { 6: 'AAAFEFFFFFFEFAAA', 7: 'AAAEFEFFFFEFEAAA', 11: '...FFNNPPNNFF...', 12: '...FFFFPPFFSF...' },
+  work: [{}, { 11: '...FFNNPPNNFF...', 12: '...FFFFPPFFSF...' }],
+}
