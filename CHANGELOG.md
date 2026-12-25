@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 (2026-12-25)
+
+- The Persian is a kitten: a narrower face, taller ears, green eyes. (Opus 5.6)
+
 ## 1.0.1 (2026-12-25)
 
 - The cats' eyes have no glint: a tall pupil in the colour of the breed. (Opus 5.6)
