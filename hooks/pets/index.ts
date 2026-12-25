@@ -17,6 +17,8 @@ import {
 } from './claudes'
 import { black, dalmatian, red } from './dogs'
 import { elephant } from './elephant'
+import { arcticFox, arcticFoxWhole, fox, foxWhole } from './foxes'
+import { ghost, ghostWhole } from './ghost'
 import { claude, claudeWhole, patrick, rabbit } from './others'
 import type { Pet } from './pet'
 import { snowman } from './snowman'
@@ -54,10 +56,13 @@ const FACES = {
   blackCat,
   smokeCat,
   lilacCat,
+  fox,
+  arcticFox,
   rabbit,
   patrick,
   elephant,
   snowman,
+  ghost,
 }
 export type PetName = keyof typeof FACES
 export const ALL = Object.keys(FACES) as PetName[]
@@ -86,10 +91,13 @@ export const PETS: Record<View, Record<PetName, Pet>> = {
     blackCat: blackCatWhole,
     smokeCat: smokeCatWhole,
     lilacCat: lilacCatWhole,
+    fox: foxWhole,
+    arcticFox: arcticFoxWhole,
     rabbit: rabbitWhole,
     patrick: patrickWhole,
     elephant: elephantWhole,
     snowman: snowmanWhole,
+    ghost: ghostWhole,
   },
   face: FACES,
 }
@@ -99,8 +107,10 @@ export const KINDS = {
   Claude: ['claude', 'cowboy', 'angler', 'lifter', 'builder', 'thrower', 'astronaut', 'blaster'],
   Dog: ['red', 'black', 'dalmatian'],
   Cat: ['maineCoon', 'ragdoll', 'persian', 'blackCat', 'smokeCat', 'lilacCat'],
+  Fox: ['fox', 'arcticFox'],
   Rabbit: ['rabbit', 'patrick'],
   Elephant: ['elephant'],
   Snowman: ['snowman'],
+  Ghost: ['ghost'],
 } as const satisfies Record<string, readonly PetName[]>
 export type Kind = keyof typeof KINDS

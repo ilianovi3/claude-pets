@@ -128,7 +128,7 @@ test('the menu holds the card in front at any width', () => {
     }
   }
 
-  expect(seatsOf(0, 200).length).toBe(cards.length)
+  expect(seatsOf(0, 400).length).toBe(cards.length)
   // Every pet stands on one card, once.
   expect(Object.values(KINDS).flat().sort()).toEqual([...ALL].sort())
 })

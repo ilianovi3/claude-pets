@@ -4,6 +4,15 @@ A pet is 14 rows of 16 letters. Each letter is a colour, a dot is nothing. In a 
 
 Every pet is drawn twice: **whole**, from the ears to the paws, and its **face** alone. A person picks the view in the menu with the space bar. Start with the whole one: it is the view people get first.
 
+**All pets are drawn in one style.** A new one has to look as if it always lived here:
+
+- the same grid, the same size of head, the eyes in the same place: 1×2 pixels in a whole pet, 2×3 in a face, tall, dark, with no light in them;
+- flat colours, three tones of coat, a darker rim in place of an outline, no gradients and no single stray pixels;
+- a small nose and mouth close under the eyes, a blush or a tongue for sweetness;
+- the same moods in the same poses: a look aside, a dash for a blink, `^` for joy.
+
+Before you call it done, draw it beside a cat and a dog: `python tools/draw.py both.png foxWhole persianWhole redWhole`. If it stands out by its eyes, its size or its detail, mend the new one, not the old ones. A thing that breaks a rule for its story, as the ghost that fades does, keeps all the others.
+
 ## 1. Look at a real one
 
 If Claude draws the pet for you, send it two or three pictures before it starts, from Pinterest for example. Pixel art works best: it already shows what such an animal keeps at this size. Say what you like in each one: the pose, the eyes, the colours.

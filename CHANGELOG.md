@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.0 (2026-12-25)
+
+- A red fox, an arctic fox and a ghost that fades and comes back with a boo. (Opus 5.6)
+- The method has a rule: all pets are drawn in one style. (Opus 5.6)
+
 ## 2.3.0 (2026-12-25)
 
 - Shuffle: the pet changes by itself to any other, to another style of the same one, or to a favourite, after any number of minutes or a random wait of 1 to 60. (Opus 5.6)
