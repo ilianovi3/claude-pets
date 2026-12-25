@@ -44,7 +44,7 @@ The faces do smaller things: a tongue, a nose, an ear, and Patrick still eats.
 
 ## Shuffle and favourites
 
-The pet changes to any other every five minutes. `/pet shuffle off` keeps the one you took. In the menu, `F` marks the pet on the card as a favourite, and `S` opens the shuffle:
+You start with Claude, and every five minutes the pet changes to another style of its kind. `/pet shuffle off` keeps the one you took. In the menu, `F` marks the pet on the card as a favourite, and `S` opens the shuffle:
 
 - left and right pick what the pet changes to by itself: nothing, any pet, another style of the same pet, or a favourite;
 - up and down change the wait by five minutes, down from one minute makes it random, 1 to 60 minutes thrown anew each time;

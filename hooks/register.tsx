@@ -16,7 +16,7 @@ const EDGE = 2
 const NARROW = 60
 const MENU = 'pets'
 
-const chosen = atom({ plugin: 'pets', key: 'chosen' } as const, 'red')
+const chosen = atom({ plugin: 'pets', key: 'chosen' } as const, 'claude')
 const view = atom({ plugin: 'pets', key: 'view' } as const, 'whole')
 const shuffle = atom({ plugin: 'pets', key: 'shuffle' } as const, FIRST)
 const favourites = atom({ plugin: 'pets', key: 'favourites' } as const, [] as PetName[])

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.9.1 (2026-12-25)
+
+- A new person starts with Claude, which changes its style every five minutes. (Opus 5.6)
+
 ## 2.9.0 (2026-12-25)
 
 - Detective Claude: a tweed hat, a lens, prints on the ground and a bug at the end of them. (Opus 5.6)

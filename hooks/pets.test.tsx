@@ -157,6 +157,9 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
   const click = (at: number, choice: string, y: number) =>
     ui.pointer({ type: 'down', x: (seatsOf(at, 140).find(x => x.choice === choice)?.x ?? 0) + 3, y, button: 'left', in: 'menu' })
   const isFront = async (text: string) => (await ui.findAll({ type: 'Text', in: 'menu', text })).some(x => x.props.bold === true)
+  // Before anything is taken it is Claude.
+  expect(await isFront('Claude')).toBe(true)
+  await press('right')
   expect(await isFront('Red shiba')).toBe(true)
 
   // Down goes through the styles and comes round.
@@ -252,6 +255,9 @@ test('macOS Terminal gets no upper half blocks, others do', async ($, on) => {
 
     return found.length
   }
+  // Claude has no such block in its drawing, a dog has.
+  on('store.set', () => ({ value: undefined }))
+  await $.command.run({ command: 'pet', args: 'red' } as never)
   expect(await blocks()).toBe(0)
   terminal = 'WarpTerminal'
   expect((await blocks()) > 0).toBe(true)
@@ -381,25 +387,25 @@ test('the menu: a heart, the shuffle by keys, by digits and by mouse', async ($,
   }
 
   await press('f', 'down', 'f')
-  expect(kept.favourites).toEqual(['red', 'black'])
+  expect(kept.favourites).toEqual(['claude', 'cowboy'])
   expect((await ui.findAll({ type: 'Text', in: 'menu', text: '♥' })).filter(x => x.text === '♥').length).toBe(1)
   // The same key in a Russian layout.
   await press('\u0430')
-  expect(kept.favourites).toEqual(['red'])
+  expect(kept.favourites).toEqual(['claude'])
 
-  // It is on from the start: any pet, five minutes.
+  // It is on from the start: another style, five minutes.
   await press('s', 'up')
-  expect(kept.shuffle).toEqual({ mode: 'any', minutes: 10, views: false })
+  expect(kept.shuffle).toEqual({ mode: 'styles', minutes: 10, views: false })
   await press('7', '.', '5')
-  expect(kept.shuffle).toEqual({ mode: 'any', minutes: 7.5, views: false })
+  expect(kept.shuffle).toEqual({ mode: 'styles', minutes: 7.5, views: false })
   await press('backspace', 'backspace', 'backspace', '0', ',', '5')
-  expect(kept.shuffle).toEqual({ mode: 'any', minutes: 0.5, views: false })
-  await press('down', 'left', 'left', 'v')
+  expect(kept.shuffle).toEqual({ mode: 'styles', minutes: 0.5, views: false })
+  await press('down', 'right', 'v')
   expect(kept.shuffle).toEqual({ mode: 'favourites', minutes: 'random', views: true })
 
   // Back on the cards the arrows turn them again.
   await press('return', 'right')
-  expect((await ui.findAll({ type: 'Text', in: 'menu', text: 'Maine Coon' })).some(x => x.props.bold === true)).toBe(true)
+  expect((await ui.findAll({ type: 'Text', in: 'menu', text: 'Red shiba' })).some(x => x.props.bold === true)).toBe(true)
 
   const line = shuffleLine('random 1–60', 1, true, 140)
   const y = Math.floor((39 - 13 - 5) / 2) + 13 + UNDER
