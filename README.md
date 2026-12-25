@@ -128,4 +128,4 @@ Contributions come under the [MIT license](LICENSE), as the rest of the project.
 
 ## About
 
-An unofficial project. Claude and Claude Code belong to Anthropic, and the Claude drawn here is fan art. [MIT](LICENSE).
+An unofficial project. Claude and Claude Code belong to Anthropic, and the Claude drawn here is fan art. [MIT](LICENSE)
