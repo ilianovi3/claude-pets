@@ -37,6 +37,28 @@ A name works too, with a view after it or without: `/pet patrick`, `/pet persian
 
 The faces do smaller things: a tongue, a nose, an ear, and Patrick still eats.
 
+## Shuffle and favourites
+
+In the menu, `F` marks the pet on the card as a favourite, and `S` moves the keys to the shuffle's line:
+
+- left and right pick what the pet changes to by itself: nothing, any pet, another style of the same pet, or a favourite;
+- up and down change the wait by five minutes, down from one minute makes it random, 1 to 60 minutes thrown anew each time;
+- digits set any number of minutes, `7.5` too;
+- `V` turns the view switch on: with each wait the whole pet and its face take turns, even when the pet stays the same.
+
+The same by command:
+
+```
+/pet fav persian
+/pet shuffle any 10
+/pet shuffle styles 2.5
+/pet shuffle fav random views
+/pet shuffle views on
+/pet shuffle off
+```
+
+The shuffle changes the pet of the session it runs in. A new session starts with the pet you took last.
+
 ## Install the plugin
 
 At the prompt of Claude Code in a terminal:
@@ -60,7 +82,7 @@ The pets need the fullscreen terminal layout, which `/tui fullscreen` turns on. 
 
 **Do the pets use tokens?** No. They make no model calls, so they cost nothing from your limit.
 
-**What do they see?** Whether Claude is working, and nothing of what you write. They don't use the network, and the only thing they store is which pet you chose.
+**What do they see?** Whether Claude is working, and nothing of what you write. They don't use the network, and the only things they store are the pet you chose, your favourites and the shuffle.
 
 **Which terminals work?** One with 24-bit colour and Unicode block characters. The pets were drawn in Warp. The Terminal app of macOS places half blocks lower than others, so it gets a drawing of its own. If a pet looks broken in yours, please open an issue.
 

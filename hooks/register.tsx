@@ -1,10 +1,12 @@
 import { atom, read, update } from 'claude-code'
-import type { EngineInterface, Register } from 'claude-code'
+import type { EngineInterface, Register, Timer } from 'claude-code'
 
-import type { Chosen, View } from '../types'
+import type { Chosen, Shuffle, View } from '../types'
 import { ALL, VIEWS } from './pets'
+import type { PetName } from './pets'
 import { CARDS, petOf } from './pets/cards'
 import { HEIGHT, WIDTH } from './pets/pet'
+import { NO_SHUFFLE, isIdle, nextOf, readFavourites, readShuffle, shuffleOf, toldOf, waitOf } from './shuffle'
 
 /** Two pixels to a terminal row, and one row over the head for a word. */
 const ROWS = HEIGHT / 2 + 1
@@ -16,15 +18,49 @@ const MENU = 'pets'
 
 const chosen = atom({ plugin: 'pets', key: 'chosen' } as const, 'red')
 const view = atom({ plugin: 'pets', key: 'view' } as const, 'whole')
+const shuffle = atom({ plugin: 'pets', key: 'shuffle' } as const, NO_SHUFFLE)
+const favourites = atom({ plugin: 'pets', key: 'favourites' } as const, [] as PetName[])
 const names = () => [...ALL.map(x => CARDS[x].name), 'off'].join(', ')
 
 /** macOS Terminal, which places half blocks its own way: see `draw.ts`. */
 const isAppleTerminal = async ($: EngineInterface) => (await $.env.get('TERM_PROGRAM')) === 'Apple_Terminal'
 
+/** The wait for the next pet; one at a time. */
+let timer: Timer | undefined
+
+async function arm($: EngineInterface) {
+  const now = await read($, shuffle)
+  timer?.cancel()
+  timer = isIdle(now) ? undefined : $.clock.after(waitOf(now.minutes), () => void turn($))
+}
+
+/** The next pet, the next view. They are this session's alone: the store keeps what the person took. */
+async function turn($: EngineInterface) {
+  const now = await read($, chosen)
+  const { mode, views } = await read($, shuffle)
+  const next = now === 'off' ? undefined : nextOf(mode, now, await read($, favourites))
+  if (next) await update($, chosen, () => next)
+  if (views) await update($, view, x => (x === 'whole' ? 'face' : 'whole'))
+  await arm($)
+}
+
+async function setShuffle($: EngineInterface, next: Shuffle) {
+  await update($, shuffle, () => next)
+  await $.store.set('shuffle', next)
+  await arm($)
+}
+
+async function setFavourites($: EngineInterface, next: PetName[]) {
+  await update($, favourites, () => next)
+  await $.store.set('favourites', next)
+}
+
 async function choose($: EngineInterface, pet: Chosen, look?: View) {
   await update($, chosen, () => pet)
   // Kept for the sessions to come.
   await $.store.set('chosen', pet)
+  // The pet a person takes stays for a whole wait.
+  await arm($)
   if (!look) return
   await update($, view, () => look)
   await $.store.set('view', look)
@@ -32,13 +68,18 @@ async function choose($: EngineInterface, pet: Chosen, look?: View) {
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    await $.command.register({ name: 'pet', description: 'Pick a pet to sit beside the prompt', argumentHint: '[name] [whole | face] | off', immediate: true })
+    await $.command.register({ name: 'pet', description: 'Pick a pet to sit beside the prompt', argumentHint: '[name] [whole | face] | off | shuffle [any | styles | fav | off] [minutes | random] [views] | fav [name]', immediate: true })
     const kept = await $.store.get('chosen')
     const last = [...ALL, 'off' as const].find(x => x === kept)
     if (last) await update($, chosen, () => last)
     const seen = await $.store.get('view')
     const look = VIEWS.find(x => x === seen)
     if (look) await update($, view, () => look)
+    const mixed = readShuffle(await $.store.get('shuffle'))
+    if (mixed) await update($, shuffle, () => mixed)
+    const loved = readFavourites(await $.store.get('favourites'))
+    if (loved) await update($, favourites, () => loved)
+    await arm($)
 
     return next(e)
   })
@@ -50,8 +91,27 @@ export const register: Register = on => {
       return isPlaced ? {} : { text: `Pets: ${names()}. Take one with /pet <name>.`, isTextDisplayOnly: true }
     }
 
-    // The last word may be a view: `/pet persian face`, or `/pet face` for the pet that is there.
     const words = e.args.trim().toLowerCase().split(/\s+/)
+
+    if (words[0] === 'shuffle') {
+      const next = shuffleOf(words.slice(1), await read($, shuffle))
+      if (!next) return { text: 'Try /pet shuffle any 10, /pet shuffle styles 2.5, /pet shuffle fav random, /pet shuffle views on or /pet shuffle off.', isTextDisplayOnly: true }
+      if (words.length > 1) await setShuffle($, next)
+
+      return { text: toldOf(next, await read($, favourites), await read($, chosen)), isTextDisplayOnly: true }
+    }
+
+    if (['fav', 'favourite', 'favorite'].includes(words[0] ?? '')) {
+      const pet = words.length > 1 ? petOf(words.slice(1).join(' ')) : await read($, chosen)
+      if (!pet || pet === 'off') return { text: `No such pet. There are: ${names()}.`, isTextDisplayOnly: true }
+      const had = await read($, favourites)
+      const now = had.includes(pet) ? had.filter(x => x !== pet) : [...had, pet]
+      await setFavourites($, now)
+
+      return { text: `Favourites: ${now.map(x => CARDS[x].name).join(', ') || 'none'}.`, isTextDisplayOnly: true }
+    }
+
+    // The last word may be a view: `/pet persian face`, or `/pet face` for the pet that is there.
     const look = VIEWS.find(x => x === words[words.length - 1])
     const name = (look ? words.slice(0, -1) : words).join(' ')
     const pet = name === '' ? await read($, chosen) : petOf(name)
@@ -72,11 +132,15 @@ export const register: Register = on => {
 
     const { Client } = $.ui.resolve(e)
 
-    return <Client key="menu" module="./menu.tsx" props={{ chosen: now, view: await read($, view), isApple: await isAppleTerminal($) }} width="100%" height={Math.max(1, e.props.scroll.bodyRows)} autoFocus />
+    return <Client key="menu" module="./menu.tsx" props={{ chosen: now, view: await read($, view), shuffle: await read($, shuffle), favourites: await read($, favourites), isApple: await isAppleTerminal($) }} width="100%" height={Math.max(1, e.props.scroll.bodyRows)} autoFocus />
   })
 
   on('ui.message', { element: 'menu' }, async ($, e, next) => {
-    const data = e.data as { pick?: unknown; view?: unknown } | null
+    const data = e.data as { pick?: unknown; view?: unknown; shuffle?: unknown; favourites?: unknown } | null
+    const mixed = readShuffle(data?.shuffle)
+    if (mixed) await setShuffle($, mixed)
+    const loved = readFavourites(data?.favourites)
+    if (loved) await setFavourites($, loved)
     const pet = [...ALL, 'off' as const].find(x => x === data?.pick)
 
     if (pet) {

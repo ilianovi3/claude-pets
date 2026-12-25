@@ -1,10 +1,11 @@
-import { expect, test } from 'claude-code/testing'
+import { expect, mock, test } from 'claude-code/testing'
 
 import { rowOf } from './draw'
-import { seatsOf } from './menu'
+import { seatsOf, shuffleLine } from './menu'
 import { ALL, KINDS, PETS, VIEWS } from './pets'
 import { CARDS, petOf } from './pets/cards'
 import { HEIGHT, WIDTH } from './pets/pet'
+import { minutesOf, nextOf, readShuffle, shuffleOf, stepped, waitOf } from './shuffle'
 
 const CELL = {
   plugin: 'pets',
@@ -185,7 +186,7 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
   expect(kept).toEqual(['black', KINDS.Cat.at(-1), 'off'])
 
   // A click brings a card to the front, one on the dots turns the style, one on the pet takes it.
-  const top = Math.floor((39 - 19 - 5) / 2)
+  const top = Math.floor((39 - 19 - 6) / 2)
   const cardCount = Object.keys(KINDS).length + 1
   const rabbit = Object.keys(KINDS).indexOf('Rabbit')
   await click(cardCount - 1, 'Rabbit', top + 5)
@@ -251,4 +252,157 @@ test('macOS Terminal gets no upper half blocks, others do', async ($, on) => {
   expect(await blocks()).toBe(0)
   terminal = 'WarpTerminal'
   expect((await blocks()) > 0).toBe(true)
+})
+
+test('the shuffle takes another pet from the right ones', () => {
+  for (let i = 0; i < 50; i++) {
+    const any = nextOf('any', 'red', [])
+    expect(any !== undefined && any !== 'red').toBe(true)
+    expect(['black', 'dalmatian']).toContain(nextOf('styles', 'red', []))
+    expect(['persian', 'claude']).toContain(nextOf('favourites', 'red', ['red', 'persian', 'claude']))
+    const wait = waitOf('random') / 60_000
+    expect(wait >= 1 && wait <= 60).toBe(true)
+  }
+
+  // One of a kind has nothing to change to, and neither has an empty list.
+  expect(nextOf('styles', 'elephant', [])).toBe(undefined)
+  expect(nextOf('favourites', 'red', [])).toBe(undefined)
+  expect(nextOf('off', 'red', ['persian'])).toBe(undefined)
+})
+
+test('minutes are whole, broken, by five or by chance', () => {
+  expect(['7', '7.5', '0,5', '.5', '0.01', '9999'].map(minutesOf)).toEqual([7, 7.5, 0.5, 0.5, 0.1, 1440])
+  expect(['', '0', '-5', '1e3', 'ten', '1.2.3'].map(minutesOf)).toEqual(Array(6).fill(undefined))
+
+  const up: unknown[] = []
+  for (let x = stepped('random', 1); up.length < 4; x = stepped(x, 1)) up.push(x)
+  expect(up).toEqual([1, 5, 10, 15])
+  const down: unknown[] = []
+  for (let x = stepped(12.5, -1); down.length < 5; x = stepped(x, -1)) down.push(x)
+  expect(down).toEqual([10, 5, 1, 'random', 'random'])
+
+  const now = { mode: 'off', minutes: 15, views: false } as const
+  expect(shuffleOf(['fav', 'random'], now)).toEqual({ mode: 'favourites', minutes: 'random', views: false })
+  expect(shuffleOf(['2.5'], now)).toEqual({ mode: 'any', minutes: 2.5, views: false })
+  expect(shuffleOf(['views', '5'], now)).toEqual({ mode: 'off', minutes: 5, views: true })
+  expect(shuffleOf(['any', 'views', 'on'], now)).toEqual({ mode: 'any', minutes: 15, views: true })
+  expect(shuffleOf(['views', 'off'], { ...now, mode: 'any', views: true })).toEqual({ mode: 'any', minutes: 15, views: false })
+  expect(shuffleOf(['off'], { ...now, mode: 'any', views: true })).toEqual(now)
+  expect(shuffleOf(['constructor'], now)).toBe(undefined)
+  expect(readShuffle({ mode: 'any', minutes: Infinity })).toBe(undefined)
+  expect(readShuffle({ mode: 'styles', minutes: 7.5 })).toEqual({ mode: 'styles', minutes: 7.5, views: false })
+})
+
+test('the pet changes when its minutes are over, and the store keeps the one that was taken', async ($, on) => {
+  const clock = mock.clock(on)
+  const kept: string[] = []
+  on('env.get', () => ({ value: undefined }))
+  on('store.set', (_, e) => {
+    kept.push(`${e.key} ${JSON.stringify(e.value)}`)
+
+    return { value: undefined }
+  })
+  const run = async (args: string) => (await $.command.run({ command: 'pet', args } as never)).text
+  const told = async () => (await run('fav'))?.replace('Favourites: ', '')
+
+  await run('persian')
+  await run('fav persian')
+  await run('fav red')
+  expect(await run('shuffle fav 2.5')).toBe('Shuffle: one of your favourites (2), every 2.5 min.')
+  expect(kept.at(-1)).toBe('shuffle {"mode":"favourites","minutes":2.5,"views":false}')
+  const before = kept.length
+
+  // Two favourites change places, each after two and a half minutes. "/pet fav" names the one that is there.
+  await clock.advance(149_000)
+  expect(await told()).toBe('Red shiba.')
+  await run('fav')
+  await clock.advance(2_000)
+  expect(await told()).toBe('Persian.')
+  await run('fav')
+  expect(kept.slice(before).some(x => x.startsWith('chosen'))).toBe(false)
+
+  expect(await run('shuffle off')).toBe('Shuffle is off.')
+  await clock.advance(3_600_000)
+  expect(await told()).toBe('Persian.')
+  expect((await run('shuffle banana'))?.startsWith('Try ')).toBe(true)
+})
+
+test('whole and face take turns, with the shuffle or without it', async ($, on) => {
+  const clock = mock.clock(on)
+  on('env.get', () => ({ value: undefined }))
+  const kept: string[] = []
+  on('store.set', (_, e) => {
+    kept.push(e.key)
+
+    return { value: undefined }
+  })
+  const run = async (args: string) => (await $.command.run({ command: 'pet', args } as never)).text
+  const drawn = async () => {
+    const ui = await $.ui.mount(CELL)
+    const text = JSON.stringify((await ui.findAll({ type: 'Text', in: 'pet' })).map(x => [x.text, x.props.color]))
+    await ui.unmount()
+
+    return text
+  }
+
+  await run('persian whole')
+  const whole = await drawn()
+  expect(await run('shuffle views 1')).toBe('Whole and face take turns, every 1 min.')
+  kept.length = 0
+  await clock.advance(61_000)
+  const face = await drawn()
+  expect(face === whole).toBe(false)
+  await clock.advance(60_000)
+  expect(await drawn()).toBe(whole)
+  expect(kept).toEqual([])
+  await run('shuffle off')
+  await clock.advance(600_000)
+  expect(await drawn()).toBe(whole)
+})
+
+test('the menu: a heart, the shuffle by keys, by digits and by mouse', async ($, on) => {
+  mock.clock(on)
+  on('env.get', () => ({ value: undefined }))
+  const kept: Record<string, unknown> = {}
+  on('store.set', (_, e) => {
+    kept[e.key] = e.value
+
+    return { value: undefined }
+  })
+  on('ui.message', () => ({}))
+  const ui = await $.ui.mount(MENU)
+  await ui.resize({ columns: 140, rows: 39, in: 'menu' })
+  const press = async (...keys: string[]) => {
+    for (const key of keys) await ui.key({ key, in: 'menu' } as never)
+  }
+
+  await press('f', 'down', 'f')
+  expect(kept.favourites).toEqual(['red', 'black'])
+  expect((await ui.findAll({ type: 'Text', in: 'menu', text: '♥' })).filter(x => x.text === '♥').length).toBe(1)
+  // The same key in a Russian layout.
+  await press('\u0430')
+  expect(kept.favourites).toEqual(['red'])
+
+  await press('s', 'right', 'up')
+  expect(kept.shuffle).toEqual({ mode: 'any', minutes: 20, views: false })
+  await press('7', '.', '5')
+  expect(kept.shuffle).toEqual({ mode: 'any', minutes: 7.5, views: false })
+  await press('backspace', 'backspace', 'backspace', '0', ',', '5')
+  expect(kept.shuffle).toEqual({ mode: 'any', minutes: 0.5, views: false })
+  await press('down', 'left', 'left', 'v')
+  expect(kept.shuffle).toEqual({ mode: 'favourites', minutes: 'random', views: true })
+
+  // Back on the cards the arrows turn them again.
+  await press('return', 'right')
+  expect((await ui.findAll({ type: 'Text', in: 'menu', text: 'Maine Coon' })).some(x => x.props.bold === true)).toBe(true)
+
+  const line = shuffleLine('random 1–60', 1, true, 140)
+  const y = Math.floor((39 - 19 - 6) / 2) + 19 + 2
+  await ui.pointer({ type: 'down', x: line.find(x => x.does === 'styles')?.x ?? 0, y, button: 'left', in: 'menu' })
+  await ui.pointer({ type: 'down', x: line.find(x => x.does === 'more')?.x ?? 0, y, button: 'left', in: 'menu' })
+  expect(kept.shuffle).toEqual({ mode: 'styles', minutes: 1, views: true })
+  // The longest line fits a terminal of 80 columns.
+  const long = shuffleLine('random 1–60', 21, false, 80).at(-1)
+  expect((long?.x ?? 0) + (long?.text.length ?? 0) <= 80).toBe(true)
+  await ui.unmount()
 })

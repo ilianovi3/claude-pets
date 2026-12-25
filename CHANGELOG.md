@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0 (2026-12-25)
+
+- Shuffle: the pet changes by itself to any other, to another style of the same one, or to a favourite, after any number of minutes or a random wait of 1 to 60. (Opus 5.6)
+- The view switch: whole and face take turns with each wait. (Opus 5.6)
+- Favourites: `F` in the menu or `/pet fav`. (Opus 5.6)
+
 ## 2.2.1 (2026-12-25)
 
 - A calmer title in two colours: the letters are animals by their ears and eyes alone. The icon is its first letter. (Opus 5.6)
