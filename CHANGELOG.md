@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.0 (2026-12-25)
+
+- The faces of the dogs, the rabbits, the elephant and the snowman are redrawn in the style of the cats and the foxes: one size of head, the same tall eyes. (Opus 5.6)
+
 ## 2.5.0 (2026-12-25)
 
 - Beach Claude: a lounger, an umbrella, the sea and its tide. (Opus 5.6)

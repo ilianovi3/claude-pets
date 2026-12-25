@@ -1,51 +1,38 @@
 import type { Pet } from './pet'
 
-/** While Claude works it drinks through its trunk, and then there is a fountain. */
+/** The elephant, close: it draws the pool up its trunk and lets it out as a fountain. */
 export const elephant: Pet = {
   colors: {
     G: '#9DAFC0', D: '#7B8DA0', L: '#B7C6D3', I: '#EBBBC0', H: '#EDA6AC', W: '#FBF5E6', K: '#1C1A1E', B: '#4FB4F2',
   },
   face: [
-    '......D..D......',
-    '.....GGGGGG.....',
-    '.GGGGGGGGGGGGGG.',
-    'GGIIGGGGGGGGIIGG',
-    'GIIIGGGGGGGGIIIG',
-    'GIIGGGGGGGGGGIIG',
-    'GIIGKKGGGGKKGIIG',
-    'GIIGKKGGGGKKGIIG',
-    'GGIHHGLLLLGHHIGG',
-    '.GGIGGLLLLGGIGG.',
-    '..GG.WDDDDW.GG..',
-    '.....WLLLLW.....',
-    '......DDDD......',
-    '.......LL.......',
+    '.....GGGGGGG....',
+    '...GGGGGGGGGGG..',
+    '.GGGGGGGGGGGGGGG',
+    '.GIGGGGGGGGGGGIG',
+    '.GIGGGGGGGGGGGIG',
+    '.GIGGGGGGGGGGGIG',
+    '.GIGKKGGGGGKKGIG',
+    '.GIGKKGGGGGKKGIG',
+    '.GIGKKGLLLGKKGIG',
+    '..GHHHGDDDGHHHG.',
+    '...GGGWLLLWGGG..',
+    '....GGWDDDWGG...',
+    '......GLLLG.....',
+    '.......DDD......',
   ],
-  left: { 6: 'GIIKKGGGGKKGGIIG', 7: 'GIIKKGGGGKKGGIIG' },
-  right: { 6: 'GIIGGKKGGGGKKIIG', 7: 'GIIGGKKGGGGKKIIG' },
-  shut: { 6: 'GIIGGGGGGGGGGIIG', 7: 'GIIKKKGGGGKKKIIG' },
-  // The trunk goes up.
-  glad: {
-    6: 'GIIGKGGGGGGKGIIG', 7: 'GIIKGKGGGGKGKIIG', 8: 'GGIHHGLLLLGHDDGG', 9: '.GGIGGLLLLGGLLG.', 10: '..GG.WDDDDW.DD..', 11: '.....WLLLLLLLL..',
-    12: '.......DDDDDD...', 13: '................',
-  },
+  left: { 6: '.GIKKGGGGGKKGGIG', 7: '.GIKKGGGGGKKGGIG', 8: '.GIKKGGLLLKKGGIG' },
+  right: { 6: '.GIGGKKGGGGGKKIG', 7: '.GIGGKKGGGGGKKIG', 8: '.GIGGKKLLLGGKKIG' },
+  shut: { 6: '.GIGGGGGGGGGGGIG', 7: '.GIGGGGGGGGGGGIG', 8: '.GIGKKKLLLKKKGIG' },
+  glad: { 6: '.GIGGGGGGGGGGGIG', 8: '.GIKGGKLLLKGGKIG', 9: '..GHHHGLLLGHHDD.', 10: '...GGGWDLDLDLDL.', 11: '....GGWGGGWGG...', 12: '......GGGGG.....', 13: '................' },
   work: [
-    { 13: '...BBBBLLBBBB...' },
-    { 12: '......DBBD......', 13: '....BBBLLBBB....' },
-    { 11: '.....WLBBLW.....', 12: '......DBBD......', 13: '.....BBLLBB.....' },
-    { 9: '.GGIGGLBBLGGIGG.', 10: '..GG.WDBBDW.GG..', 11: '.....WLBBLW.....' },
-    {
-      3: 'GGIIGGGGGGGGIBGG', 4: 'GIIIGGGGGGGGBBIG', 5: 'GIIGGGGGGGGGGBBG', 8: 'GGIHHGLLLLGHDDGG', 9: '.GGIGGLLLLGGLLG.', 10: '..GG.WDDDDW.DD..',
-      11: '.....WLLLLLLLL..', 12: '.......DDDDDD...', 13: '................',
-    },
-    {
-      0: '......D..D.B..B.', 1: '.....GGGGGG.BB..', 2: '.GGGGGGGGGGGBBG.', 3: 'GGIIGGGGGGGGBBGG', 4: 'GIIIGGGGGGGGBBIG', 5: 'GIIGGGGGGGGGGBBG',
-      8: 'GGIHHGLLLLGHDDGG', 9: '.GGIGGLLLLGGLLG.', 10: '..GG.WDDDDW.DD..', 11: '.....WLLLLLLLL..', 12: '.......DDDDDD...', 13: '................',
-    },
-    {
-      0: '...B..BB.BB.B..B', 1: '.B...GGGGGGB..B.', 2: '.GGGGGGGGGGGBGB.', 3: 'GGIIGGGGGGGGBBGG', 4: 'GIIIGGGGGGGGIBIG', 8: 'GGIHHGLLLLGHDDGG',
-      9: '.GGIGGLLLLGGLLG.', 10: '..GG.WDDDDW.DD..', 11: '.....WLLLLLLLL..', 12: '.......DDDDDD...', 13: '................',
-    },
-    { 0: '.B....D..D....B.', 1: '...B.GGGGGG.B...', 9: 'BGGIGGLLLLGGIGG.', 11: '..B..WLLLLW...B.' },
+    { 13: '.....BBBBBBB....' },
+    { 12: '......GLBLG.....', 13: '.....BBBBBBB....' },
+    { 11: '....GGWDBDWGG...', 13: '.....BBBBBBB....' },
+    { 9: '..GHHHGDBDGHHHG.', 10: '...GGGWLBLWGGG..' },
+    { 4: '.GIGGGGGGGGGGBIB', 5: '.GIGGGGGGGGGGGBG', 9: '..GHHHGLLLGHHDD.', 10: '...GGGWDLDLDLDL.', 11: '....GGWGGGWGG...', 12: '......GGGGG.....', 13: '................' },
+    { 0: '.....GGGGGGG.B..', 1: '...GGGGGGGGGGB.B', 2: '.GGGGGGGGGGGBGBG', 4: '.GIGGGGGGGGGGBIB', 5: '.GIGGGGGGGGGGGBG', 9: '..GHHHGLLLGHHDD.', 10: '...GGGWDLDLDLDL.', 11: '....GGWGGGWGG...', 12: '......GGGGG.....', 13: '................' },
+    { 0: '..B..GGGGGGG.B.B', 1: '.B.GGGGGGGGGGG.B', 2: '.GGGGGGGGGGGBGGB', 9: '..GHHHGLLLGHHDD.', 10: '...GGGWDLDLDLDL.', 11: '....GGWGGGWGG...', 12: '......GGGGG.....', 13: '................' },
+    { 0: '.B...GGGGGGG...B', 11: 'B...GGWDDDWGG..B', 13: '..B....DDD...B..' },
   ],
 }
