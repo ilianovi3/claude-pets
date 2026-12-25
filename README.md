@@ -10,7 +10,7 @@
 
 ## The pets: Claude, dogs, cats, rabbits, an elephant and a snowman
 
-![Every pet at its work: Claude, three dogs, three cats, a rabbit, Patrick, an elephant and a snowman](docs/library.gif)
+![Every pet at its work: Claude, three dogs, six cats, a rabbit, Patrick, an elephant and a snowman](docs/library.gif)
 
 `/pet` opens the menu, a card for each kind: Claude, Dog, Cat, Rabbit, Elephant, Snowman. Left and right go through the kinds, up and down change the style on the card, Enter takes the pet, Esc leaves. The last card is "no pet". The choice is kept for your next sessions.
 
@@ -22,13 +22,13 @@ A name works too: `/pet patrick`, `/pet off`.
 | --- | --- |
 | Claude | types with both arms |
 | Red shiba, black shiba, Dalmatian | looks around, tongue out |
-| Maine Coon, Ragdoll, Persian | sits, swings its tail, kneads with its paws |
+| Maine Coon, Ragdoll, Persian, black, smoke and lilac cats | sits, swings its tail, kneads with its paws |
 | Lop rabbit | twitches its nose, then an ear |
 | Patrick the hare | eats a cabbage, then the next one |
 | Elephant | drinks through its trunk, then makes a fountain |
 | Snowman | gets snowed on, then shakes the drift off its hat |
 
-The cats are the first three of the [Cat Fanciers' Association's popular breeds for 2026](https://cfa.org/cat-talk/most-popular-breeds-for-2026/).
+Maine Coon, Ragdoll and Persian are the first three of the [Cat Fanciers' Association's popular breeds for 2026](https://cfa.org/cat-talk/most-popular-breeds-for-2026/).
 
 ## Install the plugin
 

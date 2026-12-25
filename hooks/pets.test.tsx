@@ -171,7 +171,7 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
   await press('left')
   await press('down')
   await press('return')
-  expect(kept).toEqual(['black', 'persian', 'off'])
+  expect(kept).toEqual(['black', KINDS.Cat.at(-1), 'off'])
 
   // A click brings a card to the front, one on the dots turns the style, one on the pet takes it.
   const top = Math.floor((39 - 19 - 5) / 2)

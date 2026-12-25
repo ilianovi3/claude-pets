@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0 (2026-12-25)
+
+- Three more cats: black, smoke and lilac. (Opus 5.6)
+
 ## 1.4.0 (2026-12-25)
 
 - The cats are drawn anew and whole: they sit, swing their tails and knead with their paws. (Opus 5.6)

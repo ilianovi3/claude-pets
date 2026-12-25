@@ -1,6 +1,6 @@
 import type { Pet } from './pet'
 
-/** Cats that sit whole: while Claude works the tail swings and the paws knead. The breeds are the first three of the Cat Fanciers' Association's list for 2026. */
+/** Cats that sit whole: while Claude works the tail swings and the paws knead. The first three are the breeds that lead the Cat Fanciers' Association's list for 2026, the rest are coats. */
 export const maineCoon: Pet = {
   colors: {
     A: '#5E5856', B: '#8F8986', C: '#BBB5B0', W: '#F6F1EB', I: '#EDA9A6', K: '#1D191A', H: '#F0A9A6', N: '#C77F80', P: '#E8798A',
@@ -100,5 +100,107 @@ export const persian: Pet = {
     { 13: '.AAAAAWWAAAAA...' },
     { 9: '.....CWWWWWC....', 10: '.....CWWWWWC....', 11: '.AA..BCWWWCB....', 12: 'ACBAABWWAWWBA...', 13: 'AAAAAAWWAWWAA...' },
     { 9: '.....CWWWWWC....', 10: '.....CWWWWWC....', 11: '.AA..BCWWWCB....', 12: 'ACBAABWWAWWBA...', 13: 'AAAAAAAAAWWAA...' },
+  ],
+}
+
+export const blackCat: Pet = {
+  colors: {
+    A: '#5A5A66', B: '#33333C', C: '#41414B', W: '#4D4D58', I: '#B06C70', K: '#F0BC46', H: '#8E5A60', N: '#C08084', P: '#E8798A',
+  },
+  face: [
+    '....A.......A...',
+    '....AA.....AA...',
+    '....AIA...AIA...',
+    '....ABBAAABBA...',
+    '...ABBBBBBBBBA..',
+    '...ABKBBBBBKBA..',
+    '...ABKCCCCCKBA..',
+    '...AHHCCNCCHHA..',
+    '....ACCNCNCCA...',
+    '.AA..ACWWWCA....',
+    'ABBA.ACWWWCA....',
+    'ABBA.ABCWCBA....',
+    'ABBAABBCACBBA...',
+    '.AAAAACCACCAA...',
+  ],
+  left: { 5: '...AKBBBBBKBBA..', 6: '...AKBCCCCKBBA..' },
+  right: { 5: '...ABBKBBBBBKA..', 6: '...ABBKCCCCBKA..' },
+  shut: { 5: '...ABBBBBBBBBA..', 6: '...ABKKCCCKKBA..' },
+  glad: { 6: '...AKBKCCCKBKA..', 7: '.AAAHHCCNCCHHA..', 8: 'ABBAACCNPNCCA...', 9: 'ABBA.ACWWWCA....', 10: 'ABA..ACWWWCA....', 12: '.ABAABBCACBBA...', 13: '..AAAACCACCAA...' },
+  work: [
+    {},
+    { 7: '.AAAHHCCNCCHHA..', 8: 'ABBAACCNCNCCA...', 9: 'ABBA.ACWWWCA....', 10: 'ABA..ACWWWCA....', 12: '.ABAABBCACBBA...', 13: '..AAAAAAACCAA...' },
+    { 7: '.AAAHHCCNCCHHA..', 8: 'ABBAACCNCNCCA...', 9: 'ABBA.ACWWWCA....', 10: 'ABA..ACWWWCA....', 12: '.ABAABBCACBBA...', 13: '..AAAACCACCAA...' },
+    { 13: '.AAAAACCAAAAA...' },
+    { 9: '.....ACWWWCA....', 10: '.....ACWWWCA....', 11: '.AA..ABCWCBA....', 13: 'AAAAAACCACCAA...' },
+    { 9: '.....ACWWWCA....', 10: '.....ACWWWCA....', 11: '.AA..ABCWCBA....', 13: 'AAAAAAAAACCAA...' },
+  ],
+}
+
+export const smokeCat: Pet = {
+  colors: {
+    A: '#4B4B52', B: '#6C6C74', C: '#8B8B93', W: '#B4B4BB', I: '#D79295', K: '#17161A', H: '#D59497', N: '#8F5559', P: '#E8798A',
+  },
+  face: [
+    '................',
+    '....A.......A...',
+    '....AA.....AA...',
+    '....AIAAAAAIA...',
+    '...ABBABABABBA..',
+    '...ABKBBBBBKBA..',
+    '..AACKCWWWCKCAA.',
+    '...AHHWWNWWHHA..',
+    '..AACWWNWNWWCAA.',
+    '.AA.ACCWWWCCA...',
+    'ACCA.ACWWWCA....',
+    'ABBA.BCWWWCB....',
+    'ABBAABWCACWBBA..',
+    '.AAAAAWCACWAAA..',
+  ],
+  left: { 5: '...AKBBBBBKBBA..', 6: '..AAKCCWWWKCCAA.' },
+  right: { 5: '...ABBKBBBBBKA..', 6: '..AACCKWWWCCKAA.' },
+  shut: { 5: '...ABBBBBBBBBA..', 6: '..AACKKWWWKKCAA.' },
+  glad: { 6: '..AAKCKWWWKCKAA.', 7: '.AAAHHWWNWWHHA..', 8: 'ACCACWWNPNWWCAA.', 9: 'ABBAACCWWWCCA...', 10: 'ABBA.ACWWWCA....', 11: '.ABA.BCWWWCB....', 12: '.ABAABWCACWBBA..', 13: '..AAAAWCACWAAA..' },
+  work: [
+    {},
+    { 7: '.AAAHHWWNWWHHA..', 8: 'ACCACWWNWNWWCAA.', 9: 'ABBAACCWWWCCA...', 10: 'ABBA.ACWWWCA....', 11: '.ABA.BCWWWCB....', 12: '.ABAABWCACWBBA..', 13: '..AAAAAAACWAAA..' },
+    { 7: '.AAAHHWWNWWHHA..', 8: 'ACCACWWNWNWWCAA.', 9: 'ABBAACCWWWCCA...', 10: 'ABBA.ACWWWCA....', 11: '.ABA.BCWWWCB....', 12: '.ABAABWCACWBBA..', 13: '..AAAAWCACWAAA..' },
+    { 13: '.AAAAAWCAAAAAA..' },
+    { 9: '....ACCWWWCCA...', 10: '.....ACWWWCA....', 11: '.AA..BCWWWCB....', 12: 'ACBAABWCACWBBA..', 13: 'AAAAAAWCACWAAA..' },
+    { 9: '....ACCWWWCCA...', 10: '.....ACWWWCA....', 11: '.AA..BCWWWCB....', 12: 'ACBAABWCACWBBA..', 13: 'AAAAAAAAACWAAA..' },
+  ],
+}
+
+export const lilacCat: Pet = {
+  colors: {
+    A: '#75626B', B: '#A08C96', C: '#CBB7BE', W: '#F6E7E8', I: '#F0A9B4', K: '#221A1F', H: '#F2A6B2', N: '#B97683', P: '#E8798A',
+  },
+  face: [
+    '................',
+    '....A.......A...',
+    '...AIA.....AIA..',
+    '...ACBAAAAABCA..',
+    '...ABCBABABCBA..',
+    '...ABKCCBCCKBA..',
+    '...ACKWWWWWKCA..',
+    '...AHHWWNWWHHA..',
+    '....CWWNWNWWC...',
+    '.AA..CWWWWWC....',
+    'ACWA.ACWWWCA....',
+    'ABCA.BCWWWCB....',
+    'ABBAABWWAWWBA...',
+    '.AAAAAWWAWWAA...',
+  ],
+  left: { 5: '...AKBCCBCKBBA..', 6: '...AKCWWWWKCCA..' },
+  right: { 5: '...ABBKCBCCBKA..', 6: '...ACCKWWWWCKA..' },
+  shut: { 5: '...ABBCCBCCBBA..', 6: '...ACKKWWWKKCA..' },
+  glad: { 6: '...AKCKWWWKCKA..', 7: '.A.AHHWWNWWHHA..', 8: 'AWA.CWWNPNWWC...', 9: 'ACA..CWWWWWC....', 10: 'ABCA.ACWWWCA....', 11: '.ABA.BCWWWCB....', 12: '.ABAABWWAWWBA...', 13: '..AAAAWWAWWAA...' },
+  work: [
+    {},
+    { 7: '.A.AHHWWNWWHHA..', 8: 'AWA.CWWNWNWWC...', 9: 'ACA..CWWWWWC....', 10: 'ABCA.ACWWWCA....', 11: '.ABA.BCWWWCB....', 12: '.ABAABWWAWWBA...', 13: '..AAAAAAAWWAA...' },
+    { 7: '.A.AHHWWNWWHHA..', 8: 'AWA.CWWNWNWWC...', 9: 'ACA..CWWWWWC....', 10: 'ABCA.ACWWWCA....', 11: '.ABA.BCWWWCB....', 12: '.ABAABWWAWWBA...', 13: '..AAAAWWAWWAA...' },
+    { 13: '.AAAAAWWAAAAA...' },
+    { 9: '.....CWWWWWC....', 10: '.....ACWWWCA....', 11: '.AA..BCWWWCB....', 12: 'AWBAABWWAWWBA...', 13: 'AAAAAAWWAWWAA...' },
+    { 9: '.....CWWWWWC....', 10: '.....ACWWWCA....', 11: '.AA..BCWWWCB....', 12: 'AWBAABWWAWWBA...', 13: 'AAAAAAAAAWWAA...' },
   ],
 }
