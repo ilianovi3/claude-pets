@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: library
+  group: library-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
