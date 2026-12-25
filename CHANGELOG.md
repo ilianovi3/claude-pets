@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.7.0 (2026-12-25)
+
+- A capybara in a hot spring, with a maple leaf on its head. (Opus 5.6)
+
 ## 2.6.0 (2026-12-25)
 
 - The faces of the dogs, the rabbits, the elephant and the snowman are redrawn in the style of the cats and the foxes: one size of head, the same tall eyes. (Opus 5.6)

@@ -1,6 +1,6 @@
 <h1><img src="docs/title.png" alt="Claude Pets: animated pixel pets for Claude Code" width="100%"></h1>
 
-**Claude Pets** is a plugin for [Claude Code](https://code.claude.com/docs) that puts an animated pixel pet in your terminal, right beside the prompt. A shiba, a cat, a fox, a rabbit, Patrick the hare, an elephant, a snowman, a ghost or Claude itself watches the work, cheers when it is done and falls asleep after a quiet minute. Click it to pet it.
+**Claude Pets** is a plugin for [Claude Code](https://code.claude.com/docs) that puts an animated pixel pet in your terminal, right beside the prompt. A shiba, a cat, a fox, a rabbit, Patrick the hare, a capybara, an elephant, a snowman, a ghost or Claude itself watches the work, cheers when it is done and falls asleep after a quiet minute. Click it to pet it.
 
 ```
 /plugin install pets --marketplace ilianovi3/claude-pets
@@ -8,11 +8,11 @@
 
 ![Patrick the hare eats a cabbage beside the prompt while Claude mends a test](docs/working.gif)
 
-## The pets: Claude, dogs, cats, foxes, rabbits, an elephant, a snowman and a ghost
+## The pets: Claude, dogs, cats, foxes, rabbits, a capybara, an elephant, a snowman and a ghost
 
-![Every pet at its work: nine Claudes, three dogs, six cats, two foxes, a rabbit, Patrick, an elephant, a snowman and a ghost](docs/library.gif)
+![Every pet at its work: nine Claudes, three dogs, six cats, two foxes, a rabbit, Patrick, a capybara, an elephant, a snowman and a ghost](docs/library.gif)
 
-`/pet` opens the menu, a card for each kind: Claude, Dog, Cat, Fox, Rabbit, Elephant, Snowman, Ghost. Left and right go through the kinds, up and down change the style on the card, the space bar shows the pets whole or their faces alone, Enter takes the pet, Esc leaves. The last card is "no pet". The choice is kept for your next sessions.
+`/pet` opens the menu, a card for each kind: Claude, Dog, Cat, Fox, Rabbit, Capybara, Elephant, Snowman, Ghost. Left and right go through the kinds, up and down change the style on the card, the space bar shows the pets whole or their faces alone, Enter takes the pet, Esc leaves. The last card is "no pet". The choice is kept for your next sessions.
 
 ![The menu that /pet opens](docs/menu.png)
 
@@ -34,6 +34,7 @@ A name works too, with a view after it or without: `/pet patrick`, `/pet persian
 | Red fox, arctic fox | swings a large tail, flicks an ear, tongue out |
 | Lop rabbit | twitches its nose, then its tail |
 | Patrick the hare | eats a cabbage, then the next one |
+| Capybara | sits in a hot spring; a maple leaf lands on its head, and it sinks to its eyes |
 | Elephant | drinks through its trunk, then makes a fountain |
 | Snowman | gets snowed on, then throws its arms up and the drift off its hat |
 | Ghost | floats, fades until only its eyes are left, comes back with a boo |

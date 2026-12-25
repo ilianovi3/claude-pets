@@ -14,6 +14,7 @@ export type Chosen =
   | 'arcticFox'
   | 'rabbit'
   | 'patrick'
+  | 'capybara'
   | 'elephant'
   | 'snowman'
   | 'ghost'
