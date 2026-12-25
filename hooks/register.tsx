@@ -17,6 +17,9 @@ const MENU = 'pets'
 const chosen = atom({ plugin: 'pets', key: 'chosen' } as const, 'red')
 const names = () => [...ALL.map(x => CARDS[x].name), 'off'].join(', ')
 
+/** macOS Terminal, which places half blocks its own way: see `draw.ts`. */
+const isAppleTerminal = async ($: EngineInterface) => (await $.env.get('TERM_PROGRAM')) === 'Apple_Terminal'
+
 async function choose($: EngineInterface, pet: Chosen) {
   await update($, chosen, () => pet)
   // Kept for the sessions to come.
@@ -58,7 +61,7 @@ export const register: Register = on => {
 
     const { Client } = $.ui.resolve(e)
 
-    return <Client key="menu" module="./menu.tsx" props={{ chosen: now }} width="100%" height={Math.max(1, e.props.scroll.bodyRows)} autoFocus />
+    return <Client key="menu" module="./menu.tsx" props={{ chosen: now, isApple: await isAppleTerminal($) }} width="100%" height={Math.max(1, e.props.scroll.bodyRows)} autoFocus />
   })
 
   on('ui.message', { element: 'menu' }, async ($, e, next) => {
@@ -77,8 +80,9 @@ export const register: Register = on => {
     const pet = await read($, chosen)
     if (pet === 'off' || (e.surface !== 'terminal' && e.surface !== 'desktop')) return next(e)
 
+    const isApple = await isAppleTerminal($)
     const { Box, Client } = $.ui.resolve(e)
-    const drawn = <Client key="pet" module="./pet.tsx" props={{ isWorking: e.props.isWorking, pet }} width={WIDTH} height={ROWS} />
+    const drawn = <Client key="pet" module="./pet.tsx" props={{ isWorking: e.props.isWorking, pet, isApple }} width={WIDTH} height={ROWS} />
 
     // Room beside the prompt: the cell keeps the columns, and the pet floats from it, for it is taller than the prompt.
     if (e.props.maxColumns >= WIDTH + EDGE) {

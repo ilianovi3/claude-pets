@@ -22,7 +22,7 @@ const ASLEEP = 100
  */
 const moods = new WeakMap<object, Mood>()
 
-const Drawn: ClientModule<{ isWorking: boolean; pet: PetName }, number> = (props, surface) => {
+const Drawn: ClientModule<{ isWorking: boolean; pet: PetName; isApple: boolean }, number> = (props, surface) => {
   const { Box, Text } = surface.elements
   let mood = moods.get(surface)
 
@@ -72,10 +72,10 @@ const Drawn: ClientModule<{ isWorking: boolean; pet: PetName }, number> = (props
   return (
     <Box flexDirection="column">
       <Text dimColor>{word.padStart(Math.ceil((WIDTH + word.length) / 2)).padEnd(WIDTH)}</Text>
-      {rowsOf(pet, poses).map(row => (
+      {rowsOf(pet, poses, props.isApple).map(row => (
         <Text>
           {row.map(run => (
-            <Text color={run.color} backgroundColor={run.backgroundColor}>
+            <Text color={run.color} backgroundColor={run.backgroundColor} inverse={run.inverse}>
               {run.text}
             </Text>
           ))}

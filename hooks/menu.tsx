@@ -68,7 +68,7 @@ type Board = { at: number; tick: number; styles: Partial<Record<Choice, number>>
 /** Changed in place, as the moods of `pet.tsx` are and for the same reason. */
 const boards = new WeakMap<object, Board>()
 
-const Menu: ClientModule<{ chosen: PetName | 'off' }, number> = (props, surface) => {
+const Menu: ClientModule<{ chosen: PetName | 'off'; isApple: boolean }, number> = (props, surface) => {
   const { Box, Text } = surface.elements
   let board = boards.get(surface)
 
@@ -156,10 +156,10 @@ const Menu: ClientModule<{ chosen: PetName | 'off' }, number> = (props, surface)
           <Text dimColor={!isAt}>{choice}</Text>
         </Box>
         <Box flexDirection="column" alignItems="center">
-          {rowsOf(pet, [pose]).map(row => (
+          {rowsOf(pet, [pose], props.isApple).map(row => (
             <Text>
               {row.map(run => (
-                <Text color={run.color} backgroundColor={run.backgroundColor}>
+                <Text color={run.color} backgroundColor={run.backgroundColor} inverse={run.inverse}>
                   {run.text}
                 </Text>
               ))}

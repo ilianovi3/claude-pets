@@ -52,13 +52,16 @@ test('two pixels make a cell', () => {
   expect(rowOf(colors, '.OOC', '..CC')).toEqual([
     { text: ' ' },
     { text: '▀', color: '#111111' },
-    { text: '▀', color: '#111111', backgroundColor: '#222222' },
-    { text: '▀', color: '#222222', backgroundColor: '#222222' },
+    { text: '▄', color: '#222222', backgroundColor: '#111111' },
+    { text: ' ', backgroundColor: '#222222' },
   ])
+  // macOS Terminal draws `▀` short of the top of the row: there is none for it.
+  expect(rowOf(colors, '.OOC', '..CC', true)[1]).toEqual({ text: '▄', color: '#111111', inverse: true })
   expect(rowOf(colors, '..', 'OO')).toEqual([{ text: '▄▄', color: '#111111' }])
 })
 
-test('it waits, sleeps after a minute, wakes when petted', async $ => {
+test('it waits, sleeps after a minute, wakes when petted', async ($, on) => {
+  on('env.get', () => ({ value: undefined }))
   const ui = await $.ui.mount(CELL)
   const says = async (text: string) => (await ui.findAll({ type: 'Text', in: 'pet', text })).length > 0
 
@@ -73,7 +76,8 @@ test('it waits, sleeps after a minute, wakes when petted', async $ => {
   await ui.unmount()
 })
 
-test('it lives through a window that keeps changing its size', async $ => {
+test('it lives through a window that keeps changing its size', async ($, on) => {
+  on('env.get', () => ({ value: undefined }))
   const ui = await $.ui.mount({ ...CELL, props: { ...CELL.props, isWorking: true } })
 
   for (let i = 0; i < 60; i++) await ui.resize({ columns: WIDTH - (i % 5), rows: 8 - (i % 3), in: 'pet' })
@@ -85,6 +89,7 @@ test('it lives through a window that keeps changing its size', async $ => {
 })
 
 test('with no room beside the prompt it stands over it; a narrow window has none', async ($, on) => {
+  on('env.get', () => ({ value: undefined }))
   on('ui.render', ($, e) => {
     const { Text } = $.ui.resolve(e)
 
@@ -118,6 +123,7 @@ test('the menu holds the card in front at any width', () => {
 })
 
 test('/pet opens the menu; the keys and the mouse take a pet and its style', async ($, on) => {
+  on('env.get', () => ({ value: undefined }))
   const kept: unknown[] = []
   const closed: string[] = []
   on('store.set', (_, e) => {
@@ -178,6 +184,7 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
 })
 
 test('the menu opens on the pet that is there', async ($, on) => {
+  on('env.get', () => ({ value: undefined }))
   on('store.set', () => ({ value: undefined }))
   await $.command.run({ command: 'pet', args: 'ragdoll' } as never)
   const ui = await $.ui.mount(MENU)
@@ -192,4 +199,19 @@ test('/pet takes a name', async ($, on) => {
   expect(await run('patrick')).toBe('Patrick is here.')
   expect((await run('unicorn'))?.includes('Maine Coon')).toBe(true)
   expect((await run('off'))?.startsWith('No pet now')).toBe(true)
+})
+
+test('macOS Terminal gets no upper half blocks, others do', async ($, on) => {
+  let terminal = 'Apple_Terminal'
+  on('env.get', () => ({ value: terminal }))
+  const blocks = async () => {
+    const ui = await $.ui.mount(CELL)
+    const found = (await ui.findAll({ type: 'Text', in: 'pet' })).filter(x => x.text.includes('▀'))
+    await ui.unmount()
+
+    return found.length
+  }
+  expect(await blocks()).toBe(0)
+  terminal = 'WarpTerminal'
+  expect((await blocks()) > 0).toBe(true)
 })
