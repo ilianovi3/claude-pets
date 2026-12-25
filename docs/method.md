@@ -22,7 +22,7 @@ Five to eight are enough: the coat, its shade or pattern, a pale one, the inside
 
 - Make a black coat dark grey, about `#403C3C`. Real black disappears on a dark terminal.
 - Make a white coat slightly warm, about `#EDE9E3`, or it melts into a light terminal.
-- Eyes, nose and mouth are nearly black, `#151210`. They are the darkest thing in the drawing, which keeps the face readable when it is small.
+- A dog's eyes, nose and mouth are nearly black, `#151210`; for a cat keep that for the eyes alone. They are the darkest thing in the drawing, which keeps the face readable when it is small.
 
 ## 3. Draw the face
 
@@ -32,7 +32,7 @@ An order that works, rows counted from zero:
 | --- | --- |
 | 0–3 | ears and the top of the head |
 | 4–5 | forehead, stripes, brows |
-| 6–7 | eyes, 2×2 pixels |
+| 6–7 | eyes, 2×2 pixels, or 3×3 down to row 8 |
 | 8–9 | nose |
 | 10–11 | mouth |
 | 12–13 | chin, narrower than the head |
@@ -45,7 +45,14 @@ What these pets taught:
 - Leave a row of coat between an eye and a pale brow. Without it the pet looks angry.
 - Don't let the nose meet the mouth at its full width, or both become one black patch. A smile is two corners and two short dashes, like the letter `w`.
 - Put a pale rim around eyes on a dark coat, or nobody will see them.
-- Turn the corners of the mouth down and you get a displeased cat. For the Persian that is the point.
+- Turn the corners of the mouth down and the pet is displeased. The first Persian here was.
+
+To make a pet sweet, as the cats are:
+
+- Eyes of 3×3 pixels, low on the face: dark, one white pixel for the light at the top, one of the eye's colour at the bottom. A whole row of colour under the pupil looks like a tear.
+- A nose of 2×1 pixels in pink, and the mouth in a soft brown such as `#A07C78`. A black nose makes a cat look like a dog.
+- A pale pink pixel on each cheek.
+- A face that narrows towards the chin, and tall ears.
 
 ## 4. Add the looks
 

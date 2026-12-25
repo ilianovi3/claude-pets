@@ -22,7 +22,7 @@ export const CARDS: Record<PetName, Card> = {
   dalmatian: { name: 'Dalmatian', about: 'counts its own spots', words: [], glad: 'woof!', stats: [95, 12, 77, 9, 63] },
   maineCoon: { name: 'Maine Coon', about: 'thinks it is a lion', words: ['mainecoon', 'coon'], glad: 'meow', stats: [30, 66, 41, 74, 88] },
   ragdoll: { name: 'Ragdoll', about: 'goes limp in meetings', words: [], glad: 'purr', stats: [8, 91, 5, 97, 42] },
-  persian: { name: 'Persian', about: 'not impressed', words: [], glad: 'fine.', stats: [3, 19, 34, 88, 81] },
+  persian: { name: 'Persian', about: 'born to be brushed', words: [], glad: 'prrr', stats: [3, 19, 34, 88, 81] },
   rabbit: { name: 'Grey rabbit', about: 'hears every build fail', words: ['rabbit', 'bunny'], glad: 'hop!', stats: [83, 47, 29, 36, 55] },
   patrick: { name: 'Patrick', about: 'a hare, one more cabbage', words: ['hare'], glad: 'yum', busy: 'crunch', stats: [79, 25, 48, 14, 100] },
   claude: { name: 'Claude', about: 'yes, that one', words: [], glad: 'done', stats: [50, 99, 11, 1, 0] },
