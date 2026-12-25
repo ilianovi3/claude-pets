@@ -375,7 +375,7 @@ def library() -> None:
     name_font, kind_font = ImageFont.truetype(MENLO, 16), ImageFont.truetype(MENLO, 14)
     order = [(kind, name) for kind, names in SHELF for name in names]
     assert sorted(n + v for _, n in order for v in ("", "Whole")) == sorted(PETS), "a pet is missing on the shelf, or one of its views"
-    across = 7
+    across = 9
     down = -(-len(order) // across)
     aside = (across * down - len(order)) * width // 2
     frames = []

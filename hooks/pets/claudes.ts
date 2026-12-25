@@ -304,6 +304,44 @@ export const beachWhole: Pet = {
   ],
 }
 
+/** The detective follows the prints, lens in hand, and finds a bug. */
+export const detectiveWhole: Pet = {
+  isFree: true,
+  colors: {
+    C: '#D97757', D: '#B65C40', K: '#1F1A17', H: '#7A5836', T: '#C49A62', F: '#FFF6E6', Y: '#E9C25A', L: '#BFE6F2', W: '#5B3A22', P: '#8E8078', R: '#E0484F',
+  },
+  face: [
+    '................',
+    '....WWW.........',
+    '...THHTT........',
+    '..HHTTHHT.......',
+    '..TTHHTTH.......',
+    'HHHHHHHHHHH.YYY.',
+    '.CCCCCCCCC.YFLLY',
+    '.CCKCCCKCC.YLLLY',
+    '.CCKCCCKCC.YLLLY',
+    'CCCCCCCCCCCWYYY.',
+    '.HTTHFTTHH......',
+    '.THHTTHHTT......',
+    '..DD...DD.......',
+    '................',
+  ],
+  left: {},
+  right: {},
+  shut: { 7: '.CCCCCCCCC.YLLLY', 8: '.CCKKCKKCC.YLLLY' },
+  glad: { 0: '....WWW.........', 1: '...HTTHH....YYY.', 2: '..TTHHTTH..YLKLY', 3: '..HHTTHHT..YRKRY', 4: 'HHHHHHHHHHHYRKRY', 5: '...........WYYY.', 6: '.CCCCCCCCCC.....', 7: '.CCKCCCKCC......', 8: '.CKCKCKCKC......', 9: 'CCCCCCCCCC......' },
+  work: [
+    { 7: '.CCCKCCCKC.YLLLY', 8: '.CCCKCCCKC.YLLLY', 13: '..............PP' },
+    { 7: '.CCCCCCCCC.YLLLY', 9: 'CCCKCCCKCCCWYYY.', 12: '.D.D..D.D.......', 13: '..........PP..PP' },
+    { 7: '.CCCKCCCKC.YLLLY', 8: '.CCCKCCCKC.YLLLY', 13: '......PP..PP..PP' },
+    { 5: 'HHHHHHHHHHH.....', 6: '.CCCCCYYYC......', 7: '.CCKCYFKKY......', 8: '.CCKCYFKKY......', 9: 'CCCCCYFKKY......', 10: '.HTTHFYYYWC.....', 13: '......PP..PP..PP' },
+    { 5: 'HHHHHHHHHHH.....', 6: '.CCCCCYYYC......', 7: '.CCKCYFKKY......', 8: '.CCKCYFKKY......', 9: 'CCCCCYFKKY......', 10: '.HTTHFYYYWC.....', 11: '.THHTTHHTT...P..', 12: '..DD...DD....RR.', 13: '......PP..PP..PP' },
+    { 5: 'HHHHHHHHHHH.....', 6: '.CCCCCCCCC......', 7: '.CCCKCCCKC......', 8: '.CCCKCCCKCCWYYY.', 9: 'CCCCCCCCCC.YLKLY', 10: '.HTTHFTTHH.YRKRY', 11: '.THHTTHHTT.YRKRY', 12: '..DD...DD...YYY.', 13: '..............PP' },
+    { 5: 'HHHHHHHHHHH.....', 6: '.CCCCCCCCC......', 7: '.CCCCCCCCC......', 8: '.CCKCCCKCCCWYYY.', 9: 'CCCKCCCKCC.YLKLY', 10: '.HTTHFTTHH.YRKRY', 11: '.THHTTHHTT.YRKRY', 12: '.D.D..D.D...YYY.' },
+    { 0: '....WWW.........', 1: '...HTTHH....YYY.', 2: '..TTHHTTH..YLKLY', 3: '..HHTTHHT..YRKRY', 4: 'HHHHHHHHHHHYRKRY', 5: '...........WYYY.', 6: '.CCCCCCCCCC.....', 7: '.CCKCCCKCC......', 8: '.CKCKCKCKC......', 9: 'CCCCCCCCCC......' },
+  ],
+}
+
 /** The cowboy, close, with a straw. */
 export const cowboy: Pet = {
   colors: {
@@ -554,5 +592,39 @@ export const beach: Pet = {
     { 6: '.CGGMGGCCGGMGGC.', 7: '.CGMGGGCCGMGGGC.' },
     { 6: '.CGGGMGCCGGGMGC.', 7: '.CGGMGGCCGGMGGC.' },
     { 9: '.CGGGGGCRGGGGGC.', 10: '.CCCCCCCCRFFFCC.', 11: '.CCCCCCCCOOOODC.' },
+  ],
+}
+
+/** The detective, close, an eye behind the lens. */
+export const detective: Pet = {
+  isFree: true,
+  colors: {
+    C: '#D97757', K: '#1F1A17', H: '#7A5836', T: '#C49A62', F: '#FFF6E6', Y: '#E9C25A', L: '#BFE6F2', W: '#5B3A22',
+  },
+  face: [
+    '......WWWW......',
+    '...HTTHHTTHHT...',
+    '..TTHHTTHHTTHH..',
+    'HHHHHHHHHHHHHHHH',
+    '.CCCCCCCCYYYYCC.',
+    '.CCCCCCCYFFFFYC.',
+    '.CCCKKCCYFKKKYC.',
+    '.CCCKKCCYFKKKYC.',
+    '.CCCKKCCYFKKKYC.',
+    '.CCCKKCCYFKKKYC.',
+    '.CCCCCCCYFFFFYC.',
+    '.CCCCCCCCYYYYWC.',
+    '.HTTHHTFFHTTHHW.',
+    '.THHTTHHTTHHTTHW',
+  ],
+  left: {},
+  right: {},
+  shut: { 6: '.CCCCCCCYFFFFYC.', 7: '.CCCCCCCYFFFFYC.', 8: '.CCCCCCCYFFFFYC.', 9: '.CCKKKKCYKKKKYC.' },
+  glad: { 6: '.CCCCCCCYFKKFYC.', 7: '.CCCKKCCYKFFKYC.', 8: '.CCKCCKCYKFFKYC.', 9: '.CCKCCKCYKFFKYC.' },
+  work: [
+    { 6: '.CCKKCCCYKKKFYC.', 7: '.CCKKCCCYKKKFYC.', 8: '.CCKKCCCYKKKFYC.', 9: '.CCKKCCCYKKKFYC.' },
+    { 5: '.CCCCCCCYLLFFYC.', 6: '.CCKKCCCYLKKFYC.', 7: '.CCKKCCCYKKKFYC.', 8: '.CCKKCCCYKKKFYC.', 9: '.CCKKCCCYKKKFYC.' },
+    { 6: '.CCCCKKCYFKKKYC.', 7: '.CCCCKKCYFKKKYC.', 8: '.CCCCKKCYFKKKYC.', 9: '.CCCCKKCYFKKKYC.' },
+    { 5: '.CCCCCCCYFFFLYC.', 6: '.CCCCKKCYFKKKYC.', 7: '.CCCCKKCYFKKKYC.', 8: '.CCCCKKCYFKKKYC.', 9: '.CCCCKKCYFKKKYC.', 10: '.CCCCCCCYFFLLYC.' },
   ],
 }

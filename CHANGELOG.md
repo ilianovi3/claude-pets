@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.9.0 (2026-12-25)
+
+- Detective Claude: a tweed hat, a lens, prints on the ground and a bug at the end of them. (Opus 5.6)
+
 ## 2.8.0 (2026-12-25)
 
 - The menu is simpler: a card is the pet, its name and its styles; one line under the cards has every action and can be clicked; the shuffle opens with `S`. The numbers on the cards are gone. (Opus 5.6)

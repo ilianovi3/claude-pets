@@ -10,7 +10,7 @@
 
 ## The pets: Claude, dogs, cats, foxes, rabbits, a capybara, an elephant, a snowman and a ghost
 
-![Every pet at its work: nine Claudes, three dogs, six cats, two foxes, a rabbit, Patrick, a capybara, an elephant, a snowman and a ghost](docs/library.gif)
+![Every pet at its work: ten Claudes, three dogs, six cats, two foxes, a rabbit, Patrick, a capybara, an elephant, a snowman and a ghost](docs/library.gif)
 
 `/pet` opens the menu, a card for each kind: Claude, Dog, Cat, Fox, Rabbit, Capybara, Elephant, Snowman, Ghost. Left and right go through the kinds, up and down change the style on the card, Enter takes the pet, Esc leaves. The line under the cards has the rest, by key or by mouse: the space bar shows the pets whole or their faces alone, `F` marks a favourite, `S` opens the shuffle. The last card is "no pet". The choice is kept for your next sessions.
 
@@ -29,6 +29,7 @@ A name works too, with a view after it or without: `/pet patrick`, `/pet persian
 | Space Claude | drifts among the stars |
 | Blaster Claude | shoots an asteroid with a laser, the recoil carries it up |
 | Beach Claude | sips on a lounger under an umbrella, until the tide comes for its feet |
+| Detective Claude | follows the prints with a lens and finds a bug |
 | Red shiba, black shiba, Dalmatian | wags its tail, tongue out |
 | Maine Coon, Ragdoll, Persian, black, smoke and lilac cats | sits, swings its tail, kneads with its paws |
 | Red fox, arctic fox | swings a large tail, flicks an ear, tongue out |
