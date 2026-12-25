@@ -45,14 +45,15 @@ What these pets taught:
 - Leave a row of coat between an eye and a pale brow. Without it the pet looks angry.
 - Don't let the nose meet the mouth at its full width, or both become one black patch. A smile is two corners and two short dashes, like the letter `w`.
 - Put a pale rim around eyes on a dark coat, or nobody will see them.
-- Turn the corners of the mouth down and the pet is displeased. The first Persian here was.
+- Turn the corners of a wide mouth down and the pet is displeased. The first Persian here was.
 
-To make a pet sweet, as the cats are:
+To make a pet sweet, as the cats are, draw it whole:
 
-- Eyes of 3×3 pixels, low on the face: a tall dark pupil with the eye's colour round it and one pixel of colour on top. A row of colour under the pupil looks like a tear.
-- A nose of 2×1 pixels in pink, and the mouth in a soft brown such as `#A07C78`. A black nose makes a cat look like a dog.
-- A pale pink pixel on each cheek.
-- A face that narrows towards the chin, and tall ears.
+- The head takes nine rows, the body five. It is 11 pixels wide, an odd number, so the nose is one pixel and the paws stand on both sides of the middle.
+- Eyes of 1×2 pixels, far apart, with a blush of two pixels under each.
+- Nose and mouth are three pink pixels, one above two. A black nose makes a cat look like a dog.
+- Three tones of coat: dark round the edge, middle, pale beside the bib. The dark one still has to be seen on a black terminal.
+- The tail lies in the first four columns, below the rows of the eyes, so it can swing while the eyes look around.
 
 ## 4. Add the looks
 

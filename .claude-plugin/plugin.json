@@ -1,6 +1,6 @@
 {
   "name": "pets",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Animated pixel pets for the Claude Code terminal: dogs, cats, a rabbit, Patrick the hare, an elephant, a snowman and Claude sit beside the prompt and react while Claude works. /pet picks one. No model calls.",
   "author": {
     "name": "ilianovi3"

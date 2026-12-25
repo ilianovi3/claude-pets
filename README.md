@@ -22,7 +22,7 @@ A name works too: `/pet patrick`, `/pet off`.
 | --- | --- |
 | Claude | types with both arms |
 | Red shiba, black shiba, Dalmatian | looks around, tongue out |
-| Maine Coon, Ragdoll, Persian | follows with its eyes, blinks, sometimes shows its tongue |
+| Maine Coon, Ragdoll, Persian | sits, swings its tail, kneads with its paws |
 | Lop rabbit | twitches its nose, then an ear |
 | Patrick the hare | eats a cabbage, then the next one |
 | Elephant | drinks through its trunk, then makes a fountain |
