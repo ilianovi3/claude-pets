@@ -2,7 +2,7 @@ import type { ClientModule } from 'claude-code'
 
 import { rowsOf } from './draw'
 import { PETS } from './pets'
-import type { PetName } from './pets'
+import type { PetName, View } from './pets'
 import { CARDS } from './pets/cards'
 import { WIDTH } from './pets/pet'
 import type { Pose } from './pets/pet'
@@ -22,7 +22,7 @@ const ASLEEP = 100
  */
 const moods = new WeakMap<object, Mood>()
 
-const Drawn: ClientModule<{ isWorking: boolean; pet: PetName; isApple: boolean }, number> = (props, surface) => {
+const Drawn: ClientModule<{ isWorking: boolean; pet: PetName; view: View; isApple: boolean }, number> = (props, surface) => {
   const { Box, Text } = surface.elements
   let mood = moods.get(surface)
 
@@ -51,7 +51,7 @@ const Drawn: ClientModule<{ isWorking: boolean; pet: PetName; isApple: boolean }
     mood.doneAt = props.isWorking ? NEVER : mood.tick
   }
 
-  const pet = PETS[props.pet]
+  const pet = PETS[props.view][props.pet]
   const { tick } = mood
   const isStill = surface.isMotionReduced
   const isPetted = tick - mood.pettedAt < PETTED

@@ -1,8 +1,8 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { Chosen } from '../types'
-import { ALL } from './pets'
+import type { Chosen, View } from '../types'
+import { ALL, VIEWS } from './pets'
 import { CARDS, petOf } from './pets/cards'
 import { HEIGHT, WIDTH } from './pets/pet'
 
@@ -15,23 +15,30 @@ const NARROW = 60
 const MENU = 'pets'
 
 const chosen = atom({ plugin: 'pets', key: 'chosen' } as const, 'red')
+const view = atom({ plugin: 'pets', key: 'view' } as const, 'whole')
 const names = () => [...ALL.map(x => CARDS[x].name), 'off'].join(', ')
 
 /** macOS Terminal, which places half blocks its own way: see `draw.ts`. */
 const isAppleTerminal = async ($: EngineInterface) => (await $.env.get('TERM_PROGRAM')) === 'Apple_Terminal'
 
-async function choose($: EngineInterface, pet: Chosen) {
+async function choose($: EngineInterface, pet: Chosen, look?: View) {
   await update($, chosen, () => pet)
   // Kept for the sessions to come.
   await $.store.set('chosen', pet)
+  if (!look) return
+  await update($, view, () => look)
+  await $.store.set('view', look)
 }
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    await $.command.register({ name: 'pet', description: 'Pick a pet to sit beside the prompt', argumentHint: '[name | off]', immediate: true })
+    await $.command.register({ name: 'pet', description: 'Pick a pet to sit beside the prompt', argumentHint: '[name] [whole | face] | off', immediate: true })
     const kept = await $.store.get('chosen')
     const last = [...ALL, 'off' as const].find(x => x === kept)
     if (last) await update($, chosen, () => last)
+    const seen = await $.store.get('view')
+    const look = VIEWS.find(x => x === seen)
+    if (look) await update($, view, () => look)
 
     return next(e)
   })
@@ -43,9 +50,13 @@ export const register: Register = on => {
       return isPlaced ? {} : { text: `Pets: ${names()}. Take one with /pet <name>.`, isTextDisplayOnly: true }
     }
 
-    const pet = petOf(e.args)
+    // The last word may be a view: `/pet persian face`, or `/pet face` for the pet that is there.
+    const words = e.args.trim().toLowerCase().split(/\s+/)
+    const look = VIEWS.find(x => x === words[words.length - 1])
+    const name = (look ? words.slice(0, -1) : words).join(' ')
+    const pet = name === '' ? await read($, chosen) : petOf(name)
     if (!pet) return { text: `No such pet. There are: ${names()}.`, isTextDisplayOnly: true }
-    await choose($, pet)
+    await choose($, pet, look)
 
     return { text: pet === 'off' ? 'No pet now. /pet brings one back.' : `${CARDS[pet].name} is here.`, isTextDisplayOnly: true }
   })
@@ -61,15 +72,15 @@ export const register: Register = on => {
 
     const { Client } = $.ui.resolve(e)
 
-    return <Client key="menu" module="./menu.tsx" props={{ chosen: now, isApple: await isAppleTerminal($) }} width="100%" height={Math.max(1, e.props.scroll.bodyRows)} autoFocus />
+    return <Client key="menu" module="./menu.tsx" props={{ chosen: now, view: await read($, view), isApple: await isAppleTerminal($) }} width="100%" height={Math.max(1, e.props.scroll.bodyRows)} autoFocus />
   })
 
   on('ui.message', { element: 'menu' }, async ($, e, next) => {
-    const pick = (e.data as { pick?: unknown } | null)?.pick
-    const pet = [...ALL, 'off' as const].find(x => x === pick)
+    const data = e.data as { pick?: unknown; view?: unknown } | null
+    const pet = [...ALL, 'off' as const].find(x => x === data?.pick)
 
     if (pet) {
-      await choose($, pet)
+      await choose($, pet, VIEWS.find(x => x === data?.view))
       await $.ui.close({ id: MENU })
     }
 
@@ -82,7 +93,7 @@ export const register: Register = on => {
 
     const isApple = await isAppleTerminal($)
     const { Box, Client } = $.ui.resolve(e)
-    const drawn = <Client key="pet" module="./pet.tsx" props={{ isWorking: e.props.isWorking, pet, isApple }} width={WIDTH} height={ROWS} />
+    const drawn = <Client key="pet" module="./pet.tsx" props={{ isWorking: e.props.isWorking, pet, view: await read($, view), isApple }} width={WIDTH} height={ROWS} />
 
     // Room beside the prompt: the cell keeps the columns, and the pet floats from it, for it is taller than the prompt.
     if (e.props.maxColumns >= WIDTH + EDGE) {

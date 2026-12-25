@@ -77,8 +77,37 @@ export const patrick: Pet = {
   ],
 }
 
-/** Claude: eyes, four legs, and arms that type while it works. */
+/** Claude, close: its hands type while it works. */
 export const claude: Pet = {
+  colors: { C: '#D97757', D: '#B65C40', K: '#1F1A17' },
+  face: [
+    '................',
+    '..CCCCCCCCCCCC..',
+    '.CCCCCCCCCCCCCC.',
+    '.CCCCCCCCCCCCCC.',
+    '.CCCKKCCCCKKCCC.',
+    '.CCCKKCCCCKKCCC.',
+    '.CCCKKCCCCKKCCC.',
+    '.CCCKKCCCCKKCCC.',
+    '.CCCCCCCCCCCCCC.',
+    '.CCCCCCCCCCCCCC.',
+    '.CCCCCCCCCCCCCC.',
+    '.CCCCCCCCCCCCCC.',
+    '.CCDDDCCCCDDDCC.',
+    '.CCDDDCCCCDDDCC.',
+  ],
+  left: { 4: '.CCKKCCCCKKCCCC.', 5: '.CCKKCCCCKKCCCC.', 6: '.CCKKCCCCKKCCCC.', 7: '.CCKKCCCCKKCCCC.' },
+  right: { 4: '.CCCCKKCCCCKKCC.', 5: '.CCCCKKCCCCKKCC.', 6: '.CCCCKKCCCCKKCC.', 7: '.CCCCKKCCCCKKCC.' },
+  shut: { 4: '.CCCCCCCCCCCCCC.', 5: '.CCCCCCCCCCCCCC.', 6: '.CCCCCCCCCCCCCC.', 7: '.CCKKKKCCKKKKCC.' },
+  glad: { 4: '.CCCCCCCCCCCCCC.', 5: '.CCCKKCCCCKKCCC.', 6: '.CCKCCKCCKCCKCC.', 7: '.CCKCCKCCKCCKCC.' },
+  work: [
+    { 11: '.CCDDDCCCCCCCCC.', 13: '.CCCCCCCCCDDDCC.' },
+    { 11: '.CCCCCCCCCDDDCC.', 13: '.CCDDDCCCCCCCCC.' },
+  ],
+}
+
+/** Claude: eyes, four legs, and arms that type while it works. */
+export const claudeWhole: Pet = {
   colors: { C: '#D97757', K: '#1F1A17' },
   face: [
     '................',

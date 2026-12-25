@@ -361,7 +361,7 @@ def library() -> None:
     size, width, height = 9, 232, 222
     name_font, kind_font = ImageFont.truetype(MENLO, 16), ImageFont.truetype(MENLO, 14)
     order = [(kind, name) for kind, names in SHELF for name in names]
-    assert sorted(n for _, n in order) == sorted(PETS), "a pet is missing on the shelf"
+    assert sorted(n + v for _, n in order for v in ("", "Whole")) == sorted(PETS), "a pet is missing on the shelf, or one of its views"
     across = -(-len(order) // 2)
     aside = (across * 2 - len(order)) * width // 2
     frames = []
@@ -371,7 +371,8 @@ def library() -> None:
         sky(*canvas.size, pen, 3)
         for i, (kind, name) in enumerate(order):
             x, y = 20 + i % across * width + i // across * aside, 15 + i // across * height
-            pet = PETS[name]
+            # Whole, then the face.
+            pet = PETS[name + "Whole" if tick < 12 else name]
             # Each finishes its work at its own time; Patrick needs two cabbages of eight frames.
             own = (tick + (i * 5) % 8) % 24
             mood = "works" if own < 16 else "glad" if own < 21 else "waits"

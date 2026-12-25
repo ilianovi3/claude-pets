@@ -12,21 +12,23 @@
 
 ![Every pet at its work: Claude, three dogs, six cats, a rabbit, Patrick, an elephant and a snowman](docs/library.gif)
 
-`/pet` opens the menu, a card for each kind: Claude, Dog, Cat, Rabbit, Elephant, Snowman. Left and right go through the kinds, up and down change the style on the card, Enter takes the pet, Esc leaves. The last card is "no pet". The choice is kept for your next sessions.
+`/pet` opens the menu, a card for each kind: Claude, Dog, Cat, Rabbit, Elephant, Snowman. Left and right go through the kinds, up and down change the style on the card, the space bar shows the pets whole or their faces alone, Enter takes the pet, Esc leaves. The last card is "no pet". The choice is kept for your next sessions.
 
 ![The menu that /pet opens](docs/menu.png)
 
-A name works too: `/pet patrick`, `/pet off`.
+A name works too, with a view after it or without: `/pet patrick`, `/pet persian face`, `/pet whole`, `/pet off`.
 
-| Pet | While Claude works |
+| Pet, whole | While Claude works |
 | --- | --- |
 | Claude | types with both arms |
-| Red shiba, black shiba, Dalmatian | looks around, tongue out |
+| Red shiba, black shiba, Dalmatian | wags its tail, tongue out |
 | Maine Coon, Ragdoll, Persian, black, smoke and lilac cats | sits, swings its tail, kneads with its paws |
-| Lop rabbit | twitches its nose, then an ear |
+| Lop rabbit | twitches its nose, then its tail |
 | Patrick the hare | eats a cabbage, then the next one |
 | Elephant | drinks through its trunk, then makes a fountain |
-| Snowman | gets snowed on, then shakes the drift off its hat |
+| Snowman | gets snowed on, then throws its arms up and the drift off its hat |
+
+The faces do smaller things: a tongue, a nose, an ear, and Patrick still eats.
 
 Maine Coon, Ragdoll and Persian are the first three of the [Cat Fanciers' Association's popular breeds for 2026](https://cfa.org/cat-talk/most-popular-breeds-for-2026/).
 

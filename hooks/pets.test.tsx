@@ -2,7 +2,7 @@ import { expect, test } from 'claude-code/testing'
 
 import { rowOf } from './draw'
 import { seatsOf } from './menu'
-import { ALL, KINDS, PETS } from './pets'
+import { ALL, KINDS, PETS, VIEWS } from './pets'
 import { CARDS, petOf } from './pets/cards'
 import { HEIGHT, WIDTH } from './pets/pet'
 
@@ -22,19 +22,27 @@ const MENU = {
   props: { title: 'Pets', isFocused: true, bodyColumns: 140, placement: 'full', scroll: { offset: 0, bodyRows: 39 }, view: {} },
 } as const
 
-test('every pet is whole: its size, its colours, its words, its card', () => {
-  for (const name of ALL) {
-    const { colors, face, left, right, shut, glad, work } = PETS[name]
+test('every drawing has its size and its colours, whole and face', () => {
+  for (const [view, name] of VIEWS.flatMap(x => ALL.map(y => [x, y] as const))) {
+    const { colors, face, left, right, shut, glad, work } = PETS[view][name]
     const poses = [left, right, shut, glad, ...work]
     expect(face.length).toBe(HEIGHT)
     expect(work.length > 0).toBe(true)
     expect(poses.flatMap(x => Object.keys(x)).filter(x => Number(x) >= HEIGHT)).toEqual([])
 
     for (const row of [...face, ...poses.flatMap(x => Object.values(x))]) {
-      expect(`${name} ${row} ${row.length}`).toBe(`${name} ${row} ${WIDTH}`)
+      expect(`${view} ${name} ${row} ${row.length}`).toBe(`${view} ${name} ${row} ${WIDTH}`)
       expect([...row].filter(x => x !== '.' && !colors[x])).toEqual([])
     }
 
+    // The eyes keep rows of their own: a look aside covers a work frame there, and the two would mix.
+    const looks = new Set([left, right].flatMap(x => Object.keys(x)))
+    expect(work.flatMap(x => Object.keys(x)).filter(x => looks.has(x)).map(x => `${view} ${name} ${x}`)).toEqual([])
+  }
+})
+
+test('every pet has its words and its card', () => {
+  for (const name of ALL) {
     const card = CARDS[name]
     // Inside a card of the menu there are 24 columns, over a pet's head 16.
     expect(card.about.length <= 24 && card.name.length <= 24).toBe(true)
@@ -126,8 +134,9 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
   on('env.get', () => ({ value: undefined }))
   const kept: unknown[] = []
   const closed: string[] = []
+  const views: unknown[] = []
   on('store.set', (_, e) => {
-    kept.push(e.value)
+    ;(e.key === 'view' ? views : kept).push(e.value)
 
     return { value: undefined }
   })
@@ -184,6 +193,19 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
   expect(kept.length).toBe(3)
   await click(rabbit, 'Rabbit', top + 5)
   expect(kept[3]).toBe('patrick')
+  expect(views.every(x => x === 'whole')).toBe(true)
+
+  // The space bar changes the view and changes it back, so does a click on it; it is kept with the pet.
+  await press('space')
+  await press('return')
+  expect(views.at(-1)).toBe('face')
+  await press('space')
+  await click(rabbit, 'Rabbit', top + 1)
+  await press('return')
+  expect(views.at(-1)).toBe('face')
+  await click(rabbit, 'Rabbit', top + 1)
+  await press('return')
+  expect(views.at(-1)).toBe('whole')
   await ui.unmount()
 })
 
@@ -197,11 +219,20 @@ test('the menu opens on the pet that is there', async ($, on) => {
   await ui.unmount()
 })
 
-test('/pet takes a name', async ($, on) => {
-  on('store.set', () => ({ value: undefined }))
+test('/pet takes a name and a view', async ($, on) => {
+  const kept: string[] = []
+  on('store.set', (_, e) => {
+    kept.push(`${e.key} ${String(e.value)}`)
+
+    return { value: undefined }
+  })
   const run = async (args: string) => (await $.command.run({ command: 'pet', args } as never)).text
   expect(await run('patrick')).toBe('Patrick is here.')
   expect((await run('unicorn'))?.includes('Maine Coon')).toBe(true)
+  expect(kept).toEqual(['chosen patrick'])
+  await run('Maine Coon FACE')
+  await run('whole')
+  expect(kept.slice(1)).toEqual(['chosen maineCoon', 'view face', 'chosen maineCoon', 'view whole'])
   expect((await run('off'))?.startsWith('No pet now')).toBe(true)
 })
 

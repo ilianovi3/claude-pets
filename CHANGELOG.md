@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0 (2026-12-25)
+
+- Every pet has two views, whole and face. The space bar changes them in the menu, `/pet persian face` does it by name. Pets are whole until you choose. (Opus 5.6)
+- The dogs, the rabbits, the elephant and the snowman are drawn from ears to paws; the cats have their faces back, Claude has one too. (Opus 5.6)
+- The method tells how to draw a whole pet. (Opus 5.6)
+
 ## 1.5.0 (2026-12-25)
 
 - Three more cats: black, smoke and lilac. (Opus 5.6)

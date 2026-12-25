@@ -23,6 +23,10 @@ def pets(folder: Path) -> dict[str, dict]:
     for file in sorted(folder.glob("*.ts")):
         for name, body in re.findall(r"export const (\w+): Pet = \{\n(.*?)\n\}\n", file.read_text(encoding="utf-8"), re.S):
             colors = dict(re.findall(r"(\w): '(#\w{6})'", body))
+            if base := re.match(r"  \.\.\.(\w+),$", body, re.M):
+                # Another coat of a pet above it.
+                found[name] = {**found[base[1]], "colors": colors}
+                continue
             face = re.findall(r"^    '([.A-Z]+)',$", body, re.M)
             eyes = {k: rows(re.search(rf"^  {k}: \{{(.*?)\}},$", body, re.M | re.S).group(1)) for k in ("left", "right", "shut", "glad")}
             work = [rows(x) for x in re.findall(r"\{([^{}]*)\}", body.split("  work: [")[1])]

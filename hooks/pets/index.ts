@@ -1,13 +1,53 @@
 import { blackCat, lilacCat, maineCoon, persian, ragdoll, smokeCat } from './cats'
 import { black, dalmatian, red } from './dogs'
 import { elephant } from './elephant'
-import { claude, patrick, rabbit } from './others'
+import { claude, claudeWhole, patrick, rabbit } from './others'
+import type { Pet } from './pet'
 import { snowman } from './snowman'
+import {
+  blackCatWhole,
+  blackWhole,
+  dalmatianWhole,
+  elephantWhole,
+  lilacCatWhole,
+  maineCoonWhole,
+  patrickWhole,
+  persianWhole,
+  rabbitWhole,
+  ragdollWhole,
+  redWhole,
+  smokeCatWhole,
+  snowmanWhole,
+} from './whole'
 
-/** Every pet by its name. Its words and its numbers are in `cards.ts`. */
-export const PETS = { claude, red, black, dalmatian, maineCoon, ragdoll, persian, blackCat, smokeCat, lilacCat, rabbit, patrick, elephant, snowman }
-export type PetName = keyof typeof PETS
-export const ALL = Object.keys(PETS) as PetName[]
+const FACES = { claude, red, black, dalmatian, maineCoon, ragdoll, persian, blackCat, smokeCat, lilacCat, rabbit, patrick, elephant, snowman }
+export type PetName = keyof typeof FACES
+export const ALL = Object.keys(FACES) as PetName[]
+
+/** A pet from its ears to its paws, or its face alone. */
+export const VIEWS = ['whole', 'face'] as const
+export type View = (typeof VIEWS)[number]
+
+/** Every pet, by the view and by its name. Its words and its numbers are in `cards.ts`. */
+export const PETS: Record<View, Record<PetName, Pet>> = {
+  whole: {
+    claude: claudeWhole,
+    red: redWhole,
+    black: blackWhole,
+    dalmatian: dalmatianWhole,
+    maineCoon: maineCoonWhole,
+    ragdoll: ragdollWhole,
+    persian: persianWhole,
+    blackCat: blackCatWhole,
+    smokeCat: smokeCatWhole,
+    lilacCat: lilacCatWhole,
+    rabbit: rabbitWhole,
+    patrick: patrickWhole,
+    elephant: elephantWhole,
+    snowman: snowmanWhole,
+  },
+  face: FACES,
+}
 
 /** The cards of the menu, left to right, and the styles each one goes through. */
 export const KINDS = {

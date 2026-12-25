@@ -16,8 +16,11 @@ export type Chosen =
   | 'snowman'
   | 'claude'
 
+/** The whole pet, or its face. */
+export type View = 'whole' | 'face'
+
 declare module 'claude-code' {
   interface PluginState {
-    pets: { chosen: Chosen }
+    pets: { chosen: Chosen; view: View }
   }
 }

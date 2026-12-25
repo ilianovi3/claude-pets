@@ -1,8 +1,8 @@
 import type { ClientModule } from 'claude-code'
 
 import { rowsOf } from './draw'
-import { KINDS, PETS } from './pets'
-import type { Kind, PetName } from './pets'
+import { KINDS, PETS, VIEWS } from './pets'
+import type { Kind, PetName, View } from './pets'
 import { CARDS, STATS } from './pets/cards'
 
 type Choice = Kind | 'off'
@@ -20,6 +20,8 @@ const LOW = 13
 const AROUND = 5
 /** The row of a raised card that shows its styles: under the frame, the head line and the pet. */
 const STYLES_ROW = 9
+/** The row that shows the view, under the frame. */
+const VIEW_ROW = 1
 /** The sky over and under the cards: where, in shares of the free room, and what. */
 const STARS = [
   [0.03, 0.7, '*'], [0.12, 0.2, '·'], [0.22, 0.55, '.'], [0.31, 0.1, '*'], [0.44, 0.8, "'"], [0.52, 0.3, '·'],
@@ -63,12 +65,12 @@ const stylesOf = (choice: Choice): readonly PetName[] => (choice === 'off' ? [] 
 const heightOf = (rows: number) => (rows === 0 || rows >= TALL + AROUND ? TALL : LOW)
 const topOf = (rows: number) => Math.max(0, Math.floor((rows - heightOf(rows) - AROUND) / 2))
 
-/** The card in front, and the style each kind is turned to. */
-type Board = { at: number; tick: number; styles: Partial<Record<Choice, number>> }
+/** The card in front, the style each kind is turned to, and the view of them all. */
+type Board = { at: number; tick: number; view: View; styles: Partial<Record<Choice, number>> }
 /** Changed in place, as the moods of `pet.tsx` are and for the same reason. */
 const boards = new WeakMap<object, Board>()
 
-const Menu: ClientModule<{ chosen: PetName | 'off'; isApple: boolean }, number> = (props, surface) => {
+const Menu: ClientModule<{ chosen: PetName | 'off'; view: View; isApple: boolean }, number> = (props, surface) => {
   const { Box, Text } = surface.elements
   let board = boards.get(surface)
 
@@ -77,6 +79,7 @@ const Menu: ClientModule<{ chosen: PetName | 'off'; isApple: boolean }, number> 
     const born: Board = {
       at: CHOICES.indexOf(worn),
       tick: 0,
+      view: props.view,
       styles: { [worn]: Math.max(0, stylesOf(worn).findIndex(x => x === props.chosen)) },
     }
     let drawn = 0
@@ -84,7 +87,7 @@ const Menu: ClientModule<{ chosen: PetName | 'off'; isApple: boolean }, number> 
       surface.setState(++drawn)
     }
     const front = () => CHOICES[born.at] ?? 'off'
-    const take = () => surface.post({ pick: stylesOf(front())[born.styles[front()] ?? 0] ?? 'off' })
+    const take = () => surface.post({ pick: stylesOf(front())[born.styles[front()] ?? 0] ?? 'off', view: born.view })
     const go = (to: number) => {
       born.at = (to + CHOICES.length) % CHOICES.length
       born.tick = 0
@@ -94,6 +97,11 @@ const Menu: ClientModule<{ chosen: PetName | 'off'; isApple: boolean }, number> 
       const count = stylesOf(front()).length
       if (count < 2) return
       born.styles[front()] = ((born.styles[front()] ?? 0) + by + count) % count
+      born.tick = 0
+      redraw()
+    }
+    const look = () => {
+      born.view = VIEWS[1 - VIEWS.indexOf(born.view)] ?? 'whole'
       born.tick = 0
       redraw()
     }
@@ -108,21 +116,24 @@ const Menu: ClientModule<{ chosen: PetName | 'off'; isApple: boolean }, number> 
       if (event.key === 'right') go(born.at + 1)
       if (event.key === 'up') turn(-1)
       if (event.key === 'down') turn(1)
+      // Tab never comes here: Claude Code moves its focus with it.
+      if (event.key === 'space' || event.key === ' ') look()
       if (event.key === 'return') take()
     })
     surface.onPointer(event => {
       if (event.type !== 'down') return
       const seat = seatsOf(born.at, surface.columns).find(x => event.x >= x.x && event.x < x.x + x.width)
       if (!seat) return
-      // The first click brings a card to the front, the second takes it; one on its dots turns the style.
+      // The first click brings a card to the front, the second takes it; one on its dots turns the style, one on the view changes it.
       if (seat.choice !== front()) go(CHOICES.indexOf(seat.choice))
+      else if (event.y === topOf(surface.rows) + VIEW_ROW && seat.choice !== 'off') look()
       else if (event.y === topOf(surface.rows) + STYLES_ROW && stylesOf(seat.choice).length > 1) turn(1)
       else take()
     })
     board = born
   }
 
-  const { at, tick, styles } = board
+  const { at, tick, styles, view } = board
   const height = heightOf(surface.rows)
   const isTall = height === TALL
   const top = topOf(surface.rows)
@@ -144,7 +155,7 @@ const Menu: ClientModule<{ chosen: PetName | 'off'; isApple: boolean }, number> 
       )
     }
 
-    const pet = PETS[name]
+    const pet = PETS[view][name]
     const card = CARDS[name]
     const pose = isAt ? (pet.work[tick % pet.work.length] ?? {}) : {}
     const dots = all.length > 1 ? all.map((_, i) => (i === style ? '●' : '○')).join(' ') : ' '
@@ -152,7 +163,15 @@ const Menu: ClientModule<{ chosen: PetName | 'off'; isApple: boolean }, number> 
     return (
       <Box {...frame} flexDirection="column" paddingX={1}>
         <Box justifyContent="space-between">
-          <Text>{name === props.chosen ? '★' : ' '}</Text>
+          <Box gap={1}>
+            {name === props.chosen && <Text>★</Text>}
+            {isAt &&
+              VIEWS.map(x => (
+                <Text dimColor={x !== view} underline={x === view}>
+                  {x}
+                </Text>
+              ))}
+          </Box>
           <Text dimColor={!isAt}>{choice}</Text>
         </Box>
         <Box flexDirection="column" alignItems="center">
@@ -218,7 +237,7 @@ const Menu: ClientModule<{ chosen: PetName | 'off'; isApple: boolean }, number> 
         <Text italic dimColor>
           They see whether Claude is working, never what you write.
         </Text>
-        <Text dimColor>← → pet, ↑ ↓ style, Enter to take, Esc to leave</Text>
+        <Text dimColor>← → pet, ↑ ↓ style, Space whole or face, Enter to take, Esc to leave</Text>
       </Box>
     </Box>
   )
