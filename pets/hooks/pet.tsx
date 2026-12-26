@@ -7,9 +7,11 @@ import { CARDS } from './pets/cards'
 import { WIDTH } from './pets/pet'
 import type { Pose } from './pets/pet'
 
-type Mood = { tick: number; isWorking: boolean; restedAt: number; doneAt: number; pettedAt: number }
+type Mood = { tick: number; isWorking: boolean; restedAt: number; doneAt: number; pettedAt: number; columns: number; settling?: () => void }
 
 const TICK_MS = 600
+/** How long a window keeps its width before the pet is back in it. */
+const SETTLED_MS = 300
 const NEVER = -1000
 /** In ticks: 4 s of joy, 2.4 s of a petting, asleep after a minute. */
 const JOY = 7
@@ -22,14 +24,13 @@ const ASLEEP = 100
  */
 const moods = new WeakMap<object, Mood>()
 
-const Drawn: ClientModule<{ isWorking: boolean; pet: PetName; view: View; isApple: boolean }, number> = (props, surface) => {
+const Drawn: ClientModule<{ isWorking: boolean; pet: PetName; view: View; isApple: boolean; columns: number }, number> = (props, surface) => {
   const { Box, Text } = surface.elements
+  const redraw = () => surface.setState((surface.state ?? 0) + 1)
   let mood = moods.get(surface)
 
   if (!mood) {
-    const born: Mood = { tick: 0, isWorking: props.isWorking, restedAt: 0, doneAt: NEVER, pettedAt: NEVER }
-    let drawn = 0
-    const redraw = () => surface.setState(++drawn)
+    const born: Mood = { tick: 0, isWorking: props.isWorking, restedAt: 0, doneAt: NEVER, pettedAt: NEVER, columns: props.columns }
     moods.set(surface, born)
     surface.every(TICK_MS, () => {
       // Nobody looks: the pet keeps its pose and costs no redraw.
@@ -50,6 +51,21 @@ const Drawn: ClientModule<{ isWorking: boolean; pet: PetName; view: View; isAppl
     mood.restedAt = mood.tick
     mood.doneAt = props.isWorking ? NEVER : mood.tick
   }
+
+  // A window being dragged is already narrower than the frame drawn for it. The pet at its right edge runs over the last
+  // row, the terminal scrolls and fills the new row with the pet's colour. So the pet steps out until the width is kept.
+  if (mood.columns !== props.columns) {
+    const moved = mood
+    moved.columns = props.columns
+    moved.settling?.()
+    const stop = surface.every(SETTLED_MS, () => {
+      stop()
+      moved.settling = undefined
+      redraw()
+    })
+    moved.settling = stop
+  }
+  if (mood.settling) return <Text> </Text>
 
   const pet = PETS[props.view][props.pet]
   const { tick } = mood

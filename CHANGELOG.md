@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 2.13.2 (2026-12-26)
+
+- The pet no longer stands on the conversation in a narrow window. With fewer than about 80 columns there is no room beside the prompt, so there is no pet; make the window wider and it comes back. (Opus 5.6)
+- Dragging the window's edge no longer fills a row with the pet's colour: the pet steps out while the width changes and is back about 0.3 s after it settles. (Opus 5.6)
+
 ## 2.13.1 (2026-12-26)
 
 - Patrick the hare is called Petryk now: `/pet petryk`. If you had it chosen or among your favourites, it stays there, and `/pet patrick` still works. (Opus 5.6)

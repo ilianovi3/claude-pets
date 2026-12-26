@@ -12,8 +12,6 @@ import { FIRST, isIdle, nextOf, readFavourites, readShuffle, shuffleOf, toldOf, 
 const ROWS = HEIGHT / 2 + 1
 /** Free columns between the pet and the window's right edge. */
 const EDGE = 2
-/** In a window narrower than this a pet would stand on the conversation, so there is none. */
-const NARROW = 60
 const MENU = 'pets'
 
 const chosen = atom({ plugin: 'pets', key: 'chosen' } as const, 'claude')
@@ -166,29 +164,19 @@ export const register: Register = on => {
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
     const pet = await read($, chosen)
     if (pet === 'off' || (e.surface !== 'terminal' && e.surface !== 'desktop')) return next(e)
+    // With no room beside the prompt a pet would stand on the conversation, so there is none.
+    if (e.props.maxColumns < WIDTH + EDGE) return next(e)
 
     const isApple = await isAppleTerminal($)
     const { Box, Client } = $.ui.resolve(e)
-    const drawn = <Client key="pet" module="./pet.tsx" props={{ isWorking: e.props.isWorking, pet, view: await read($, view), isApple }} width={WIDTH} height={ROWS} />
+    // The window's own width: in a quick drag `floatColumns` was seen to stay behind it.
+    const columns = e.viewport?.columns ?? e.props.floatColumns
 
-    // Room beside the prompt: the cell keeps the columns, and the pet floats from it, for it is taller than the prompt.
-    if (e.props.maxColumns >= WIDTH + EDGE) {
-      return (
-        <Box width={WIDTH + EDGE} height={1}>
-          <Box position="absolute" bottom={0} left={0}>
-            {drawn}
-          </Box>
-        </Box>
-      )
-    }
-
-    if ((e.viewport?.columns ?? 0) < NARROW) return next(e)
-
-    // No room: a cell of no width always fits, and the pet stands over the prompt at the right edge.
+    // The cell keeps the columns, and the pet floats from it, for it is taller than the prompt.
     return (
-      <Box width={0} height={1}>
-        <Box position="absolute" anchor="above" right={EDGE}>
-          {drawn}
+      <Box width={WIDTH + EDGE} height={1}>
+        <Box position="absolute" bottom={0} left={0}>
+          <Client key="pet" module="./pet.tsx" props={{ isWorking: e.props.isWorking, pet, view: await read($, view), isApple, columns }} width={WIDTH} height={ROWS} />
         </Box>
       </Box>
     )

@@ -102,7 +102,7 @@ No pet in sight? Turn on the fullscreen layout with `/tui fullscreen`. Made on C
 
 **Which terminals work?** One with 24-bit colour and Unicode block characters. The pets were drawn in Warp. The Terminal app of macOS places half blocks lower than others, so it gets a drawing of its own. If a pet looks broken in yours, please open an issue.
 
-**The pet is not there.** Turn on the fullscreen layout with `/tui fullscreen`, then type `/pet`. In a narrow window there is no room for one.
+**The pet is not there.** Turn on the fullscreen layout with `/tui fullscreen`, then type `/pet`. In a window of fewer than about 80 columns there is no room for one: make it wider and the pet comes back.
 
 **Is it the same as `/buddy`?** No, `/buddy` is Claude Code's own companion. These pets are separate: `/pet off` hides them.
 

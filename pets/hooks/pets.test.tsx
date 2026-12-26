@@ -98,21 +98,35 @@ test('it lives through a window that keeps changing its size', async ($, on) => 
   await ui.unmount()
 })
 
-test('with no room beside the prompt it stands over it; a narrow window has none', async ($, on) => {
+test('a window that changes its size has no colour of the pet in it until it settles', async ($, on) => {
+  on('env.get', () => ({ value: undefined }))
+  // A mounted drawing keeps its viewport; without one the width is `floatColumns`, which a redraw can change.
+  const ui = await $.ui.mount({ ...CELL, viewport: undefined })
+  const painted = async () => (await ui.findAll({ type: 'Text', in: 'pet' })).filter(x => x.props.backgroundColor || x.props.color).length
+
+  expect(await painted()).toBeGreaterThan(5)
+  for (let i = 1; i <= 12; i++) {
+    await ui.redraw({ ...CELL.props, floatColumns: CELL.props.floatColumns - i })
+    expect(await painted()).toBe(0)
+    await ui.advance(100)
+  }
+  await ui.advance(300)
+  expect(await painted()).toBeGreaterThan(5)
+  await ui.unmount()
+})
+
+test('with no room beside the prompt there is no pet: it would stand on the conversation', async ($, on) => {
   on('env.get', () => ({ value: undefined }))
   on('ui.render', ($, e) => {
     const { Text } = $.ui.resolve(e)
 
     return <Text>engine</Text>
   })
-  const tight = await $.ui.mount({ ...CELL, props: { ...CELL.props, maxColumns: 5 } })
-  expect((await tight.findAll({ type: 'Box' })).some(x => x.props.anchor === 'above')).toBe(true)
-  expect((await tight.findAll({ type: 'Text', in: 'pet' })).length > 20).toBe(true)
-  await tight.unmount()
-
-  const narrow = await $.ui.mount({ ...CELL, viewport: { columns: 50, rows: 40 }, props: { ...CELL.props, maxColumns: 0 } })
-  expect((await narrow.find({ type: 'Text' }))?.text).toBe('engine')
-  await narrow.unmount()
+  for (const maxColumns of [0, 5, WIDTH + 1]) {
+    const tight = await $.ui.mount({ ...CELL, viewport: { columns: 78, rows: 40 }, props: { ...CELL.props, maxColumns } })
+    expect((await tight.find({ type: 'Text' }))?.text).toBe('engine')
+    await tight.unmount()
+  }
 })
 
 test('the menu holds the card in front at any width', () => {

@@ -165,9 +165,9 @@ The test goes through every pet: the size of its rows, its colours, its words, i
 
 ## How it works
 
-- `pets/hooks/register.tsx`: the place beside the prompt and the `/pet` command. With no room at the side the pet stands over the prompt. In a window that has neither the room nor 60 columns there is none.
+- `pets/hooks/register.tsx`: the place beside the prompt and the `/pet` command. With no room at the side, in a window of fewer than about 80 columns, there is no pet: it would stand on the conversation.
 - `pets/hooks/menu.tsx`: the cards, one for each kind.
-- `pets/hooks/pet.tsx`: the mood. It depends on the time, on whether Claude is working and on clicks. While the window is not in focus the pet keeps still.
+- `pets/hooks/pet.tsx`: the mood. It depends on the time, on whether Claude is working and on clicks. While the window is not in focus the pet keeps still, and while the window changes its size the pet is not drawn: a terminal that is already narrower would fill a row with its colour.
 - `pets/hooks/draw.ts`: turns letters into coloured half blocks. macOS Terminal draws `▀` lower than it should, so the upper pixel is a background there and `▀` is never used.
 
 Drawing never calls `setState`. Claude Code takes a drawing that asks to be drawn again on every call for a loop and removes it, and resizing a window calls it many times in a row.
