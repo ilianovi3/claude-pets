@@ -159,7 +159,7 @@ You don't have to draw or write code. Claude draws the pet, you say what you lik
 
 ### What every pull request keeps
 
-- The drawing is your own. A photograph is for looking at: don't trace somebody's pixel art or commit the photograph.
+- The drawing is new, yours or Claude's. Pictures are for looking at: don't trace somebody's pixel art or commit the pictures.
 - Everything in the repository is in English.
 - Pets make no model calls, don't use the network and read none of your files.
 
