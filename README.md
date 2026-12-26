@@ -102,7 +102,40 @@ The pets need the fullscreen terminal layout, which `/tui fullscreen` turns on. 
 
 New pets are welcome, and so are fixes. For a terminal where a pet looks broken, open an issue with a screenshot and the terminal's name.
 
-To add a pet:
+### Ask Claude for a pet (recommended)
+
+You don't have to draw or write code. Claude draws the pet, you say what you like.
+
+1. Make your own copy of the repository and start Claude Code in it. This needs the [GitHub CLI](https://cli.github.com), signed in with `gh auth login`, and [uv](https://docs.astral.sh/uv/) for the pictures.
+
+   ```sh
+   gh repo fork ilianovi3/claude-pets --clone
+   cd claude-pets
+   claude --plugin-dir .
+   ```
+
+2. Ask for the pet. A name is enough:
+
+   ```
+   Add a red panda.
+   ```
+
+   You can add two things:
+
+   - **A scene**, what the pet does while Claude works: "it climbs a bamboo, takes a bite and slides down". Without one Claude makes it up.
+   - **Pictures**, two or three, dragged into the terminal. This helps the most. Pixel art from Pinterest works best. Say what you like in each: the pose, the eyes, the colours. Claude learns from them and draws its own.
+
+3. Claude shows you a picture of every pose. Ask for changes in plain words, such as "bigger ears" or "slower tail". Then run `/pet` in the same session and take your pet: it is already there, and each change shows up by itself.
+
+4. When you like it, say:
+
+   ```
+   Open a pull request.
+   ```
+
+   A pull request is how your pet gets from your copy into this one. Claude runs the checks, sends the pet to your copy on GitHub, opens the request and gives you the link. Drag the picture of the poses into it there, so everyone can see your pet. After the merge everybody gets your pet with the next update.
+
+### Draw it yourself
 
 1. Fork the repository, clone your fork and make a branch.
 2. Draw the pet. [docs/method.md](docs/method.md) goes from a photograph to a finished one and names the four files to change.
@@ -124,7 +157,7 @@ To add a pet:
 
 5. Leave `docs/library.gif` alone: GitHub draws it again with your pet after the merge. Add a line to `CHANGELOG.md` and open a pull request with the picture from step 3 and a screenshot of the terminal.
 
-What a pull request should keep:
+### What every pull request keeps
 
 - The drawing is your own. A photograph is for looking at: don't trace somebody's pixel art or commit the photograph.
 - Everything in the repository is in English.
