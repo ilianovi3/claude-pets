@@ -132,7 +132,7 @@ You don't have to draw or write code. Claude draws the pet, you say what you lik
    | Add a beaver.<br><br>Scene:<br>1. The picture is empty.<br>2. The beaver walks in from the right with a stick in its teeth.<br>3. It sits down facing us and holds the stick in its mouth.<br>4. It walks off to the left.<br>5. It comes back from the left without the stick and walks out to the right.<br>6. Again from the start: it comes in with a new stick. | ![The beaver brings a stick, sits with it, carries it off and comes back for another](docs/scene-beaver.gif) |
    | Add a style for Claude: a cowboy with a hat and a lasso.<br><br>Scene: it swings the lasso over its head, throws it at a cactus, catches it and tosses its hat for joy. | ![Cowboy Claude swings a lasso, catches a cactus and tosses its hat](docs/scene-cowboy.gif) |
 
-   One line works too: "Add a fox that chases its tail".
+   One line works too: "Add a penguin that slides on its belly".
 
 3. Claude shows you a picture of every pose. Ask for changes in plain words, such as "bigger ears" or "slower tail". Then run `/pet` in the same session and take your pet: it is already there, and each change shows up by itself.
 
