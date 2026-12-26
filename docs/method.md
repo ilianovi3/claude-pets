@@ -159,7 +159,7 @@ claude plugin test .
 claude plugin validate .
 ```
 
-The test goes through every pet: the size of its rows, its colours, its words, its card. Then run `claude --plugin-dir .` and look at the pet in a real terminal.
+The test goes through every pet: the size of its rows, its colours, its words, its card. Then run `claude --plugin-dir .` and look at the pet in a real terminal. Keep that session open: it picks up every saved edit, and each new start with nothing but `/pet` in it stays in the Claude desktop app as an empty "Untitled" chat.
 
 `tools/media.py` makes the pictures of the README again: the title, the terminal, the shelf of pets.
 
