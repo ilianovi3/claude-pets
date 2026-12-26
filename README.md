@@ -3,7 +3,7 @@
 **Claude Pets** is a plugin for [Claude Code](https://code.claude.com/docs) that puts an animated pixel pet in your terminal, right beside the prompt. A shiba, a cat, a fox, a rabbit, Petryk the hare, a capybara, a beaver, a hyrax, an elephant, a snowman, a ghost or Claude itself watches the work, cheers when it is done and falls asleep after a quiet minute. Click it to pet it.
 
 ```
-/plugin install pets --marketplace ilianovi3/claude-pets
+/plugin install pets --marketplace iliabuilds/claude-pets
 ```
 
 The pets show up only in the fullscreen layout of Claude Code. Type `/tui fullscreen` to turn it on, then `/pet` to pick one.
@@ -78,7 +78,7 @@ The shuffle changes the pet of the session it runs in. A new session starts with
 At the prompt of Claude Code in a terminal:
 
 ```
-/plugin install pets --marketplace ilianovi3/claude-pets
+/plugin install pets --marketplace iliabuilds/claude-pets
 ```
 
 Answer `y` to add the marketplace, then pick where the pets should live: every project or only this one. Then type `/pet`.
@@ -117,7 +117,7 @@ You don't have to draw or write code. Claude draws the pet, you say what you lik
 1. Make your own copy of the repository and start Claude Code in it. This needs the [GitHub CLI](https://cli.github.com), signed in with `gh auth login`, and [uv](https://docs.astral.sh/uv/) for the pictures.
 
    ```sh
-   gh repo fork ilianovi3/claude-pets --clone
+   gh repo fork iliabuilds/claude-pets --clone
    cd claude-pets
    claude --plugin-dir pets
    ```

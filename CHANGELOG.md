@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 2.13.3 (2026-12-26)
+
+- The project lives at `iliabuilds/claude-pets` now: the author's GitHub account has a new name. Nothing changes in the pets. If you installed them from the old address, they still update, because GitHub forwards it. That lasts until someone else takes the old name, so it is safer to switch: `/plugin marketplace remove claude-pets`, then `/plugin install pets --marketplace iliabuilds/claude-pets`. Removing also clears your saved pet and shuffle, so choose them again with `/pet`. (Opus 5.6)
+
 ## 2.13.2 (2026-12-26)
 
 - The pet no longer stands on the conversation in a narrow window. With fewer than about 80 columns there is no room beside the prompt, so there is no pet; make the window wider and it comes back. (Opus 5.6)

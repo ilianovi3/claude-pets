@@ -7,7 +7,7 @@ There are more than 25: Claude in eleven styles, dogs, cats, foxes and stranger 
 ## Start
 
 ```
-/plugin install pets --marketplace ilianovi3/claude-pets
+/plugin install pets --marketplace iliabuilds/claude-pets
 ```
 
 1. The pets show up only in the fullscreen layout of Claude Code. Type `/tui fullscreen` to turn it on.
@@ -36,6 +36,6 @@ It needs a terminal with 24-bit colour and Unicode block characters.
 
 ## More
 
-Pictures of every pet, questions and the way to ask Claude for a new one are in the [repository](https://github.com/ilianovi3/claude-pets). If a pet looks broken in your terminal, [open an issue](https://github.com/ilianovi3/claude-pets/issues).
+Pictures of every pet, questions and the way to ask Claude for a new one are in the [repository](https://github.com/iliabuilds/claude-pets). If a pet looks broken in your terminal, [open an issue](https://github.com/iliabuilds/claude-pets/issues).
 
 An unofficial project. Claude and Claude Code belong to Anthropic, and the Claude drawn here is fan art. MIT license.
