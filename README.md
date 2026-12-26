@@ -125,6 +125,15 @@ You don't have to draw or write code. Claude draws the pet, you say what you lik
    - **A scene**, what the pet does while Claude works: "it climbs a bamboo, takes a bite and slides down". Without one Claude makes it up.
    - **Pictures**, two or three, dragged into the terminal. This helps the most. Pixel art from Pinterest works best. Say what you like in each: the pose, the eyes, the colours. Claude learns from them and draws its own.
 
+   A scene is best told step by step, with where it starts, what happens and how it comes round again. This is what you could write for two of the pets that are here already:
+
+   | What to write | What it does |
+   | --- | --- |
+   | Add a beaver.<br><br>Scene:<br>1. The picture is empty.<br>2. The beaver walks in from the right with a stick in its teeth.<br>3. It sits down facing us and holds the stick in its mouth.<br>4. It walks off to the left.<br>5. It comes back from the left without the stick and walks out to the right.<br>6. Again from the start: it comes in with a new stick. | ![The beaver brings a stick, sits with it, carries it off and comes back for another](docs/scene-beaver.gif) |
+   | Add a style for Claude: a cowboy with a hat and a lasso.<br><br>Scene: it swings the lasso over its head, throws it at a cactus, catches it and tosses its hat for joy. | ![Cowboy Claude swings a lasso, catches a cactus and tosses its hat](docs/scene-cowboy.gif) |
+
+   One line works too: "Add a fox that chases its tail".
+
 3. Claude shows you a picture of every pose. Ask for changes in plain words, such as "bigger ears" or "slower tail". Then run `/pet` in the same session and take your pet: it is already there, and each change shows up by itself.
 
 4. When you like it, say:

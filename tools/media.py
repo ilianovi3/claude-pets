@@ -1,6 +1,6 @@
-"""The README's pictures: docs/title.png, docs/working.gif, docs/library.gif, docs/menu.gif; the plugin's icon; docs/social.png for shared links.
+"""The README's pictures: docs/title.png, docs/working.gif, docs/library.gif, docs/menu.gif, docs/scene-*.gif; the plugin's icon; docs/social.png for shared links.
 
-    uv run --no-project --with pillow python tools/media.py [title] [working] [library] [menu] [icon] [social]
+    uv run --no-project --with pillow python tools/media.py [title] [working] [library] [menu] [scenes] [icon] [social]
 
 The pets come from hooks/pets/*.ts and move as hooks/pet.tsx moves them. The terminal is drawn here, with made-up text.
 """
@@ -536,6 +536,19 @@ def menu() -> None:
     frame(RIGHT - 300).save(ROOT / "docs/menu.png", optimize=True)
 
 
+def scenes() -> None:
+    """The two scenes README shows beside the words they were asked for with: docs/scene-beaver.gif, docs/scene-cowboy.gif."""
+    size = 14
+    for name in ("beaver", "cowboy"):
+        pet = PETS[name + "Whole"]
+        frames = []
+        for tick in range(len(pet["work"])):
+            canvas = Image.new("RGB", (20 * size, 18 * size), NIGHT)
+            paint(ImageDraw.Draw(canvas), rows_of(pet, pose_of(pet, tick, "works")), pet["colors"], 2 * size, 2 * size, size)
+            frames.append((canvas, TICK))
+        save(frames, ROOT / f"docs/scene-{name}.gif")
+
+
 def icon() -> None:
     """The title's first letter: Claude."""
     canvas = Image.new("RGB", (1024, 1024), NIGHT)
@@ -577,6 +590,6 @@ def social() -> None:
 
 
 if __name__ == "__main__":
-    known = {"title": title, "working": working, "library": library, "menu": menu,"icon": icon, "social": social}
+    known = {"title": title, "working": working, "library": library, "menu": menu, "scenes": scenes, "icon": icon, "social": social}
     for what in sys.argv[1:] or known:
         known[what]()
