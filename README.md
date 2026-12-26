@@ -69,6 +69,8 @@ The same by command:
 /pet shuffle off
 ```
 
+`/pet next` changes the pet right away. It takes another one from the set your shuffle uses, and the wait starts over.
+
 The shuffle changes the pet of the session it runs in. A new session starts with the pet you took last.
 
 ## Install the plugin

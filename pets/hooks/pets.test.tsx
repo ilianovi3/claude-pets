@@ -343,6 +343,44 @@ test('the pet changes when its minutes are over, and the store keeps the one tha
   expect((await run('shuffle banana'))?.startsWith('Try ')).toBe(true)
 })
 
+test('/pet next does not wait for the minutes, and the wait starts anew', async ($, on) => {
+  const clock = mock.clock(on)
+  const kept: string[] = []
+  on('env.get', () => ({ value: undefined }))
+  on('store.set', (_, e) => {
+    kept.push(e.key)
+
+    return { value: undefined }
+  })
+  const run = async (args: string) => (await $.command.run({ command: 'pet', args } as never)).text
+
+  await run('persian')
+  await run('fav persian')
+  await run('fav red')
+  await run('shuffle fav 5')
+  kept.length = 0
+  await clock.advance(240_000)
+  expect(await run('next')).toBe('Red shiba is here.')
+  // The old wait would be over by now, the new one is not.
+  await clock.advance(240_000)
+  expect(await run('fav')).toBe('Favourites: Persian.')
+  await run('fav')
+  await clock.advance(61_000)
+  expect(await run('next')).toBe('Red shiba is here.')
+  // The pet a person took is still the one the store keeps.
+  expect(kept.includes('chosen')).toBe(false)
+
+  await run('elephant')
+  await run('shuffle styles')
+  expect(await run('next')).toBe('There is no other one to change to yet.')
+  await run('shuffle off')
+  expect(await run('next')).toBe('Shuffle is off, so there is no next pet. Try /pet shuffle any.')
+  await run('shuffle views on')
+  expect(await run('next')).toBe('The face view is here.')
+  await run('off')
+  expect(await run('next')).toBe('There is no pet now, take one first.')
+})
+
 test('whole and face take turns, with the shuffle or without it', async ($, on) => {
   const clock = mock.clock(on)
   on('env.get', () => ({ value: undefined }))

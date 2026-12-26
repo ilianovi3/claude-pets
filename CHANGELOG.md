@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 2.13.0 (2026-12-26)
+
+- `/pet next` changes the pet right away, to another one from the set your shuffle uses, and the wait starts over. (Opus 5.6)
+
 ## 2.12.1 (2026-12-26)
 
 - The plugin has a folder of its own, `pets/`, so an install no longer brings the pictures of this page and the tools that draw them. Nothing changes in the pets. (Opus 5.6)

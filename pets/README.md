@@ -23,6 +23,7 @@ You start with Claude, which changes its style every five minutes.
 | `/pet patrick` | takes a pet by its name |
 | `/pet persian face` | the face alone; `whole` brings the rest back |
 | `/pet shuffle any 10` | another pet every ten minutes |
+| `/pet next` | the next pet of the shuffle right away |
 | `/pet shuffle off` | keeps the pet you took |
 | `/pet fav persian` | marks a favourite for the shuffle |
 | `/pet off` | hides the pets |

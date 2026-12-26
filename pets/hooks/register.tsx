@@ -42,6 +42,8 @@ async function turn($: EngineInterface) {
   if (next) await update($, chosen, () => next)
   if (views) await update($, view, x => (x === 'whole' ? 'face' : 'whole'))
   await arm($)
+
+  return next
 }
 
 async function setShuffle($: EngineInterface, next: Shuffle) {
@@ -68,7 +70,7 @@ async function choose($: EngineInterface, pet: Chosen, look?: View) {
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    await $.command.register({ name: 'pet', description: 'Pick a pet to sit beside the prompt', argumentHint: '[name] [whole | face] | off | shuffle [any | styles | fav | off] [minutes | random] [views] | fav [name]', immediate: true })
+    await $.command.register({ name: 'pet', description: 'Pick a pet to sit beside the prompt', argumentHint: '[name] [whole | face] | next | off | shuffle [any | styles | fav | off] [minutes | random] [views] | fav [name]', immediate: true })
     const kept = await $.store.get('chosen')
     const last = [...ALL, 'off' as const].find(x => x === kept)
     if (last) await update($, chosen, () => last)
@@ -99,6 +101,16 @@ export const register: Register = on => {
       if (words.length > 1) await setShuffle($, next)
 
       return { text: toldOf(next, await read($, favourites), await read($, chosen)), isTextDisplayOnly: true }
+    }
+
+    // What the timer does, now: the same set, the same view switch, and a whole wait after it.
+    if (words[0] === 'next' && words.length === 1) {
+      if ((await read($, chosen)) === 'off') return { text: 'There is no pet now, take one first.', isTextDisplayOnly: true }
+      const { mode, views } = await read($, shuffle)
+      const pet = await turn($)
+      const none = mode === 'off' ? 'Shuffle is off, so there is no next pet. Try /pet shuffle any.' : 'There is no other one to change to yet.'
+
+      return { text: pet ? `${CARDS[pet].name} is here.` : views ? `The ${await read($, view)} view is here.` : none, isTextDisplayOnly: true }
     }
 
     if (['fav', 'favourite', 'favorite'].includes(words[0] ?? '')) {
