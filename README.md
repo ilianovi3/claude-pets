@@ -81,12 +81,14 @@ At the prompt of Claude Code in a terminal:
 
 Answer `y` to add the marketplace, then pick where the pets should live: every project or only this one. Then type `/pet`.
 
-To update or remove them later, run in a shell:
+To get new pets later, run both lines in a shell and start Claude Code again:
 
 ```sh
+claude plugin marketplace update claude-pets
 claude plugin update pets@claude-pets
-claude plugin uninstall pets@claude-pets
 ```
+
+To remove them: `claude plugin uninstall pets@claude-pets`.
 
 No pet in sight? Turn on the fullscreen layout with `/tui fullscreen`. Made on Claude Code 2.1.354 and tried on 2.1.358; earlier versions may not show them.
 
