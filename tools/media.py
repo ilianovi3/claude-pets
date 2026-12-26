@@ -289,7 +289,7 @@ def title() -> None:
     print(ROOT / "docs/title.png", canvas.size)
 
 
-# ---- Claude at work, Patrick beside it. ----
+# ---- Claude at work, Petryk beside it. ----
 
 COLUMNS, ROWS, CW, CH = 100, 27, 10, 20
 ORANGE, GREEN, RED = "#D97757", "#6CC070", "#E0707A"
@@ -390,7 +390,7 @@ def library() -> None:
             x, y = 20 + i % across * width + (aside if i // across == down - 1 else 0), 15 + i // across * height
             # Whole, then the face.
             pet = PETS[name + "Whole" if tick < 12 else name]
-            # Each finishes its work at its own time; Patrick needs two cabbages of eight frames.
+            # Each finishes its work at its own time; Petryk needs two cabbages of eight frames.
             # The beaver starts from its seat, or its walk is all there is to see.
             own = (tick + (0 if name == "beaver" else i * 5 % 8)) % 24
             mood = "works" if own < 16 else "glad" if own < 21 else "waits"
@@ -558,7 +558,7 @@ def icon() -> None:
 
 
 def social() -> None:
-    """The terminal of working.gif, closer: the title over it, Patrick large beside the prompt."""
+    """The terminal of working.gif, closer: the title over it, Petryk large beside the prompt."""
     canvas = Image.new("RGB", (1280, 640), NIGHT)
     pen = ImageDraw.Draw(canvas)
     plain, bold = ImageFont.truetype(MENLO, 25), ImageFont.truetype(MENLO, 25, index=1)

@@ -107,7 +107,7 @@ A pose lists only the rows that differ from the face:
 | `glad` | the work is done, the pet was petted | the eyes become `^`, the tongue is out |
 | `work` | Claude is working | frames of 0.6 s, round and round |
 
-`work` is where the character lives. The shiba sticks its tongue out, the rabbit's nose twitches, Claude types with both arms, the cats swing their tails and knead, the elephant makes a fountain, and Patrick eats a whole cabbage in six frames and chews for two more.
+`work` is where the character lives. The shiba sticks its tongue out, the rabbit's nose twitches, Claude types with both arms, the cats swing their tails and knead, the elephant makes a fountain, and Petryk eats a whole cabbage in six frames and chews for two more.
 
 A pet can also have a story instead of one motion. Cowboy Claude swings a lasso, throws it, catches a cactus and is glad, in eight frames. For that:
 
@@ -116,7 +116,7 @@ A pet can also have a story instead of one motion. Cowboy Claude swings a lasso,
 - Let the eyes follow that thing. Set `isFree: true` and leave `left` and `right` empty: the frames then own every row, and no look or blink is laid over them.
 - Look at the still first frame too. It is what people see while Claude waits, so the hat, the rod or the bar has to be in it.
 
-Without `isFree`, keep the rows of the eyes for the eyes: no work frame changes them, and a tail or a raised ear stays below or above. The looks and the work frames then combine by themselves: Patrick eats and looks around at the same time. The tests check it.
+Without `isFree`, keep the rows of the eyes for the eyes: no work frame changes them, and a tail or a raised ear stays below or above. The looks and the work frames then combine by themselves: Petryk eats and looks around at the same time. The tests check it.
 
 ## 6. Put it into the project
 

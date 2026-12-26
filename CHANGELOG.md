@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 2.13.1 (2026-12-26)
+
+- Patrick the hare is called Petryk now: `/pet petryk`. If you had it chosen or among your favourites, it stays there, and `/pet patrick` still works. (Opus 5.6)
+
 ## 2.13.0 (2026-12-26)
 
 - `/pet next` changes the pet right away, to another one from the set your shuffle uses, and the wait starts over. (Opus 5.6)

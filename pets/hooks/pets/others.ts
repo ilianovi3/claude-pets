@@ -33,7 +33,7 @@ export const rabbit: Pet = {
   ],
 }
 
-/** Patrick, the hare: a cabbage goes while Claude works, and then there is another. */
+/** Petryk, the hare: a cabbage goes while Claude works, and then there is another. */
 export const patrick: Pet = {
   colors: {
     H: '#B8875A', D: '#8A5F3A', B: '#3A302B', I: '#E0B9A0', F: '#F0E3D0', E: '#E8B33C', K: '#151210', N: '#6B4030', P: '#E8798A', G: '#7CB342', Y: '#C5E17A', V: '#4E8B2C',

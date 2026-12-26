@@ -205,7 +205,7 @@ test('/pet opens the menu; the keys and the mouse take a pet and its style', asy
   await click(Object.keys(KINDS).indexOf('Capybara'), 'Rabbit', top + 5)
   expect(await isFront('Lop rabbit')).toBe(true)
   await click(rabbit, 'Rabbit', top + 9)
-  expect(await isFront('Patrick')).toBe(true)
+  expect(await isFront('Petryk')).toBe(true)
   expect(kept.length).toBe(3)
   await click(rabbit, 'Rabbit', top + 5)
   expect(kept[3]).toBe('patrick')
@@ -243,12 +243,14 @@ test('/pet takes a name and a view', async ($, on) => {
     return { value: undefined }
   })
   const run = async (args: string) => (await $.command.run({ command: 'pet', args } as never)).text
-  expect(await run('patrick')).toBe('Patrick is here.')
+  expect(await run('petryk')).toBe('Petryk is here.')
+  // The name it had before 2.13.1.
+  expect(await run('patrick')).toBe('Petryk is here.')
   expect((await run('unicorn'))?.includes('Maine Coon')).toBe(true)
-  expect(kept).toEqual(['chosen patrick'])
+  expect(kept).toEqual(['chosen patrick', 'chosen patrick'])
   await run('Maine Coon FACE')
   await run('whole')
-  expect(kept.slice(1)).toEqual(['chosen maineCoon', 'view face', 'chosen maineCoon', 'view whole'])
+  expect(kept.slice(2)).toEqual(['chosen maineCoon', 'view face', 'chosen maineCoon', 'view whole'])
   expect((await run('off'))?.startsWith('No pet now')).toBe(true)
 })
 

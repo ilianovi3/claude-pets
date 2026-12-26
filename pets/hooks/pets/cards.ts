@@ -25,7 +25,8 @@ export const CARDS: Record<PetName, Card> = {
   fox: { name: 'Red fox', about: 'knows a shortcut', words: ['fox', 'redfox'], glad: 'yip!' },
   arcticFox: { name: 'Arctic fox', about: 'stays cool under load', words: ['arctic', 'white fox', 'arcticfox'], glad: 'yip!' },
   rabbit: { name: 'Lop rabbit', about: 'all ears, both hang low', words: ['rabbit', 'bunny', 'lop'], glad: 'hop!' },
-  patrick: { name: 'Patrick', about: 'a hare, one more cabbage', words: ['hare'], glad: 'yum', busy: 'crunch' },
+  // Petryk was Patrick before 2.13.1: the key stays, for people's saved choices are written with it.
+  patrick: { name: 'Petryk', about: 'a hare, one more cabbage', words: ['hare'], glad: 'yum', busy: 'crunch' },
   capybara: { name: 'Capybara', about: 'has never been in a rush', words: ['capy', 'onsen'], glad: 'so warm', busy: 'soaking' },
   beaver: { name: 'Beaver', about: 'one more stick', words: ['castor'], glad: 'dam good!' },
   hyrax: { name: 'Awawa the hyrax', about: 'cousin of an elephant', words: ['awawa', 'dassie', 'daman'], glad: 'AWAWAWA!', busy: 'awawa' },
