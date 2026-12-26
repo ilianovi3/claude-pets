@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- README: the fullscreen layout the pets need is named right under the install command, and the way to ask for a new pet right under the first picture. (Opus 5.6)
+- A shorter description of the plugin. (Opus 5.6)
 - For contributors: the easy way to add a pet is to ask Claude for it, with a scene and pictures if you have them, and then for the pull request. The beaver and Cowboy Claude show how to tell a scene. (Opus 5.6)
 - README: the menu's picture moves and shows how to use it: `/pet`, Enter, then the keys that pick a pet, change its style and take it. (Opus 5.6)
 - For contributors: one open session picks up every saved edit, so trying a pet leaves no row of empty "Untitled" chats in the Claude desktop app. (Opus 5.6)

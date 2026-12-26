@@ -6,7 +6,11 @@
 /plugin install pets --marketplace ilianovi3/claude-pets
 ```
 
+The pets show up only in the fullscreen layout of Claude Code. Type `/tui fullscreen` to turn it on, then `/pet` to pick one.
+
 ![Patrick the hare eats a cabbage beside the prompt while Claude mends a test](docs/working.gif)
+
+Want another animal? Ask Claude to draw it and open a pull request. [Here's how](#ask-claude-for-a-pet-recommended).
 
 ## The pets: Claude, dogs, cats, foxes, rabbits, a capybara, a beaver, a hyrax, an elephant, a snowman and a ghost
 
@@ -84,7 +88,7 @@ claude plugin update pets@claude-pets
 claude plugin uninstall pets@claude-pets
 ```
 
-The pets need the fullscreen terminal layout, which `/tui fullscreen` turns on. Made on Claude Code 2.1.354 and tried on 2.1.358; earlier versions may not show them.
+No pet in sight? Turn on the fullscreen layout with `/tui fullscreen`. Made on Claude Code 2.1.354 and tried on 2.1.358; earlier versions may not show them.
 
 ## Questions
 
