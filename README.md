@@ -168,7 +168,7 @@ You don't have to draw or write code. Claude draws the pet, you say what you lik
 
    Keep that session open while you draw: it picks up every saved edit, so there is no need to start Claude Code again. Each new start in which you only run `/pet` stays in the Claude desktop app as an empty "Untitled" chat.
 
-5. Leave `docs/library.gif` alone: GitHub draws it again with your pet after the merge. Add a line to `CHANGELOG.md` and open a pull request with the picture from step 3 and a screenshot of the terminal.
+5. Leave the library GIF alone: GitHub draws it again with your pet after the merge. Add a line to `CHANGELOG.md` and open a pull request with the picture from step 3 and a screenshot of the terminal.
 
 ### What every pull request keeps
 
