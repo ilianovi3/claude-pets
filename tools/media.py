@@ -2,7 +2,7 @@
 
     uv run --no-project --with pillow python tools/media.py [title] [working] [library] [menu] [scenes] [icon] [social]
 
-The pets come from hooks/pets/*.ts and move as hooks/pet.tsx moves them. The terminal is drawn here, with made-up text.
+The pets come from pets/hooks/pets/*.ts and move as pets/hooks/pet.tsx moves them. The terminal is drawn here, with made-up text.
 """
 import math
 import re
@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 from draw import pets
 
 ROOT = Path(__file__).parent.parent
+PLUGIN = ROOT / "pets"
 MENLO = "/System/Library/Fonts/Menlo.ttc"
 if not Path(MENLO).exists():
     # Its free sister, for the library GIF drawn on GitHub's Linux.
@@ -24,14 +25,14 @@ TICK = 600
 STARS = [(3, 70, "*"), (9, 12, "."), (17, 88, "+"), (24, 6, "*"), (33, 93, "."), (41, 9, "."), (48, 90, "*"), (57, 5, "+"), (66, 94, "."),
          (74, 10, "*"), (83, 89, "."), (90, 7, "."), (96, 60, "*"), (98, 25, "."), (1.5, 30, ".")]
 
-PETS = pets(ROOT / "hooks" / "pets")
+PETS = pets(PLUGIN / "hooks" / "pets")
 CARDS = {
     key: (name, glad)
-    for key, name, glad in re.findall(r"^  (\w+): \{ name: '([^']+)'.*?glad: '([^']+)'", (ROOT / "hooks/pets/cards.ts").read_text("utf-8"), re.M)
+    for key, name, glad in re.findall(r"^  (\w+): \{ name: '([^']+)'.*?glad: '([^']+)'", (PLUGIN / "hooks/pets/cards.ts").read_text("utf-8"), re.M)
 }
 
-ABOUT = dict(re.findall(r"^  (\w+): \{.*?about: '([^']+)'", (ROOT / "hooks/pets/cards.ts").read_text("utf-8"), re.M))
-BUSY = dict(re.findall(r"^  (\w+): \{.*?busy: '([^']+)'", (ROOT / "hooks/pets/cards.ts").read_text("utf-8"), re.M))
+ABOUT = dict(re.findall(r"^  (\w+): \{.*?about: '([^']+)'", (PLUGIN / "hooks/pets/cards.ts").read_text("utf-8"), re.M))
+BUSY = dict(re.findall(r"^  (\w+): \{.*?busy: '([^']+)'", (PLUGIN / "hooks/pets/cards.ts").read_text("utf-8"), re.M))
 
 
 def sky(width: int, height: int, pen: ImageDraw.ImageDraw, size: int) -> None:
@@ -368,7 +369,7 @@ def working() -> None:
 
 SHELF = [
     (kind, re.findall(r"'(\w+)'", names))
-    for kind, names in re.findall(r"^  (\w+): \[(.*)\],$", (ROOT / "hooks/pets/index.ts").read_text("utf-8"), re.M)
+    for kind, names in re.findall(r"^  (\w+): \[(.*)\],$", (PLUGIN / "hooks/pets/index.ts").read_text("utf-8"), re.M)
 ]
 
 
@@ -553,7 +554,7 @@ def icon() -> None:
     """The title's first letter: Claude."""
     canvas = Image.new("RGB", (1024, 1024), NIGHT)
     paint(ImageDraw.Draw(canvas), TITLE[0][3:], {"#": ORANGE}, 171, 140, 62)
-    canvas.save(ROOT / ".claude-plugin/icon.png", optimize=True)
+    canvas.save(PLUGIN / ".claude-plugin/icon.png", optimize=True)
 
 
 def social() -> None:

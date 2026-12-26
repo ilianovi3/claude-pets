@@ -115,7 +115,7 @@ You don't have to draw or write code. Claude draws the pet, you say what you lik
    ```sh
    gh repo fork ilianovi3/claude-pets --clone
    cd claude-pets
-   claude --plugin-dir .
+   claude --plugin-dir pets
    ```
 
 2. Ask for the pet. A name is enough:
@@ -161,9 +161,9 @@ You don't have to draw or write code. Claude draws the pet, you say what you lik
 4. Try it in a real terminal, then run the checks:
 
    ```sh
-   claude --plugin-dir .
-   claude plugin test .
-   claude plugin validate .
+   claude --plugin-dir pets
+   claude plugin test pets
+   claude plugin validate pets
    ```
 
    Keep that session open while you draw: it picks up every saved edit, so there is no need to start Claude Code again. Each new start in which you only run `/pet` stays in the Claude desktop app as an empty "Untitled" chat.

@@ -2,7 +2,7 @@
 
     uv run --no-project --with pillow python tools/draw.py [out.png] [pet ...]
 
-Reads hooks/pets/*.ts, so what it draws is what the terminal will show. Stops at a row that is not 16 letters.
+Reads pets/hooks/pets/*.ts, so what it draws is what the terminal will show. Stops at a row that is not 16 letters.
 """
 import re
 import sys
@@ -39,7 +39,7 @@ def pets(folder: Path) -> dict[str, dict]:
 
 
 def draw(to: Path, chosen: list[str]) -> None:
-    all_pets = pets(Path(__file__).parent.parent / "hooks" / "pets")
+    all_pets = pets(Path(__file__).parent.parent / "pets" / "hooks" / "pets")
     shown = {k: v for k, v in all_pets.items() if not chosen or k in chosen}
     # A long story goes on in the next line.
     columns = 14

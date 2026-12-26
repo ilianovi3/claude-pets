@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 2.12.1 (2026-12-26)
+
+- The plugin has a folder of its own, `pets/`, so an install no longer brings the pictures of this page and the tools that draw them. Nothing changes in the pets. (Opus 5.6)
 - README: the fullscreen layout the pets need is named right under the install command, and the way to ask for a new pet right under the first picture. (Opus 5.6)
 - A shorter description of the plugin. (Opus 5.6)
 - For contributors: the easy way to add a pet is to ask Claude for it, with a scene and pictures if you have them, and then for the pull request. The beaver and Cowboy Claude show how to tell a scene. (Opus 5.6)

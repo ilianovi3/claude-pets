@@ -1,12 +1,14 @@
 {
   "name": "pets",
-  "version": "2.12.0",
+  "version": "2.12.1",
   "description": "Animated pixel pets that live beside your Claude Code prompt and react while Claude works. 25+ pets, no tokens used. /pet picks one, or ask Claude to draw your own.",
   "author": {
     "name": "ilianovi3"
   },
   "license": "MIT",
   "types": "./types/index.d.ts",
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://github.com/ilianovi3/claude-pets/issues",
   "homepage": "https://github.com/ilianovi3/claude-pets",
   "repository": "https://github.com/ilianovi3/claude-pets",
   "keywords": [

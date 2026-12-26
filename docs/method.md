@@ -120,7 +120,7 @@ Without `isFree`, keep the rows of the eyes for the eyes: no work frame changes 
 
 ## 6. Put it into the project
 
-1. The face goes into a file of `hooks/pets/`, like its neighbours. The whole pet goes into `hooks/pets/whole.ts` under the same name with `Whole` after it:
+1. The face goes into a file of `pets/hooks/pets/`, like its neighbours. The whole pet goes into `pets/hooks/pets/whole.ts` under the same name with `Whole` after it:
 
    ```ts
    export const fox: Pet = {
@@ -136,9 +136,9 @@ Without `isFree`, keep the rows of the eyes for the eyes: no work frame changes 
    }
    ```
 
-2. Its name goes into `FACES`, into `whole` of `PETS` and into its kind in `KINDS`, all in `hooks/pets/index.ts`. A kind is a card of the menu, the pets in it are its styles. A new kind is a new line there.
-3. Its card goes into `hooks/pets/cards.ts`: the name, a line about it, the words `/pet` takes, what it says when the work is done.
-4. The same name goes into `types/index.d.ts`.
+2. Its name goes into `FACES`, into `whole` of `PETS` and into its kind in `KINDS`, all in `pets/hooks/pets/index.ts`. A kind is a card of the menu, the pets in it are its styles. A new kind is a new line there.
+3. Its card goes into `pets/hooks/pets/cards.ts`: the name, a line about it, the words `/pet` takes, what it says when the work is done.
+4. The same name goes into `pets/types/index.d.ts`.
 
 ## 7. Look at it
 
@@ -155,19 +155,19 @@ Look at the small ones first. If you can't tell the breed there, go back to step
 ## 8. Check it
 
 ```sh
-claude plugin test .
-claude plugin validate .
+claude plugin test pets
+claude plugin validate pets
 ```
 
-The test goes through every pet: the size of its rows, its colours, its words, its card. Then run `claude --plugin-dir .` and look at the pet in a real terminal. Keep that session open: it picks up every saved edit, and each new start with nothing but `/pet` in it stays in the Claude desktop app as an empty "Untitled" chat.
+The test goes through every pet: the size of its rows, its colours, its words, its card. Then run `claude --plugin-dir pets` and look at the pet in a real terminal. Keep that session open: it picks up every saved edit, and each new start with nothing but `/pet` in it stays in the Claude desktop app as an empty "Untitled" chat.
 
 `tools/media.py` makes the pictures of the README again: the title, the terminal, the shelf of pets.
 
 ## How it works
 
-- `hooks/register.tsx`: the place beside the prompt and the `/pet` command. With no room at the side the pet stands over the prompt. In a window that has neither the room nor 60 columns there is none.
-- `hooks/menu.tsx`: the cards, one for each kind.
-- `hooks/pet.tsx`: the mood. It depends on the time, on whether Claude is working and on clicks. While the window is not in focus the pet keeps still.
-- `hooks/draw.ts`: turns letters into coloured half blocks. macOS Terminal draws `▀` lower than it should, so the upper pixel is a background there and `▀` is never used.
+- `pets/hooks/register.tsx`: the place beside the prompt and the `/pet` command. With no room at the side the pet stands over the prompt. In a window that has neither the room nor 60 columns there is none.
+- `pets/hooks/menu.tsx`: the cards, one for each kind.
+- `pets/hooks/pet.tsx`: the mood. It depends on the time, on whether Claude is working and on clicks. While the window is not in focus the pet keeps still.
+- `pets/hooks/draw.ts`: turns letters into coloured half blocks. macOS Terminal draws `▀` lower than it should, so the upper pixel is a background there and `▀` is never used.
 
 Drawing never calls `setState`. Claude Code takes a drawing that asks to be drawn again on every call for a loop and removes it, and resizing a window calls it many times in a row.

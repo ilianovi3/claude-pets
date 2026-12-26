@@ -4,7 +4,7 @@ name: Library GIF
 on:
   push:
     branches: [main]
-    paths: ["hooks/pets/**"]
+    paths: ["pets/hooks/pets/**"]
   workflow_dispatch:
 
 permissions:
@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
       - name: Draw every pet if the GIF is older than a pet
         run: |
-          pets=$(git log -1 --format=%H -- hooks/pets)
+          pets=$(git log -1 --format=%H -- pets/hooks/pets)
           gif=$(git log -1 --format=%H -- docs/library.gif)
           if git merge-base --is-ancestor "$pets" "$gif"; then
             echo "The GIF is up to date."
