@@ -14,7 +14,7 @@
 
 `/pet` opens the menu, a card for each kind: Claude, Dog, Cat, Fox, Rabbit, Capybara, Beaver, Hyrax, Elephant, Snowman, Ghost. Left and right go through the kinds, up and down change the style on the card, Enter takes the pet, Esc leaves. The line under the cards has the rest, by key or by mouse: the space bar shows the pets whole or their faces alone, `F` marks a favourite, `S` opens the shuffle. The last card is "no pet". The choice is kept for your next sessions.
 
-![The menu that /pet opens](docs/menu.png)
+![Type /pet and press Enter: left and right pick a pet, up and down change its style, Enter takes it](docs/menu.gif)
 
 A name works too, with a view after it or without: `/pet patrick`, `/pet persian face`, `/pet whole`, `/pet off`.
 

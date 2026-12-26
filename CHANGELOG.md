@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- README: the menu's picture moves and shows how to use it: `/pet`, Enter, then the keys that pick a pet, change its style and take it. (Opus 5.6)
 - For contributors: one open session picks up every saved edit, so trying a pet leaves no row of empty "Untitled" chats in the Claude desktop app. (Opus 5.6)
 
 ## 2.12.0 (2026-12-26)

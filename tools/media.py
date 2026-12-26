@@ -1,9 +1,10 @@
-"""The README's pictures: docs/title.png, docs/working.gif, docs/library.gif; the plugin's icon; docs/social.png for shared links.
+"""The README's pictures: docs/title.png, docs/working.gif, docs/library.gif, docs/menu.gif; the plugin's icon; docs/social.png for shared links.
 
-    uv run --no-project --with pillow python tools/media.py [title] [working] [library] [icon] [social]
+    uv run --no-project --with pillow python tools/media.py [title] [working] [library] [menu] [icon] [social]
 
 The pets come from hooks/pets/*.ts and move as hooks/pet.tsx moves them. The terminal is drawn here, with made-up text.
 """
+import math
 import re
 import sys
 from pathlib import Path
@@ -29,6 +30,7 @@ CARDS = {
     for key, name, glad in re.findall(r"^  (\w+): \{ name: '([^']+)'.*?glad: '([^']+)'", (ROOT / "hooks/pets/cards.ts").read_text("utf-8"), re.M)
 }
 
+ABOUT = dict(re.findall(r"^  (\w+): \{.*?about: '([^']+)'", (ROOT / "hooks/pets/cards.ts").read_text("utf-8"), re.M))
 BUSY = dict(re.findall(r"^  (\w+): \{.*?busy: '([^']+)'", (ROOT / "hooks/pets/cards.ts").read_text("utf-8"), re.M))
 
 
@@ -401,6 +403,139 @@ def library() -> None:
     save(frames, ROOT / "docs/library.gif")
 
 
+# ---- How to open the menu and take a pet: the command in large pixels, the menu itself, the keys as they are pressed. ----
+
+GLYPHS = {
+    ">": (0, ["##....", ".##...", "..##..", "...##.", "..##..", ".##...", "##...."]),
+    "/": (-3, ["....##", "....##", "...##.", "...##.", "..##..", "..##..", ".##...", ".##...", "##....", "##...."]),
+    "p": (0, ["#######.", "########", "##....##", "##....##", "##....##", "########", "#######.", "##......", "##......", "##......"]),
+    "e": (0, [".######.", "########", "##....##", "########", "##......", "########", ".#######"]),
+    "t": (-2, ["..##....", "..##....", "########", "########", "..##....", "..##....", "..##....", "..######", "...#####"]),
+}
+MENU_CARDS = ["claude", "red", "maineCoon", "fox"]
+# When each key goes down, in ms: the menu opens, one kind to the right, two styles down, the pet is taken.
+OPEN, RIGHT, DOWN, TAKE, SEATED, LAST = 1800, 3600, (4600, 5500), 6600, 7900, 10800
+
+
+def menu() -> None:
+    """docs/menu.gif, and its still with everything on it as docs/menu.png."""
+    width, height, cw, ch, big = 1240, 680, 10, 20, 8
+    font, bold, cap = ImageFont.truetype(MENLO, 16), ImageFont.truetype(MENLO, 16, index=1), ImageFont.truetype(MENLO, 20, index=1)
+    shelf = dict(SHELF)
+    kinds = [next(names for names in shelf.values() if name in names) for name in MENU_CARDS]
+    left, top = (width - (4 * 28 + 3 * 2) * cw) // 2, 190
+
+    def ease(ms: float, start: float, length: float) -> float:
+        share = min(1.0, max(0.0, (ms - start) / length))
+        return 1 - (1 - share) ** 3
+
+    def frame(ms: int) -> Image.Image:
+        canvas = Image.new("RGB", (width, height), NIGHT)
+        pen = ImageDraw.Draw(canvas)
+        tick = ms // TICK
+        is_menu = OPEN <= ms < SEATED
+        sky(width, height, pen, 3)
+
+        def key(x: int, y: int, wide: int, text: str, is_down: bool) -> None:
+            y += 4 * is_down
+            if not is_down:
+                pen.rounded_rectangle((x, y + 5, x + wide, y + 49), 8, fill="#2C363F")
+            pen.rounded_rectangle((x, y, x + wide, y + 44), 8, fill=ORANGE if is_down else "#1B232B", outline=ORANGE if is_down else "#5B6570", width=2)
+            pen.text((x + wide // 2, y + 22), text, font=cap, fill=NIGHT if is_down else TEXT, anchor="mm")
+
+        def is_down(*at: int) -> bool:
+            return any(0 <= ms - x < 260 for x in at)
+
+        # The prompt: in the middle, over the cards while they are there, then back.
+        up = ease(ms, OPEN, 450) - ease(ms, SEATED, 450)
+        x, y = int(170 + 165 * up), int(300 - 246 * up)
+        # No star between the letters or the keys.
+        pen.rectangle((x - 10, y - 30, x + 570, y + 90), fill=NIGHT)
+        if is_menu:
+            pen.rectangle((170, 570, 1100, 650), fill=NIGHT)
+        typed = "/pet"[: max(0, (ms - 600) // 170)] if ms < SEATED else ""
+        at = x
+        for i, letter in enumerate("> " + typed):
+            if letter == " ":
+                at += 3 * big
+                continue
+            shift, rows = GLYPHS[letter]
+            paint(pen, rows, {"#": ORANGE if i else DIM}, at, y + shift * big, big)
+            at += (len(rows[0]) + 2) * big
+        if not is_menu and (ms // 500 % 2 == 0 or 600 < ms < OPEN):
+            pen.rectangle((at, y - 2 * big, at + 4 * big, y + 8 * big), fill="#9AA3AD")
+        if 1300 <= ms < SEATED:
+            key(x + 450, y + 2, 110, "Enter", is_down(OPEN - 150))
+
+        # Sparks fly from the key when it goes down.
+        burst = (ms - OPEN + 100) / 700
+        if 0 <= burst < 1:
+            for i in range(28):
+                turn, far = i * math.tau / 28, (120 + i * 53 % 190) * ease(burst, 0, 1)
+                a, b, dot = 675 +int(far * 1.7 * math.cos(turn)), 325 + int(far * math.sin(turn)), int(10 * (1 - burst)) + 2
+                pen.rectangle((a, b, a + dot, b + dot), fill=(ORANGE, "#F2C14E", PALE)[i % 3])
+
+        # Who sits beside the prompt: Claude before, the taken one after.
+        if not is_menu:
+            pet = PETS["claudeWhole" if ms < OPEN else "dalmatianWhole"]
+            own = (ms - SEATED) // TICK
+            mood = "works" if ms < OPEN else "glad" if own < 3 else "works"
+            paint(pen, rows_of(pet, pose_of(pet, tick, mood)), pet["colors"], 860, 226, 14)
+            if mood == "glad":
+                pen.text((972, 196), CARDS["dalmatian"][1], font=cap, fill=TEXT, anchor="mm")
+            return canvas
+
+        front = int(ms >= RIGHT)
+        style = sum(ms >= x for x in DOWN)
+        for i, names in enumerate(kinds):
+            rise = ease(ms, OPEN + 100 + i * 90, 450)
+            if rise == 0:
+                continue
+            is_at = i == front
+            turned = style if i == 1 else 0
+            name = names[turned]
+            x, y = left + i * 30 * cw, top + (0 if is_at else ch) + int(420 * (1 - rise))
+            ink, frame_ink = (TEXT, PALE) if is_at else (DIM, "#5B6570")
+            if is_at and ms >= TAKE:
+                frame_ink = ORANGE
+            pen.rounded_rectangle((x + 5, y + 10, x + 28 * cw - 5, y + 13 * ch - 10), 4, fill=NIGHT, outline=frame_ink, width=3 if frame_ink == ORANGE else 2 if is_at else 1)
+            if name == ("dalmatian" if ms >= TAKE else "claude"):
+                pen.text((x + 25, y + 30), "★", font=font, fill=ORANGE if ms >= TAKE else TEXT, anchor="mm")
+            pet = PETS[name + "Whole"]
+            pose = pose_of(pet, tick, "glad" if ms >= TAKE else "works") if is_at else {}
+            paint(pen, rows_of(pet, pose), pet["colors"], x + 6 * cw, y + 2 * ch, cw)
+            dots = ["●" if n == turned else "○" for n in range(len(names))]
+            line = (" " if len(names) < 9 else "").join(dots) if len(names) > 1 else ""
+            middle = x + 14 * cw
+            pen.text((middle, y + 9 * ch + 10), f"↑ {line} ↓" if is_at and line else line, font=font, fill=ink, anchor="mm")
+            pen.text((middle, y + 10 * ch + 10), CARDS[name][0], font=bold if is_at else font, fill=ink, anchor="mm")
+            if is_at:
+                pen.text((middle, y + 11 * ch + 10), ABOUT[name], font=font, fill=DIM, anchor="mm")
+
+        if ms >= OPEN + 700:
+            pen.text((width // 2, 482), f"{len(SHELF) + 1 - len(kinds)} more ›", font=font, fill=DIM, anchor="mm")
+            words = [("Enter", "take"), ("Space", "face"), ("F", "favourite"), ("S", "shuffle: styles, 5 min")]
+            x = (width - (sum(len(a) + len(b) + 1 for a, b in words) + 6) * cw) // 2
+            for name, does in words:
+                for letters_, face, ink in ((name + " ", bold, TEXT), (does + "  ", font, DIM)):
+                    for letter in letters_:
+                        pen.text((x, 512), letter, font=face, fill=ink)
+                        x += cw
+            y = 582
+            key(180, y, 48, "←", False)
+            key(236, y, 48, "→", is_down(RIGHT))
+            pen.text((302, y + 24), "pick a pet", font=cap, fill=TEXT, anchor="lm")
+            key(494, y, 48, "↑", False)
+            key(550, y, 48, "↓", is_down(*DOWN))
+            pen.text((616, y + 24), "change its style", font=cap, fill=TEXT, anchor="lm")
+            key(870, y, 110, "Enter", is_down(TAKE))
+            pen.text((998, y + 24), "take it", font=cap, fill=TEXT, anchor="lm")
+        return canvas
+
+    save([(frame(ms), 60) for ms in range(0, LAST, 60)], ROOT / "docs/menu.gif")
+    frame(RIGHT - 300).save(ROOT / "docs/menu.png", optimize=True)
+
+
 def icon() -> None:
     """The title's first letter: Claude."""
     canvas = Image.new("RGB", (1024, 1024), NIGHT)
@@ -442,6 +577,6 @@ def social() -> None:
 
 
 if __name__ == "__main__":
-    known = {"title": title, "working": working, "library": library, "icon": icon, "social": social}
+    known = {"title": title, "working": working, "library": library, "menu": menu,"icon": icon, "social": social}
     for what in sys.argv[1:] or known:
         known[what]()
